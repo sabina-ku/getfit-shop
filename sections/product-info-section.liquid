@@ -1,0 +1,528 @@
+{{ 'section-product-info-section.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #ProductInfoSection-{{ section.id }} {
+    --product-info-accent: {{ section.settings.accent_color }};
+    --product-info-background: {{ section.settings.background_color }};
+    --product-info-heading-color: {{ section.settings.heading_color }};
+    --product-info-border-color: {{ section.settings.question_border_color }};
+    --product-info-pill-primary-bg: {{ section.settings.toggle_background_color }};
+    --product-info-pill-secondary-bg: {{ section.settings.accent_color }};
+    --product-info-pill-color: {{ section.settings.toggle_text_color }};
+    --product-info-title-color: {{ section.settings.question_color }};
+    --product-info-body-color: {{ section.settings.answer_color }};
+
+    --product-info-heading-size-desktop: {{ section.settings.heading_size_desktop }}px;
+    --product-info-heading-size-mobile: {{ section.settings.heading_size_mobile }}px;
+    --product-info-heading-weight: {{ section.settings.heading_font_weight }};
+    --product-info-heading-style: {{ section.settings.heading_font_style }};
+    --product-info-heading-line-height: {{ section.settings.heading_line_height | divided_by: 100.0 }};
+    --product-info-heading-letter-spacing: {{ section.settings.heading_letter_spacing | divided_by: 100.0 }}em;
+    --product-info-heading-transform: {{ section.settings.heading_text_transform }};
+
+    --product-info-question-size-desktop: {{ section.settings.question_size_desktop }}px;
+    --product-info-question-size-mobile: {{ section.settings.question_size_mobile }}px;
+    --product-info-question-weight-open: {{ section.settings.question_font_weight_open }};
+    --product-info-question-weight-closed: {{ section.settings.question_font_weight_closed }};
+    --product-info-question-style: {{ section.settings.question_font_style }};
+    --product-info-question-letter-spacing: {{ section.settings.question_letter_spacing | divided_by: 100.0 }}em;
+    --product-info-question-transform: {{ section.settings.question_text_transform }};
+
+    --product-info-answer-size-desktop: {{ section.settings.answer_size_desktop }}px;
+    --product-info-answer-size-mobile: {{ section.settings.answer_size_mobile }}px;
+    --product-info-answer-weight: {{ section.settings.answer_font_weight }};
+    --product-info-answer-style: {{ section.settings.answer_font_style }};
+    --product-info-answer-letter-spacing: {{ section.settings.answer_letter_spacing | divided_by: 100.0 }}em;
+    --product-info-answer-transform: {{ section.settings.answer_text_transform }};
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  id="ProductInfoSection-{{ section.id }}"
+  class="product-info-section section-{{ section.id }}-padding{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+>
+  <div class="product-info-section__inner page-width">
+    <div class="product-info-section__stack">
+      {%- if section.settings.show_heading -%}
+        {%- unless section.settings.heading_prefix == blank and section.settings.heading_accent == blank -%}
+          <header class="product-info-section__header">
+            <h2 class="product-info-section__heading">
+              {%- unless section.settings.heading_prefix == blank -%}
+                <span class="product-info-section__preserve-breaks">{{ section.settings.heading_prefix | escape }}</span>
+              {%- endunless -%}
+              {%- if section.settings.heading_prefix != blank and section.settings.heading_accent != blank -%}
+                <span class="product-info-section__heading-space" aria-hidden="true"> </span>
+              {%- endif -%}
+              {%- unless section.settings.heading_accent == blank -%}
+                <span class="product-info-section__heading-accent product-info-section__preserve-breaks">{{ section.settings.heading_accent | escape }}</span>
+              {%- endunless -%}
+            </h2>
+          </header>
+        {%- endunless -%}
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="product-info-section__box">
+          <div class="product-info-section__columns">
+            {%- for block in section.blocks limit: 3 -%}
+              {%- assign answer_lines = block.settings.answer | newline_to_br | split: '<br />' -%}
+              <article class="product-info-section__column {% if forloop.first %}product-info-section__column--primary{% endif %}" {{ block.shopify_attributes }}>
+                <div class="product-info-section__pill {% if forloop.first %}product-info-section__pill--primary{% else %}product-info-section__pill--secondary{% endif %}">
+                  {{- block.settings.question | escape -}}
+                </div>
+                <div class="product-info-section__column-body">
+                  {%- for line in answer_lines -%}
+                    {%- assign clean_line = line | strip -%}
+                    {%- unless clean_line == blank -%}
+                      <p class="product-info-section__column-text{% if forloop.parentloop.first %} product-info-section__column-text--primary{% endif %}">
+                        {{ clean_line | escape }}
+                      </p>
+                    {%- endunless -%}
+                  {%- endfor -%}
+                </div>
+              </article>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product-info-section",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 6,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "label": "Show heading",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "heading_prefix",
+      "label": "Heading text",
+      "default": "Alles, was du wissen ",
+      "info": "Press Enter to start a new line."
+    },
+    {
+      "type": "textarea",
+      "id": "heading_accent",
+      "label": "Heading accent text",
+      "default": "solltest.",
+      "info": "Shown in the accent color. Press Enter to start a new line."
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#222222"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size (desktop)",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 20,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size (mobile)",
+      "default": 32
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Heading font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_style",
+      "label": "Heading font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "heading_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Heading line height",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Heading letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "heading_text_transform",
+      "label": "Heading text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Accordion"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first_item",
+      "label": "Open first item by default",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "question_background_color",
+      "label": "Question background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "question_border_color",
+      "label": "Question border",
+      "default": "#dd3333"
+    },
+    {
+      "type": "color",
+      "id": "question_color",
+      "label": "Question text color",
+      "default": "#222222"
+    },
+    {
+      "type": "color",
+      "id": "answer_background_color",
+      "label": "Answer background",
+      "default": "#ffeeee"
+    },
+    {
+      "type": "color",
+      "id": "answer_color",
+      "label": "Answer text color",
+      "default": "#222222"
+    },
+    {
+      "type": "color",
+      "id": "toggle_background_color",
+      "label": "Toggle button background",
+      "default": "#222222"
+    },
+    {
+      "type": "color",
+      "id": "toggle_text_color",
+      "label": "Toggle button text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "question_size_desktop",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Question size (desktop)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "question_size_mobile",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Question size (mobile)",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "question_font_weight_open",
+      "label": "Question font weight (open)",
+      "options": [
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
+      "id": "question_font_weight_closed",
+      "label": "Question font weight (closed)",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "select",
+      "id": "question_font_style",
+      "label": "Question font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "question_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Question letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "question_text_transform",
+      "label": "Question text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "range",
+      "id": "answer_size_desktop",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Answer size (desktop)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "answer_size_mobile",
+      "min": 14,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Answer size (mobile)",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "answer_font_weight",
+      "label": "Answer font weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "answer_font_style",
+      "label": "Answer font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "answer_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Answer letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "answer_text_transform",
+      "label": "Answer text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#dd3333",
+      "info": "Used for heading accent text."
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 100
+    }
+  ],
+  "blocks": [
+    {
+      "type": "accordion_item",
+      "name": "Info column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Column label",
+          "default": "Anwendung"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Column lines",
+          "default": "Line 1\nLine 2\nLine 3",
+          "info": "Use one line per paragraph."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product-info-section",
+      "category": "Custom",
+      "settings": {
+        "show_heading": true,
+        "heading_prefix": "Alles, was du wissen ",
+        "heading_accent": "solltest.",
+        "heading_color": "#222222",
+        "heading_size_desktop": 56,
+        "heading_size_mobile": 32,
+        "heading_font_weight": "600",
+        "heading_line_height": 150,
+        "open_first_item": false,
+        "question_background_color": "#ffffff",
+        "question_border_color": "#dd3333",
+        "question_color": "#222222",
+        "answer_background_color": "#ffeeee",
+        "answer_color": "#222222",
+        "toggle_background_color": "#222222",
+        "toggle_text_color": "#ffffff",
+        "question_size_desktop": 18,
+        "question_size_mobile": 16,
+        "question_font_weight_open": "700",
+        "question_font_weight_closed": "500",
+        "answer_size_desktop": 18,
+        "answer_size_mobile": 16,
+        "answer_font_weight": "400",
+        "accent_color": "#dd3333",
+        "background_color": "#ffffff",
+        "padding_top": 100,
+        "padding_bottom": 100
+      },
+      "blocks": [
+        {
+          "type": "accordion_item",
+          "settings": {
+            "question": "Anwendung",
+            "answer": "2 Kapseln täglich einnehmen\nMit Wasser zu einer Mahlzeit\nLeicht in die Routine integrierbar"
+          }
+        },
+        {
+          "type": "accordion_item",
+          "settings": {
+            "question": "Produktdetails",
+            "answer": "Hergestellt nach strengen und mehrfach geprüften Qualitätsstandards für ein sicheres und zuverlässiges Produkt\nSorgfältig ausgewählte Inhaltsstoffe, die zu einer transparenten und durchdachten Rezeptur kombiniert werden\nEntwickelt für die täglichen Anforderungen eines aktiven, modernen und leistungsorientierten Lebensstils"
+          }
+        },
+        {
+          "type": "accordion_item",
+          "settings": {
+            "question": "Weitere Informationen",
+            "answer": "Für Erwachsene mit einem aktiven, bewussten und strukturierten Alltag entwickelt, die Wert auf Qualität und einfache Anwendung legen\nEinfach und flexibel in jede tägliche Routine integrierbar – ohne zusätzlichen Aufwand oder komplizierte Abläufe\nPraktische und handliche Verpackung – ideal für Zuhause, im Büro oder unterwegs, jederzeit griffbereit"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,35 @@
+{%- comment -%}
+  Desktop only: moves the 3 accordion tabs into the right column (under the buy button and payment icons).
+  On tablet and phone they stay where they are (below the description).
+  Render this snippet at the very END of the product section markup (see instructions).
+{%- endcomment -%}
+<style>
+  @media (min-width: 990px) {
+    .getfit-product-section__purchase-column > .getfit-product-section__accordions { margin-top: 2.4rem; }
+  }
+</style>
+<script>
+  (function () {
+    var mq = window.matchMedia('(min-width: 990px)');
+    function setup(root) {
+      var acc = root.querySelector('.getfit-product-section__accordions');
+      var col = root.querySelector('.getfit-product-section__purchase-column');
+      if (!acc || !col || root.dataset.accRight) return;
+      root.dataset.accRight = '1';
+      var marker = document.createComment('getfit-accordions-origin');
+      acc.parentNode.insertBefore(marker, acc);
+      function place() {
+        if (mq.matches) {
+          if (acc.parentNode !== col) col.appendChild(acc);
+        } else if (marker.parentNode && acc.previousSibling !== marker) {
+          marker.parentNode.insertBefore(acc, marker.nextSibling);
+        }
+      }
+      place();
+      if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
+    }
+    function run() { document.querySelectorAll('.getfit-product-section').forEach(setup); }
+    run();
+    document.addEventListener('shopify:section:load', run);
+  })();
+</script>

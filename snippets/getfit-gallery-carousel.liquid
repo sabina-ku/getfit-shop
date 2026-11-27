@@ -1,0 +1,93 @@
+{%- comment -%}
+  GetFit gallery carousel: bullet navigation, red side arrows, single-row swipeable thumbnail strip, swipe on main image.
+  Uses the existing gallery buttons (thumbs + prev/next), so zoom and variant logic stay untouched.
+{%- endcomment -%}
+<style>
+  .getfit-product-section__gallery-thumbs{display:flex!important;gap:1rem;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .getfit-product-section__gallery-thumbs::-webkit-scrollbar{display:none}
+  .getfit-product-section__gallery{--gf-pv:4}
+  @media (min-width:990px){.getfit-product-section__gallery{--gf-pv:5}}
+  .getfit-product-section__gallery-thumbs-wrap{padding:0 3.4rem!important;box-sizing:border-box}
+  .getfit-product-section__gallery-thumbs .getfit-product-section__gallery-thumb{flex:0 0 calc((100% - (var(--gf-pv) - 1) * 1rem) / var(--gf-pv));scroll-snap-align:start}
+  .getfit-gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);width:3.2rem;height:4.4rem;padding:0;border:0;background:none;color:#e30613;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+  .getfit-gallery-arrow--prev{left:0}
+  .getfit-gallery-arrow--next{right:0}
+  .getfit-gallery-arrow svg{width:1.8rem;height:3.2rem;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .getfit-gallery-arrow:hover{opacity:.7}
+  .getfit-gallery-dots{display:flex;justify-content:center;align-items:center;gap:.8rem;margin-top:-.8rem;margin-bottom:1.6rem}
+  .getfit-gallery-dot{width:1rem;height:1rem;padding:0;border:0;border-radius:50%;background:#d9d9d9;cursor:pointer;transition:background .2s,transform .2s}
+  .getfit-gallery-dot.is-active{background:#e30613;transform:scale(1.25)}
+  .getfit-gallery-dot:focus-visible{outline:2px solid #e30613;outline-offset:2px}
+  .getfit-product-section__gallery-main-media{touch-action:pan-y}
+</style>
+<script>
+  (function () {
+    function init(gallery) {
+      if (gallery.dataset.carouselReady) return;
+      var thumbs = Array.prototype.slice.call(gallery.querySelectorAll('[data-gallery-thumb]'));
+      if (thumbs.length < 2) return;
+      gallery.dataset.carouselReady = '1';
+      var strip = gallery.querySelector('[data-gallery-thumbs]');
+      var wrap = gallery.querySelector('.getfit-product-section__gallery-thumbs-wrap');
+      var dots = document.createElement('div');
+      dots.className = 'getfit-gallery-dots';
+      dots.setAttribute('role', 'tablist');
+      thumbs.forEach(function (t, i) {
+        var d = document.createElement('button');
+        d.type = 'button';
+        d.className = 'getfit-gallery-dot';
+        d.setAttribute('aria-label', 'Bild ' + (i + 1));
+        d.addEventListener('click', function () { t.click(); });
+        dots.appendChild(d);
+      });
+      wrap.insertAdjacentElement('afterend', dots);
+
+      function arrow(dir) {
+        var a = document.createElement('button');
+        a.type = 'button';
+        a.className = 'getfit-gallery-arrow getfit-gallery-arrow--' + dir;
+        a.setAttribute('aria-label', dir === 'prev' ? 'Vorheriges Bild' : 'Nächstes Bild');
+        a.innerHTML = dir === 'prev'
+          ? '<svg viewBox="0 0 18 32"><path d="M14 2L3 16l11 14"/></svg>'
+          : '<svg viewBox="0 0 18 32"><path d="M4 2l11 14L4 30"/></svg>';
+        a.addEventListener('click', function () {
+          var i = thumbs.findIndex(function (t) { return t.classList.contains('is-active'); });
+          if (i < 0) i = 0;
+          var n = dir === 'prev' ? (i - 1 + thumbs.length) % thumbs.length : (i + 1) % thumbs.length;
+          thumbs[n].click();
+        });
+        wrap.appendChild(a);
+      }
+      arrow('prev');
+      arrow('next');
+      var dotEls = dots.children;
+
+      function sync() {
+        var idx = thumbs.findIndex(function (t) { return t.classList.contains('is-active'); });
+        if (idx < 0) idx = 0;
+        Array.prototype.forEach.call(dotEls, function (d, i) { d.classList.toggle('is-active', i === idx); });
+        var t = thumbs[idx];
+        var left = t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2;
+        strip.scrollTo({ left: left, behavior: 'smooth' });
+      }
+      new MutationObserver(sync).observe(strip, { subtree: true, attributes: true, attributeFilter: ['class'] });
+      sync();
+
+      var main = gallery.querySelector('[data-gallery-main]');
+      var x0 = null, y0 = null;
+      main.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+      main.addEventListener('touchend', function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+        x0 = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          var b = gallery.querySelector(dx < 0 ? '[data-gallery-next]' : '[data-gallery-prev]');
+          if (b) b.click();
+        }
+      }, { passive: true });
+    }
+    function run() { document.querySelectorAll('[data-product-gallery]').forEach(init); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+    document.addEventListener('shopify:section:load', run);
+  })();
+</script>

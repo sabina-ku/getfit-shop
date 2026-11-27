@@ -1,0 +1,231 @@
+{%- comment -%}
+  GetFit Judge.me review slider (carousel look: equal cards, red side arrows, red bullets).
+  No blocks: loads the reviews of the product straight from Judge.me.
+  Add it in the customiser: Add section > "GetFit Judge.me Slider".
+{%- endcomment -%}
+{%- liquid
+  assign gf_product = section.settings.product | default: product
+-%}
+<style>
+  #gfjr-{{ section.id }}{padding:{{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;background:{{ section.settings.background }};--gfjr-accent:{{ section.settings.accent }};--gfjr-pv:{{ section.settings.cards_desktop }};--gfjr-gap:1.6rem}
+  #gfjr-{{ section.id }} .gfjr__inner{max-width:130rem;margin:0 auto;padding:0 2rem}
+  #gfjr-{{ section.id }} .gfjr__head{text-align:center;margin-bottom:2.6rem}
+  #gfjr-{{ section.id }} .gfjr__title{margin:0 0 1rem;font-size:2.8rem;line-height:1.2}
+  #gfjr-{{ section.id }} .gfjr__summary{display:inline-flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:center;font-size:1.5rem}
+  #gfjr-{{ section.id }} .gfjr__avg{font-size:2.6rem;font-weight:700;line-height:1}
+  #gfjr-{{ section.id }} .gfjr__stars{display:inline-flex;gap:.2rem;color:var(--gfjr-accent)}
+  #gfjr-{{ section.id }} .gfjr__stars svg{width:1.8rem;height:1.8rem;fill:currentColor}
+  #gfjr-{{ section.id }} .gfjr__stars .is-off{color:#d9d9d9}
+  #gfjr-{{ section.id }} .gfjr__wrap{position:relative;padding:0 5.6rem}
+  #gfjr-{{ section.id }} .gfjr__track{display:flex;gap:var(--gfjr-gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:.4rem 0;-webkit-overflow-scrolling:touch}
+  #gfjr-{{ section.id }} .gfjr__track::-webkit-scrollbar{display:none}
+  #gfjr-{{ section.id }} .gfjr__card{flex:0 0 calc((100% - var(--gfjr-gap) * (var(--gfjr-pv) - 1)) / var(--gfjr-pv));scroll-snap-align:start;background:#fff;border:1px solid #2b2b2b;border-radius:1.6rem;padding:1.8rem;display:flex;flex-direction:column;gap:1rem;box-sizing:border-box;min-width:0;overflow:hidden}
+  #gfjr-{{ section.id }} .gfjr__photo{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:1rem;display:block}
+  #gfjr-{{ section.id }} .gfjr__card-top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  #gfjr-{{ section.id }} .gfjr__date{font-size:1.2rem;color:#8a8a8a}
+  #gfjr-{{ section.id }} .gfjr__rtitle{font-weight:700;font-size:1.5rem;margin:0}
+  #gfjr-{{ section.id }} .gfjr__text{font-size:1.4rem;line-height:1.55;margin:0;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+  #gfjr-{{ section.id }} .gfjr__card.is-open .gfjr__text{-webkit-line-clamp:unset;display:block}
+  #gfjr-{{ section.id }} .gfjr__more{align-self:flex-start;background:none;border:0;padding:0;font-size:1.3rem;color:var(--gfjr-accent);cursor:pointer;text-decoration:underline}
+  #gfjr-{{ section.id }} .gfjr__foot{margin-top:auto;display:flex;align-items:center;gap:1rem;padding-top:.6rem}
+  #gfjr-{{ section.id }} .gfjr__avatar{width:3.6rem;height:3.6rem;border-radius:50%;background:var(--gfjr-accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.5rem;flex:0 0 auto}
+  #gfjr-{{ section.id }} .gfjr__name{font-weight:700;font-size:1.4rem;line-height:1.2}
+  #gfjr-{{ section.id }} .gfjr__verified{font-size:1.2rem;color:#2e7d32;display:block}
+  #gfjr-{{ section.id }} .gfjr__arrow{position:absolute;top:50%;transform:translateY(-50%);width:4.4rem;height:6rem;border:0;background:none;color:var(--gfjr-accent);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+  #gfjr-{{ section.id }} .gfjr__arrow--prev{left:.4rem}
+  #gfjr-{{ section.id }} .gfjr__arrow--next{right:.4rem}
+  #gfjr-{{ section.id }} .gfjr__arrow svg{width:2.6rem;height:4.4rem;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  #gfjr-{{ section.id }} .gfjr__arrow:hover{opacity:.7}
+  #gfjr-{{ section.id }} .gfjr__dots{display:flex;justify-content:center;align-items:center;gap:1rem;margin-top:2rem}
+  #gfjr-{{ section.id }} .gfjr__dot{width:1.1rem;height:1.1rem;padding:0;border:0;border-radius:50%;background:#d9d9d9;cursor:pointer;transition:background .2s,transform .2s}
+  #gfjr-{{ section.id }} .gfjr__dot.is-active{background:var(--gfjr-accent);transform:scale(1.25)}
+  #gfjr-{{ section.id }}[hidden]{display:none}
+  @media (max-width:989px){#gfjr-{{ section.id }}{--gfjr-pv:2}}
+  @media (max-width:749px){
+    #gfjr-{{ section.id }}{--gfjr-pv:1.15;--gfjr-gap:1.2rem}
+    #gfjr-{{ section.id }} .gfjr__wrap{padding:0}
+    #gfjr-{{ section.id }} .gfjr__arrow{display:none}
+    #gfjr-{{ section.id }} .gfjr__title{font-size:2.2rem}
+  }
+</style>
+
+<section
+  id="gfjr-{{ section.id }}"
+  class="gfjr"
+  hidden
+  data-gfjr
+  data-product-id="{{ gf_product.id }}"
+  data-pages="{{ section.settings.pages }}"
+  data-min-rating="{{ section.settings.min_rating }}"
+  data-only-text="{{ section.settings.only_with_text }}"
+  data-only-photos="{{ section.settings.only_with_photos }}"
+  data-sort="{{ section.settings.sort }}"
+  data-autoplay="{{ section.settings.autoplay }}"
+  data-max="{{ section.settings.max_reviews }}"
+  data-more="{{ section.settings.read_more_label | escape }}"
+  data-verified="{{ section.settings.verified_label | escape }}"
+  data-count-label="{{ section.settings.count_label | escape }}"
+>
+  <div class="gfjr__inner">
+    <div class="gfjr__head">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="gfjr__title">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      <div class="gfjr__summary" data-gfjr-summary></div>
+    </div>
+    <div class="gfjr__wrap">
+      <button type="button" class="gfjr__arrow gfjr__arrow--prev" data-gfjr-prev aria-label="{{ 'general.slider.previous_slide' | t }}"><svg viewBox="0 0 26 44"><path d="M21 3L4 22l17 19"/></svg></button>
+      <div class="gfjr__track" data-gfjr-track></div>
+      <button type="button" class="gfjr__arrow gfjr__arrow--next" data-gfjr-next aria-label="{{ 'general.slider.next_slide' | t }}"><svg viewBox="0 0 26 44"><path d="M5 3l17 19L5 41"/></svg></button>
+    </div>
+    <div class="gfjr__dots" data-gfjr-dots></div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.getElementById('gfjr-{{ section.id }}');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+    var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>';
+    var track = root.querySelector('[data-gfjr-track]');
+    var summary = root.querySelector('[data-gfjr-summary]');
+    var dotsEl = root.querySelector('[data-gfjr-dots]');
+    var d = root.dataset;
+    var shop = (window.jdgmSettings && jdgmSettings.shop_domain) || (window.Shopify && Shopify.shop) || '{{ shop.permanent_domain }}';
+    var base = 'https://judge.me/reviews/reviews_for_widget?url=' + encodeURIComponent(shop) + '&shop_domain=' + encodeURIComponent(shop) + '&platform=shopify&product_id=' + d.productId + '&per_page=30&sort_by=' + encodeURIComponent(d.sort || 'created_at');
+
+    function stars(n) {
+      var s = '';
+      for (var i = 1; i <= 5; i++) s += i <= Math.round(n) ? STAR : STAR.replace('<svg ', '<svg class="is-off" ');
+      return '<span class="gfjr__stars">' + s + '</span>';
+    }
+    function esc(t) { var e = document.createElement('div'); e.textContent = t == null ? '' : t; return e.innerHTML; }
+    function plain(html) { var e = document.createElement('div'); e.innerHTML = String(html || '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>/gi, '\n\n'); return (e.textContent || '').replace(/\n{3,}/g, '\n\n').trim(); }
+    function fmtDate(iso) { try { return new Date(iso).toLocaleDateString('de-DE'); } catch (e) { return ''; } }
+    function hasPhoto(r) { return !!(r.pictures_urls && r.pictures_urls[0]); }
+
+    function card(r) {
+      var text = plain(r.body_html);
+      var pic = hasPhoto(r) ? '<img class="gfjr__photo" loading="lazy" src="' + esc(r.pictures_urls[0].original || r.pictures_urls[0].huge) + '" alt="">' : '';
+      return '<article class="gfjr__card">' + pic +
+        '<div class="gfjr__card-top">' + stars(r.rating) + '<span class="gfjr__date">' + esc(fmtDate(r.created_at)) + '</span></div>' +
+        (r.title ? '<h3 class="gfjr__rtitle">' + esc(r.title) + '</h3>' : '') +
+        '<p class="gfjr__text">' + esc(text) + '</p>' +
+        (text.length > 220 ? '<button type="button" class="gfjr__more">' + esc(d.more) + '</button>' : '') +
+        '<div class="gfjr__foot"><span class="gfjr__avatar">' + esc(r.reviewer_initial || (r.reviewer_name || '?').charAt(0)) + '</span>' +
+        '<span><span class="gfjr__name">' + esc(r.reviewer_name || 'Anonym') + '</span>' +
+        (r.verified_buyer ? '<span class="gfjr__verified">&#10003; ' + esc(d.verified) + '</span>' : '') + '</span></div>' +
+        '</article>';
+    }
+
+    var minRating = parseInt(d.minRating, 10) || 1;
+    var onlyText = d.onlyText === 'true';
+    var onlyPhotos = d.onlyPhotos === 'true';
+    var max = parseInt(d.max, 10) || 20;
+    var pages = parseInt(d.pages, 10) || 2;
+    var list = [];
+
+    function load(page) {
+      return fetch(base + '&page=' + page).then(function (r) { return r.json(); }).then(function (j) {
+        if (page === 1) {
+          summary.innerHTML = '<span class="gfjr__avg">' + esc(String(j.average_rating).replace('.', ',')) + '</span>' + stars(j.average_rating) +
+            '<span>' + esc(Number(j.number_of_reviews).toLocaleString('de-DE')) + ' ' + esc(d.countLabel) + '</span>';
+        }
+        (j.reviews || []).forEach(function (r) {
+          if (r.rating < minRating) return;
+          if (onlyText && !plain(r.body_html)) return;
+          if (onlyPhotos && !hasPhoto(r)) return;
+          list.push(r);
+        });
+        var total = (j.pagination && j.pagination.total_pages) || 1;
+        if (page < pages && page < total && list.length < max) return load(page + 1);
+      });
+    }
+
+    load(1).then(function () {
+      list = list.slice(0, max);
+      if (!list.length) return;
+      track.innerHTML = list.map(card).join('');
+      root.hidden = false;
+
+      track.addEventListener('click', function (e) {
+        var b = e.target.closest('.gfjr__more');
+        if (b) b.closest('.gfjr__card').classList.toggle('is-open');
+      });
+
+      function cardStep() { var c = track.querySelector('.gfjr__card'); return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 16) : 300; }
+      function perView() { return Math.max(1, Math.round(track.clientWidth / cardStep())); }
+      function pageStep() { return cardStep() * perView(); }
+      function pageCount() { return Math.max(1, Math.ceil(list.length / perView())); }
+
+      function buildDots() {
+        var n = pageCount();
+        dotsEl.innerHTML = '';
+        dotsEl.hidden = n < 2;
+        for (var i = 0; i < n; i++) {
+          (function (i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'gfjr__dot';
+            b.setAttribute('aria-label', 'Seite ' + (i + 1));
+            b.addEventListener('click', function () { track.scrollTo({ left: i * pageStep(), behavior: 'smooth' }); });
+            dotsEl.appendChild(b);
+          })(i);
+        }
+        syncDots();
+      }
+      function syncDots() {
+        var n = dotsEl.children.length;
+        var atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+        var i = atEnd ? n - 1 : Math.round(track.scrollLeft / pageStep());
+        Array.prototype.forEach.call(dotsEl.children, function (b, k) { b.classList.toggle('is-active', k === Math.min(i, n - 1)); });
+      }
+      track.addEventListener('scroll', function () { window.requestAnimationFrame(syncDots); }, { passive: true });
+      window.addEventListener('resize', buildDots);
+      buildDots();
+
+      root.querySelector('[data-gfjr-prev]').addEventListener('click', function () { track.scrollBy({ left: -pageStep(), behavior: 'smooth' }); });
+      function next() {
+        var end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+        track.scrollTo({ left: end ? 0 : track.scrollLeft + pageStep(), behavior: 'smooth' });
+      }
+      root.querySelector('[data-gfjr-next]').addEventListener('click', next);
+      if (d.autoplay === 'true') {
+        var t = setInterval(next, 5000);
+        root.addEventListener('mouseenter', function () { clearInterval(t); });
+      }
+    }).catch(function () { /* keep section hidden if Judge.me is unreachable */ });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "GetFit Judge.me Slider",
+  "tag": "div",
+  "class": "gfjr-section",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product (empty = current product page)" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Das sagen unsere Kunden" },
+    { "type": "text", "id": "count_label", "label": "Label after review count", "default": "Bewertungen" },
+    { "type": "text", "id": "read_more_label", "label": "Read more label", "default": "Mehr lesen" },
+    { "type": "text", "id": "verified_label", "label": "Verified buyer label", "default": "Verifizierter Kauf" },
+    { "type": "range", "id": "cards_desktop", "label": "Cards per row on desktop", "min": 3, "max": 5, "step": 1, "default": 4 },
+    { "type": "select", "id": "sort", "label": "Order", "default": "created_at", "options": [
+      { "value": "created_at", "label": "Newest first" },
+      { "value": "rating", "label": "Highest rating first" }
+    ] },
+    { "type": "range", "id": "min_rating", "label": "Minimum stars", "min": 1, "max": 5, "step": 1, "default": 4 },
+    { "type": "checkbox", "id": "only_with_text", "label": "Only reviews with text", "default": true },
+    { "type": "checkbox", "id": "only_with_photos", "label": "Only reviews with photos", "default": false },
+    { "type": "range", "id": "pages", "label": "Pages to load (30 reviews each)", "min": 1, "max": 5, "step": 1, "default": 2 },
+    { "type": "range", "id": "max_reviews", "label": "Maximum reviews shown (bullets = reviews / cards per row)", "min": 4, "max": 100, "step": 4, "default": 20 },
+    { "type": "checkbox", "id": "autoplay", "label": "Autoplay", "default": false },
+    { "type": "color", "id": "accent", "label": "Accent colour (stars, arrows, bullets)", "default": "#e30613" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#ffffff" },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 100, "step": 4, "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 100, "step": 4, "default": 48 }
+  ],
+  "presets": [{ "name": "GetFit Judge.me Slider" }]
+}
+{% endschema %}

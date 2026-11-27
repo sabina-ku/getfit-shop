@@ -1,0 +1,148 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "contact_hero": {
+      "type": "contact-hero-section",
+      "disabled": true,
+      "settings": {
+        "heading": "Kontakt Aufnehmen",
+        "show_breadcrumb": true,
+        "breadcrumb_home_label": "STARTSEITE",
+        "breadcrumb_current_label": "KONTAKT",
+        "background_image": "shopify://shop_images/Bg.png",
+        "background_image_mobile": "shopify://shop_images/Bg_3.png",
+        "show_default_image": true,
+        "heading_color": "#ffffff",
+        "heading_size_desktop": 48,
+        "heading_size_mobile": 30,
+        "heading_font_weight": "600",
+        "heading_font_style": "normal",
+        "heading_line_height": 100,
+        "heading_letter_spacing": 0,
+        "heading_text_transform": "none",
+        "breadcrumb_color": "#ffffff",
+        "breadcrumb_size_desktop": 18,
+        "breadcrumb_size_mobile": 14,
+        "padding_top": 148,
+        "padding_bottom": 148
+      }
+    },
+    "contact_customer": {
+      "type": "contact-customer-section",
+      "blocks": {
+        "faq_item_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Wie lange dauert der Versand?",
+            "answer": "Die Lieferung erfolgt in der Regel innerhalb von 1–3 Werktagen. Du erhältst eine Versandbestätigung mit Tracking-Link, sobald deine Bestellung versendet wurde."
+          }
+        },
+        "faq_item_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Wie nehme ich das Produkt richtig ein?",
+            "answer": "Wir empfehlen die tägliche Einnahme von 2–3 Kapseln mit ausreichend Wasser, idealerweise zu einer Mahlzeit."
+          }
+        },
+        "faq_item_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Ist das Produkt für den täglichen Gebrauch geeignet?",
+            "answer": "Ja, das Produkt ist für die regelmäßige Anwendung konzipiert und lässt sich problemlos in deine tägliche Routine integrieren."
+          }
+        },
+        "faq_item_4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Kann ich meine Bestellung ändern oder stornieren?",
+            "answer": "Änderungen oder Stornierungen sind nur möglich, solange die Bestellung noch nicht versendet wurde. Kontaktiere dazu bitte schnellstmöglich unseren Support."
+          }
+        },
+        "faq_item_5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Welche Zahlungsmethoden werden akzeptiert?",
+            "answer": "Wir akzeptieren gängige Zahlungsmethoden wie Kreditkarte, PayPal und Klarna."
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_1",
+        "faq_item_2",
+        "faq_item_3",
+        "faq_item_4",
+        "faq_item_5"
+      ],
+      "settings": {
+        "faq_heading": "Kundenservice",
+        "faq_intro": "Bitte lies dir die folgenden häufig gestellten Fragen durch, bevor du uns kontaktierst. Zum detaillierten FAQ-Bereich gelangst du hier.",
+        "faq_link_label": "",
+        "faq_link_url": "",
+        "faq_intro_suffix": "",
+        "open_first_faq": true,
+        "more_button_label": "Mehr häufig gestellte Fragen anzeigen",
+        "more_button_link": "",
+        "form_heading": "Konnten wir dir noch nicht helfen? Stelle uns gerne deine Frage.",
+        "form_intro": "Unser Team bearbeitet deine Anfrage an Werktagen von Montag bis Freitag zwischen 7:30 und 17:00 Uhr.",
+        "name_label": "NAME*",
+        "name_placeholder": "Jonathan Doe",
+        "subject_label": "BETREFF*",
+        "subject_placeholder": "Gib hier einen Titel ein",
+        "subject_field_name": "Betreff",
+        "email_label": "E-MAIL-ADRESSE*",
+        "email_placeholder": "email@email.com",
+        "message_label": "NACHRICHT*",
+        "message_placeholder": "Deine Nachricht hier eingeben…",
+        "consent_text": "Deine Anfrage wird vertraulich behandelt und schnellstmöglich von unserem Support-Team bearbeitet.",
+        "privacy_label_prefix": "Ich akzeptiere die",
+        "privacy_link_label": "Datenschutzerklärung",
+        "privacy_label_suffix": ".",
+        "privacy_policy_url": "",
+        "submit_label": "Senden",
+        "heading_color": "#222222",
+        "heading_size_desktop": 36,
+        "heading_size_mobile": 28,
+        "heading_font_weight": "600",
+        "text_color": "#4d4d4d",
+        "text_size_desktop": 18,
+        "text_size_mobile": 14,
+        "label_color": "#5c5c5c",
+        "label_size_desktop": 16,
+        "label_size_mobile": 14,
+        "input_color": "#222222",
+        "input_border_color": "#5c5c5c",
+        "input_size_desktop": 18,
+        "input_size_mobile": 16,
+        "faq_border_color": "#c2bfbf",
+        "faq_question_color": "#1a1a1a",
+        "faq_toggle_background_color": "#e5e4e4",
+        "faq_question_size_desktop": 18,
+        "faq_question_size_mobile": 14,
+        "faq_answer_size_desktop": 18,
+        "faq_answer_size_mobile": 14,
+        "more_button_background_color": "#222222",
+        "more_button_text_color": "#ffffff",
+        "submit_background_color": "#dd3333",
+        "submit_text_color": "#ffffff",
+        "button_text_size_desktop": 18,
+        "button_text_size_mobile": 14,
+        "accent_color": "#dd3333",
+        "background_color": "#ffffff",
+        "padding_top": 88,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "contact_hero",
+    "contact_customer"
+  ]
+}

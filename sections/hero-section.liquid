@@ -1,0 +1,1463 @@
+{{ 'section-hero-section.css' | asset_url | stylesheet_tag }}
+{{ 'section-ticker-section.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign product = section.settings.product
+  assign variant = product.selected_or_first_available_variant
+  assign product_form_id = 'hero-product-form-' | append: section.id
+  assign fetch_priority = 'auto'
+  if section.index == 1
+    assign fetch_priority = 'high'
+  endif
+
+  assign button_link = section.settings.button_link
+  if button_link == blank and product != blank
+    assign button_link = product.url
+  endif
+
+  assign use_product_form = false
+  if product != blank and section.settings.enable_add_to_cart
+    assign use_product_form = true
+  endif
+
+  assign ticker_blocks = section.blocks | where: 'type', 'ticker_item'
+  assign feature_blocks = section.blocks | where: 'type', 'feature'
+-%}
+
+{%- style -%}
+  #HeroSection-{{ section.id }} {
+    --hero-accent: {{ section.settings.accent_color }};
+    --hero-heading-color: {{ section.settings.heading_color }};
+    --hero-heading-size-desktop: {{ section.settings.heading_size_desktop }}px;
+    --hero-heading-size-mobile: {{ section.settings.heading_size_mobile }}px;
+    --hero-heading-weight: {{ section.settings.heading_font_weight }};
+    --hero-heading-style: {{ section.settings.heading_font_style }};
+    --hero-heading-line-height: {{ section.settings.heading_line_height | divided_by: 100.0 }};
+    --hero-heading-letter-spacing: {{ section.settings.heading_letter_spacing | divided_by: 100.0 }}em;
+    --hero-heading-transform: {{ section.settings.heading_text_transform }};
+
+    --hero-description-color: {{ section.settings.description_color }};
+    --hero-description-size-desktop: {{ section.settings.description_size_desktop }}px;
+    --hero-description-size-mobile: {{ section.settings.description_size_mobile }}px;
+    --hero-description-weight: {{ section.settings.description_font_weight }};
+    --hero-description-style: {{ section.settings.description_font_style }};
+    --hero-description-line-height: {{ section.settings.description_line_height | divided_by: 100.0 }};
+    --hero-description-letter-spacing: {{ section.settings.description_letter_spacing | divided_by: 100.0 }}em;
+    --hero-description-transform: {{ section.settings.description_text_transform }};
+
+    --hero-button-bg: {{ section.settings.button_background_color }};
+    --hero-button-color: {{ section.settings.button_text_color }};
+    --hero-button-size-desktop: {{ section.settings.button_text_size_desktop }}px;
+    --hero-button-size-mobile: {{ section.settings.button_text_size_mobile }}px;
+    --hero-button-weight: {{ section.settings.button_font_weight }};
+    --hero-button-style: {{ section.settings.button_font_style }};
+    --hero-button-line-height: {{ section.settings.button_line_height | divided_by: 100.0 }};
+    --hero-button-letter-spacing: {{ section.settings.button_letter_spacing | divided_by: 100.0 }}em;
+    --hero-button-transform: {{ section.settings.button_text_transform }};
+    --hero-quantity-size: {{ section.settings.quantity_text_size }}px;
+
+    --hero-feature-title-color: {{ section.settings.feature_title_color }};
+    --hero-feature-title-size-desktop: {{ section.settings.feature_title_size_desktop }}px;
+    --hero-feature-title-size-mobile: {{ section.settings.feature_title_size_mobile }}px;
+    --hero-feature-title-weight: {{ section.settings.feature_title_font_weight }};
+    --hero-feature-title-style: {{ section.settings.feature_title_font_style }};
+    --hero-feature-title-line-height: {{ section.settings.feature_title_line_height | divided_by: 100.0 }};
+    --hero-feature-title-letter-spacing: {{ section.settings.feature_title_letter_spacing | divided_by: 100.0 }}em;
+    --hero-feature-title-transform: {{ section.settings.feature_title_text_transform }};
+
+    --hero-feature-text-color: {{ section.settings.feature_text_color }};
+    --hero-feature-text-size-desktop: {{ section.settings.feature_text_size_desktop }}px;
+    --hero-feature-text-size-mobile: {{ section.settings.feature_text_size_mobile }}px;
+    --hero-feature-text-weight: {{ section.settings.feature_text_font_weight }};
+    --hero-feature-text-style: {{ section.settings.feature_text_font_style }};
+    --hero-feature-text-line-height: {{ section.settings.feature_text_line_height | divided_by: 100.0 }};
+    --hero-feature-text-letter-spacing: {{ section.settings.feature_text_letter_spacing | divided_by: 100.0 }}em;
+    --hero-feature-text-transform: {{ section.settings.feature_text_text_transform }};
+
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  #HeroSection-{{ section.id }} .hero-section__quantity .quantity__input,
+  #HeroSection-{{ section.id }} .hero-section__quantity .quantity__input:not(:focus-visible):not(.focused) {
+    background-color: #222222 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+  }
+
+{%- endstyle -%}
+
+{%- if use_product_form -%}
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- if section.settings.show_ticker and ticker_blocks.size > 0 -%}
+  <script src="{{ 'ticker-section.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+<section
+  id="HeroSection-{{ section.id }}"
+  class="hero-section section-{{ section.id }}-padding{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+>
+  <div class="hero-section__inner page-width">
+    <div class="hero-section__grid">
+      <div class="hero-section__content">
+        {%- unless section.settings.heading == blank -%}
+          <h1 class="hero-section__heading hero-section__preserve-breaks">
+            {{- section.settings.heading | escape -}}
+          </h1>
+        {%- endunless -%}
+
+        {%- unless section.settings.description == blank -%}
+          <div class="hero-section__description hero-section__preserve-breaks">
+            {{- section.settings.description | escape -}}
+          </div>
+        {%- endunless -%}
+
+        <div class="hero-section__actions">
+          {%- if use_product_form -%}
+            <product-form
+              class="hero-section__form"
+              data-section-id="{{ section.id }}"
+              data-hide-errors="false"
+            >
+              {%- form 'product', product, id: product_form_id, class: 'hero-section__actions-row' -%}
+                <input type="hidden" name="id" value="{{ variant.id }}" class="product-variant-id">
+
+                <button
+                  type="submit"
+                  name="add"
+                  class="hero-section__button"
+                  {% if variant.available == false or variant == null %}
+                    disabled
+                  {% endif %}
+                >
+                  <span class="hero-section__preserve-breaks">
+                    {%- if variant == null -%}
+                      {{ 'products.product.unavailable' | t }}
+                    {%- elsif variant.available == false -%}
+                      {{ 'products.product.sold_out' | t }}
+                    {%- else -%}
+                      {{- section.settings.button_label | escape -}}
+                    {%- endif -%}
+                  </span>
+                  {%- if section.settings.show_button_icon -%}
+                    <span class="svg-wrapper">{{ 'icon-pointer.svg' | inline_asset_content }}</span>
+                  {%- endif -%}
+                  {%- render 'loading-spinner' -%}
+                </button>
+
+                {%- if section.settings.show_quantity -%}
+                  <quantity-input class="hero-section__quantity quantity">
+                    <button class="quantity__button" name="minus" type="button">
+                      <span class="visually-hidden">
+                        {{- 'products.product.quantity.decrease' | t: product: product.title | escape -}}
+                      </span>
+                      <span class="svg-wrapper">{{ 'icon-minus.svg' | inline_asset_content }}</span>
+                    </button>
+                    <input
+                      class="quantity__input"
+                      type="number"
+                      name="quantity"
+                      value="{{ variant.quantity_rule.min | default: 1 }}"
+                      min="{{ variant.quantity_rule.min | default: 1 }}"
+                      {% if variant.quantity_rule.max != null %}
+                        max="{{ variant.quantity_rule.max }}"
+                      {% endif %}
+                      step="{{ variant.quantity_rule.increment | default: 1 }}"
+                      aria-label="{{ 'products.product.quantity.input_label' | t: product: product.title | escape }}"
+                    >
+                    <button class="quantity__button" name="plus" type="button">
+                      <span class="visually-hidden">
+                        {{- 'products.product.quantity.increase' | t: product: product.title | escape -}}
+                      </span>
+                      <span class="svg-wrapper">{{ 'icon-plus.svg' | inline_asset_content }}</span>
+                    </button>
+                  </quantity-input>
+                {%- endif -%}
+              {%- endform -%}
+            </product-form>
+          {%- else -%}
+            <div class="hero-section__actions-row">
+              {%- if section.settings.button_label != blank -%}
+                <a
+                  href="{{ button_link | default: '#' }}"
+                  class="hero-section__button"
+                  {% if button_link == blank %}
+                    aria-disabled="true"
+                    role="link"
+                  {% endif %}
+                >
+                  <span class="hero-section__preserve-breaks">{{ section.settings.button_label | escape }}</span>
+                  {%- if section.settings.show_button_icon -%}
+                    <span class="svg-wrapper">{{ 'icon-pointer.svg' | inline_asset_content }}</span>
+                  {%- endif -%}
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="hero-section__media">
+        {%- if section.settings.show_badge -%}
+          {%- if section.settings.badge_image != blank -%}
+            {{
+              section.settings.badge_image
+              | image_url: width: 240
+              | image_tag:
+                class: 'hero-section__badge hero-section__badge--image',
+                widths: '120, 160, 200, 240',
+                sizes: '(min-width: 990px) 10vw, 22vw',
+                alt: section.settings.badge_image.alt | default: section.settings.badge_line_1 | append: ' ' | append: section.settings.badge_line_2
+            }}
+          {%- else -%}
+            <div
+              class="hero-section__badge hero-section__badge--design"
+              style="
+                --hero-badge-size: {{ section.settings.badge_size }}px;
+                --hero-badge-top: {{ section.settings.badge_offset_top }}%;
+                --hero-badge-left: {{ section.settings.badge_offset_left }}%;
+              "
+            >
+              {%- render 'hero-badge' -%}
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+
+        {%- if section.settings.hero_image != blank -%}
+          {{
+            section.settings.hero_image
+            | image_url: width: 1200
+            | image_tag:
+              class: 'hero-section__image',
+              widths: '400, 600, 800, 1000, 1200',
+              sizes: '(min-width: 990px) 40vw, 90vw',
+              fetchpriority: fetch_priority,
+              alt: section.settings.hero_image.alt | default: product.title
+          }}
+        {%- elsif product != blank and product.featured_image != blank -%}
+          {{
+            product.featured_image
+            | image_url: width: 1200
+            | image_tag:
+              class: 'hero-section__image',
+              widths: '400, 600, 800, 1000, 1200',
+              sizes: '(min-width: 990px) 40vw, 90vw',
+              fetchpriority: fetch_priority,
+              alt: product.featured_image.alt | default: product.title
+          }}
+        {%- else -%}
+          <div class="hero-section__image-placeholder">
+            {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if feature_blocks.size > 0 -%}
+        <div class="hero-section__features">
+          {%- for block in feature_blocks -%}
+            {%- capture feature_title_style -%}
+              {%- if block.settings.title_color != blank -%}--hero-block-title-color: {{ block.settings.title_color }};{%- endif -%}
+              {%- if block.settings.title_size_desktop > 0 -%}--hero-block-title-size-desktop: {{ block.settings.title_size_desktop }}px;{%- endif -%}
+              {%- if block.settings.title_size_mobile > 0 -%}--hero-block-title-size-mobile: {{ block.settings.title_size_mobile }}px;{%- endif -%}
+              {%- if block.settings.title_font_weight != 'inherit' -%}--hero-block-title-weight: {{ block.settings.title_font_weight }};{%- endif -%}
+              {%- if block.settings.title_font_style != 'inherit' -%}--hero-block-title-style: {{ block.settings.title_font_style }};{%- endif -%}
+              {%- if block.settings.title_line_height > 0 -%}--hero-block-title-line-height: {{ block.settings.title_line_height | divided_by: 100.0 }};{%- endif -%}
+              {%- if block.settings.title_letter_spacing != 0 -%}--hero-block-title-letter-spacing: {{ block.settings.title_letter_spacing | divided_by: 100.0 }}em;{%- endif -%}
+              {%- if block.settings.title_text_transform != 'inherit' -%}--hero-block-title-transform: {{ block.settings.title_text_transform }};{%- endif -%}
+            {%- endcapture -%}
+            {%- capture feature_text_style -%}
+              {%- if block.settings.text_color != blank -%}--hero-block-text-color: {{ block.settings.text_color }};{%- endif -%}
+              {%- if block.settings.text_size_desktop > 0 -%}--hero-block-text-size-desktop: {{ block.settings.text_size_desktop }}px;{%- endif -%}
+              {%- if block.settings.text_size_mobile > 0 -%}--hero-block-text-size-mobile: {{ block.settings.text_size_mobile }}px;{%- endif -%}
+              {%- if block.settings.text_font_weight != 'inherit' -%}--hero-block-text-weight: {{ block.settings.text_font_weight }};{%- endif -%}
+              {%- if block.settings.text_font_style != 'inherit' -%}--hero-block-text-style: {{ block.settings.text_font_style }};{%- endif -%}
+              {%- if block.settings.text_line_height > 0 -%}--hero-block-text-line-height: {{ block.settings.text_line_height | divided_by: 100.0 }};{%- endif -%}
+              {%- if block.settings.text_letter_spacing != 0 -%}--hero-block-text-letter-spacing: {{ block.settings.text_letter_spacing | divided_by: 100.0 }}em;{%- endif -%}
+              {%- if block.settings.text_text_transform != 'inherit' -%}--hero-block-text-transform: {{ block.settings.text_text_transform }};{%- endif -%}
+            {%- endcapture -%}
+            <div class="hero-section__feature" {{ block.shopify_attributes }}>
+              <div class="hero-section__feature-icon{% if forloop.first %} hero-section__feature-icon--large{% else %} hero-section__feature-icon--small{% endif %}">
+                {{ 'hero-feature-checkmark.svg' | inline_asset_content }}
+              </div>
+              <div class="hero-section__feature-content">
+                {%- unless block.settings.title == blank -%}
+                  <h3
+                    class="hero-section__feature-title hero-section__preserve-breaks"
+                    {% if feature_title_style != blank %}style="{{ feature_title_style }}"{% endif %}
+                  >
+                    {{- block.settings.title | escape -}}
+                  </h3>
+                {%- endunless -%}
+                {%- unless block.settings.text == blank -%}
+                  <p
+                    class="hero-section__feature-text hero-section__preserve-breaks"
+                    {% if feature_text_style != blank %}style="{{ feature_text_style }}"{% endif %}
+                  >
+                    {{- block.settings.text | escape -}}
+                  </p>
+                {%- endunless -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.settings.show_ticker and ticker_blocks.size > 0 -%}
+    {%- render 'ticker-bar', section: section, modifier_class: 'ticker-section--in-hero' -%}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Hero section",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Mehr Energie.\nMehr Fokus.\nMehr du.",
+      "info": "Press Enter to start a new line."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "F-Komplex ist deine tägliche Unterstützung für mentale Klarheit, körperliche Vitalität und ein ausgeglichenes Wohlbefinden – entwickelt für moderne, aktive Lebensstile.",
+      "info": "Press Enter to start a new line."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image"
+    },
+    {
+      "type": "header",
+      "content": "Badge"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badge",
+      "label": "Show badge",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_image",
+      "label": "Badge image",
+      "info": "Optional. Upload a custom badge image to replace the built-in design."
+    },
+    {
+      "type": "text",
+      "id": "badge_line_1",
+      "label": "Badge top text",
+      "default": "MADE IN"
+    },
+    {
+      "type": "text",
+      "id": "badge_line_2",
+      "label": "Badge bottom text",
+      "default": "GERMANY"
+    },
+    {
+      "type": "range",
+      "id": "badge_size",
+      "min": 72,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Badge size",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "badge_offset_top",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "%",
+      "label": "Badge vertical position",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "badge_offset_left",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "%",
+      "label": "Badge horizontal position",
+      "default": 24
+    },
+    {
+      "type": "color",
+      "id": "badge_background_color",
+      "label": "Badge background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "badge_border_color",
+      "label": "Badge border and text",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "badge_text_color",
+      "label": "Badge text color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "badge_accent_color",
+      "label": "Badge accent dots",
+      "default": "#e33b32"
+    },
+    {
+      "type": "header",
+      "content": "Heading typography"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "min": 24,
+      "max": 96,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size (desktop)",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size (mobile)",
+      "default": 36
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Heading font weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra-bold" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_style",
+      "label": "Heading font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "heading_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Heading line height",
+      "default": 105
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "min": -20,
+      "max": 30,
+      "step": 1,
+      "unit": "em",
+      "label": "Heading letter spacing",
+      "default": -3
+    },
+    {
+      "type": "select",
+      "id": "heading_text_transform",
+      "label": "Heading text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Description typography"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description color",
+      "default": "#5c5c5c"
+    },
+    {
+      "type": "range",
+      "id": "description_size_desktop",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "Description size (desktop)",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "description_size_mobile",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Description size (mobile)",
+      "default": 15
+    },
+    {
+      "type": "select",
+      "id": "description_font_weight",
+      "label": "Description font weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "description_font_style",
+      "label": "Description font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "description_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Description line height",
+      "default": 160
+    },
+    {
+      "type": "range",
+      "id": "description_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Description letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "description_text_transform",
+      "label": "Description text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "textarea",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Jetzt entdecken",
+      "info": "Press Enter to start a new line."
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "Used when add to cart is disabled. Defaults to product URL when a product is selected."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_button_icon",
+      "label": "Show button icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quantity",
+      "label": "Show quantity selector",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "button_background_color",
+      "label": "Button background color",
+      "default": "#e33b32"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "button_text_size_desktop",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Button text size (desktop)",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "button_text_size_mobile",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Button text size (mobile)",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "button_font_weight",
+      "label": "Button font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra-bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "select",
+      "id": "button_font_style",
+      "label": "Button font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "button_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Button line height",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "button_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Button letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "button_text_transform",
+      "label": "Button text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "range",
+      "id": "quantity_text_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Quantity number size",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Product"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_add_to_cart",
+      "label": "Enable add to cart",
+      "default": false,
+      "info": "When enabled, the button adds the selected product to cart instead of linking."
+    },
+    {
+      "type": "header",
+      "content": "Feature typography (default)"
+    },
+    {
+      "type": "color",
+      "id": "feature_title_color",
+      "label": "Feature title color",
+      "default": "#222222"
+    },
+    {
+      "type": "range",
+      "id": "feature_title_size_desktop",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "Feature title size (desktop)",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "feature_title_size_mobile",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Feature title size (mobile)",
+      "default": 18
+    },
+    {
+      "type": "select",
+      "id": "feature_title_font_weight",
+      "label": "Feature title font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra-bold" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
+      "id": "feature_title_font_style",
+      "label": "Feature title font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "feature_title_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Feature title line height",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "feature_title_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Feature title letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "feature_title_text_transform",
+      "label": "Feature title text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "color",
+      "id": "feature_text_color",
+      "label": "Feature description color",
+      "default": "#777777"
+    },
+    {
+      "type": "range",
+      "id": "feature_text_size_desktop",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Feature description size (desktop)",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "feature_text_size_mobile",
+      "min": 10,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Feature description size (mobile)",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "feature_text_font_weight",
+      "label": "Feature description font weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "feature_text_font_style",
+      "label": "Feature description font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "feature_text_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Feature description line height",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "feature_text_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Feature description letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "feature_text_text_transform",
+      "label": "Feature description text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Ticker"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_ticker",
+      "label": "Show announcement ticker",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "ticker_speed",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "label": "Ticker scroll speed",
+      "default": 40
+    },
+    {
+      "type": "color",
+      "id": "ticker_background_color",
+      "label": "Ticker background color",
+      "default": "#dd3333"
+    },
+    {
+      "type": "color",
+      "id": "ticker_pill_background_color",
+      "label": "Ticker item background color (default)",
+      "default": "#c92525",
+      "info": "Used for pill-style items when no per-item background is set."
+    },
+    {
+      "type": "header",
+      "content": "Ticker typography (default)"
+    },
+    {
+      "type": "color",
+      "id": "ticker_text_color",
+      "label": "Ticker text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "ticker_text_size_desktop",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Ticker text size (desktop)",
+      "default": 21
+    },
+    {
+      "type": "range",
+      "id": "ticker_text_size_mobile",
+      "min": 10,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Ticker text size (mobile)",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "ticker_font_weight",
+      "label": "Ticker font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra-bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "ticker_font_style",
+      "label": "Ticker font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "ticker_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Ticker line height",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "ticker_letter_spacing",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "em",
+      "label": "Ticker letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "ticker_text_transform",
+      "label": "Ticker text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#dd3333",
+      "info": "Used for icons, dividers, and feature checkmarks."
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "title",
+          "label": "Title",
+          "default": "Feature title",
+          "info": "Press Enter to start a new line."
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Feature description",
+          "info": "Press Enter to start a new line."
+        },
+        {
+          "type": "header",
+          "content": "Title style override"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Title color"
+        },
+        {
+          "type": "range",
+          "id": "title_size_desktop",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "label": "Title size (desktop)",
+          "default": 0,
+          "info": "0 = use section default"
+        },
+        {
+          "type": "range",
+          "id": "title_size_mobile",
+          "min": 0,
+          "max": 28,
+          "step": 1,
+          "unit": "px",
+          "label": "Title size (mobile)",
+          "default": 0,
+          "info": "0 = use section default"
+        },
+        {
+          "type": "select",
+          "id": "title_font_weight",
+          "label": "Title font weight",
+          "options": [
+            { "value": "inherit", "label": "Use section default" },
+            { "value": "400", "label": "Regular" },
+            { "value": "500", "label": "Medium" },
+            { "value": "600", "label": "Semi-bold" },
+            { "value": "700", "label": "Bold" },
+            { "value": "800", "label": "Extra-bold" }
+          ],
+          "default": "inherit"
+        },
+        {
+          "type": "select",
+          "id": "title_font_style",
+          "label": "Title font style",
+          "options": [
+            { "value": "inherit", "label": "Use section default" },
+            { "value": "normal", "label": "Normal" },
+            { "value": "italic", "label": "Italic" }
+          ],
+          "default": "inherit"
+        },
+        {
+          "type": "range",
+          "id": "title_line_height",
+          "min": 0,
+          "max": 200,
+          "step": 5,
+          "label": "Title line height",
+          "default": 0,
+          "info": "0 = use section default"
+        },
+        {
+          "type": "range",
+          "id": "title_letter_spacing",
+          "min": -20,
+          "max": 20,
+          "step": 1,
+          "unit": "em",
+          "label": "Title letter spacing",
+          "default": 0,
+          "info": "0 = use section default"
+        },
+        {
+          "type": "select",
+          "id": "title_text_transform",
+          "label": "Title text transform",
+          "options": [
+            { "value": "inherit", "label": "Use section default" },
+            { "value": "none", "label": "None" },
+            { "value": "uppercase", "label": "Uppercase" },
+            { "value": "lowercase", "label": "Lowercase" },
+            { "value": "capitalize", "label": "Capitalize" }
+          ],
+          "default": "inherit"
+        },
+        {
+          "type": "header",
+          "content": "Description style override"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Description color"
+        },
+        {
+          "type": "range",
+          "id": "text_size_desktop",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "label": "Description size (desktop)",
+          "default": 0,
+          "info": "0 = use section default"
+        },
+        {
+          "type": "range",
+          "id": "text_size_mobile",
+          "min": 0,
+          "max": 22,
+          "step": 1,
+          "unit": "px",
+          "label": "Description size (mobile)",
+          "default": 0,
+          "info": "0 = use section default"
+        },
+        {
+          "type": "select",
+          "id": "text_font_weight",
+          "label": "Description font weight",
+          "options": [
+            { "value": "inherit", "label": "Use section default" },
+            { "value": "300", "label": "Light" },
+            { "value": "400", "label": "Regular" },
+            { "value": "500", "label": "Medium" },
+            { "value": "600", "label": "Semi-bold" }
+          ],
+          "default": "inherit"
+        },
+        {
+          "type": "select",
+          "id": "text_font_style",
+          "label": "Description font style",
+          "options": [
+            { "value": "inherit", "label": "Use section default" },
+            { "value": "normal", "label": "Normal" },
+            { "value": "italic", "label": "Italic" }
+          ],
+          "default": "inherit"
+        },
+        {
+          "type": "range",
+          "id": "text_line_height",
+          "min": 0,
+          "max": 200,
+          "step": 5,
+          "label": "Description line height",
+          "default": 0,
+          "info": "0 = use section default"
+        },
+        {
+          "type": "range",
+          "id": "text_letter_spacing",
+          "min": -20,
+          "max": 20,
+          "step": 1,
+          "unit": "em",
+          "label": "Description letter spacing",
+          "default": 0,
+          "info": "0 = use section default"
+        },
+        {
+          "type": "select",
+          "id": "text_text_transform",
+          "label": "Description text transform",
+          "options": [
+            { "value": "inherit", "label": "Use section default" },
+            { "value": "none", "label": "None" },
+            { "value": "uppercase", "label": "Uppercase" },
+            { "value": "lowercase", "label": "Lowercase" },
+            { "value": "capitalize", "label": "Capitalize" }
+          ],
+          "default": "inherit"
+        }
+      ]
+    },
+    {
+      "type": "ticker_item",
+      "name": "Ticker item",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text (fallback)",
+          "default": "20 % RABATT MIT DEM CODE GETFIT20",
+          "info": "Used when bold/regular fields are empty. Press Enter to start a new line."
+        },
+        {
+          "type": "text",
+          "id": "text_bold",
+          "label": "Bold text"
+        },
+        {
+          "type": "text",
+          "id": "text_regular",
+          "label": "Regular text"
+        },
+        {
+          "type": "text",
+          "id": "text_bold_suffix",
+          "label": "Bold suffix"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Icon image",
+          "info": "Upload an SVG or PNG icon. Overrides the preset icon below when set."
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Preset icon",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "fire", "label": "Fire" },
+            { "value": "klarna", "label": "Klarna" }
+          ],
+          "default": "none",
+          "info": "Used when no icon image is uploaded."
+        },
+        {
+          "type": "color",
+          "id": "background_color",
+          "label": "Item background color"
+        },
+        {
+          "type": "header",
+          "content": "Text style override"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color"
+        },
+        {
+          "type": "range",
+          "id": "text_size_desktop",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "label": "Text size (desktop)",
+          "default": 0,
+          "info": "0 = use section default"
+        },
+        {
+          "type": "range",
+          "id": "text_size_mobile",
+          "min": 0,
+          "max": 22,
+          "step": 1,
+          "unit": "px",
+          "label": "Text size (mobile)",
+          "default": 0,
+          "info": "0 = use section default"
+        },
+        {
+          "type": "select",
+          "id": "text_font_weight",
+          "label": "Font weight",
+          "options": [
+            { "value": "inherit", "label": "Use section default" },
+            { "value": "400", "label": "Regular" },
+            { "value": "500", "label": "Medium" },
+            { "value": "600", "label": "Semi-bold" },
+            { "value": "700", "label": "Bold" },
+            { "value": "800", "label": "Extra-bold" }
+          ],
+          "default": "inherit"
+        },
+        {
+          "type": "select",
+          "id": "text_font_style",
+          "label": "Font style",
+          "options": [
+            { "value": "inherit", "label": "Use section default" },
+            { "value": "normal", "label": "Normal" },
+            { "value": "italic", "label": "Italic" }
+          ],
+          "default": "inherit"
+        },
+        {
+          "type": "range",
+          "id": "text_line_height",
+          "min": 0,
+          "max": 200,
+          "step": 5,
+          "label": "Line height",
+          "default": 0,
+          "info": "0 = use section default"
+        },
+        {
+          "type": "range",
+          "id": "text_letter_spacing",
+          "min": -20,
+          "max": 30,
+          "step": 1,
+          "unit": "em",
+          "label": "Letter spacing",
+          "default": 0,
+          "info": "0 = use section default"
+        },
+        {
+          "type": "select",
+          "id": "text_text_transform",
+          "label": "Text transform",
+          "options": [
+            { "value": "inherit", "label": "Use section default" },
+            { "value": "none", "label": "None" },
+            { "value": "uppercase", "label": "Uppercase" },
+            { "value": "lowercase", "label": "Lowercase" },
+            { "value": "capitalize", "label": "Capitalize" }
+          ],
+          "default": "inherit"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero section",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Hochwertige Inhaltsstoffe",
+            "text": "Ausgewählte Premium-Komponenten."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Sorgfältig geprüft",
+            "text": "Geprüfte Qualität nach Standards."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Für den täglichen Gebrauch geeignet",
+            "text": "Ideal für deine tägliche Routine."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Ohne unnötige Zusatzstoffe",
+            "text": "Ohne überflüssige Zusätze."
+          }
+        },
+        {
+          "type": "ticker_item",
+          "settings": {
+            "text": "NEU: KLARNA – KAUF AUF RECHNUNG",
+            "text_bold": "Neu: Klarna – ",
+            "text_regular": "Kauf auf Rechnung",
+            "icon": "klarna"
+          }
+        },
+        {
+          "type": "ticker_item",
+          "settings": {
+            "text": "20 % RABATT MIT DEM CODE GETFIT20",
+            "text_bold": "20 % Rabatt",
+            "text_regular": "mit dem Code ",
+            "text_bold_suffix": "GETFIT20",
+            "icon": "fire"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

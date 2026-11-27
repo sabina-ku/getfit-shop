@@ -1,0 +1,72 @@
+{%- comment -%}
+  Renders the product rating summary.
+
+  Accepts:
+  - section: {Object} Section object with rating settings
+  - modifier_class: {String} Optional extra class names
+  - layout: {String} 'inline' (default) or 'stacked'
+{%- endcomment -%}
+
+{%- if section.settings.show_rating -%}
+  {%- liquid
+    assign rating_value = section.settings.rating_value
+    assign rating_parts = rating_value | split: '.'
+    assign rating_whole = rating_parts[0] | plus: 0
+    assign rating_fraction = 0
+
+    if rating_parts.size > 1
+      assign rating_fraction = rating_parts[1] | slice: 0, 1 | plus: 0
+    endif
+
+    assign partial_star_fill = rating_fraction | times: 10
+    assign next_star_index = rating_whole | plus: 1
+    assign layout = layout | default: 'inline'
+  -%}
+
+  <div class="getfit-product-section__rating getfit-product-section__rating--{{ layout }}{% if modifier_class != blank %} {{ modifier_class }}{% endif %}">
+    <div class="getfit-product-section__stars" role="img" aria-label="{{ rating_value }} out of 5 stars">
+      {%- for i in (1..5) -%}
+        {%- if i <= rating_whole -%}
+          <svg class="getfit-product-section__star getfit-product-section__star--filled" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.5L14.9 9.1H22L16.5 13.4L18.8 20.5L12 16.4L5.2 20.5L7.5 13.4L2 9.1H9.1L12 2.5Z"/>
+          </svg>
+        {%- elsif i == next_star_index and partial_star_fill > 0 -%}
+          <span class="getfit-product-section__star-wrap" style="--star-fill: {{ partial_star_fill }}%;">
+            <svg class="getfit-product-section__star" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.5L14.9 9.1H22L16.5 13.4L18.8 20.5L12 16.4L5.2 20.5L7.5 13.4L2 9.1H9.1L12 2.5Z"/>
+            </svg>
+            <svg class="getfit-product-section__star getfit-product-section__star--filled getfit-product-section__star--partial" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.5L14.9 9.1H22L16.5 13.4L18.8 20.5L12 16.4L5.2 20.5L7.5 13.4L2 9.1H9.1L12 2.5Z"/>
+            </svg>
+          </span>
+        {%- else -%}
+          <svg class="getfit-product-section__star" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.5L14.9 9.1H22L16.5 13.4L18.8 20.5L12 16.4L5.2 20.5L7.5 13.4L2 9.1H9.1L12 2.5Z"/>
+          </svg>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="getfit-product-section__rating-meta">
+      {%- if section.settings.reviews_anchor != blank -%}
+        <a
+          href="{{ section.settings.reviews_anchor | escape }}"
+          class="getfit-product-section__rating-link"
+          data-reviews-link
+        >
+          <span class="getfit-product-section__rating-value">{{ rating_value }} / 5.0</span>
+          <span class="getfit-product-section__rating-dot" aria-hidden="true"></span>
+          <span class="getfit-product-section__rating-count">
+            {{ section.settings.review_count }} {{ section.settings.review_count_label | escape }}
+          </span>
+        </a>
+      {%- else -%}
+        <p class="getfit-product-section__rating-value">{{ rating_value }} / 5.0</p>
+        <span class="getfit-product-section__rating-dot" aria-hidden="true"></span>
+        <p class="getfit-product-section__rating-count">
+          {{ section.settings.review_count }} {{ section.settings.review_count_label | escape }}
+        </p>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}

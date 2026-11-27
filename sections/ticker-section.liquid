@@ -1,0 +1,370 @@
+{{ 'section-ticker-section.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign ticker_blocks = section.blocks | where: 'type', 'ticker_item'
+  assign show_on_mobile = section.settings.show_on_mobile
+  assign show_on_desktop = section.settings.show_on_desktop
+  assign ticker_visible = false
+  if ticker_blocks.size > 0
+    if show_on_mobile or show_on_desktop
+      assign ticker_visible = true
+    endif
+  endif
+-%}
+
+{%- if ticker_visible -%}
+  <script src="{{ 'ticker-section.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- if ticker_visible -%}
+  <div
+    id="TickerSection-{{ section.id }}"
+    class="ticker-section-wrapper section-{{ section.id }}-padding{% unless show_on_mobile %} ticker-section-wrapper--hide-mobile{% endunless %}{% unless show_on_desktop %} ticker-section-wrapper--hide-desktop{% endunless %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+  >
+    {%- render 'ticker-bar', section: section -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Ticker",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_mobile",
+      "label": "Show on mobile",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_desktop",
+      "label": "Show on desktop",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "ticker_speed",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "label": "Scroll speed",
+      "default": 40
+    },
+    {
+      "type": "color",
+      "id": "ticker_background_color",
+      "label": "Bar background color",
+      "default": "#dd3333"
+    },
+    {
+      "type": "color",
+      "id": "ticker_pill_background_color",
+      "label": "Item background color (default)",
+      "default": "#c92525",
+      "info": "Used for pill-style items when no per-item background is set."
+    },
+    {
+      "type": "header",
+      "content": "Typography (default)"
+    },
+    {
+      "type": "color",
+      "id": "ticker_text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "ticker_text_size_desktop",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Text size (desktop)",
+      "default": 21
+    },
+    {
+      "type": "range",
+      "id": "ticker_text_size_mobile",
+      "min": 10,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Text size (mobile)",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "ticker_font_weight",
+      "label": "Font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra-bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "ticker_font_style",
+      "label": "Font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "ticker_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Line height",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "ticker_letter_spacing",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "em",
+      "label": "Letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "ticker_text_transform",
+      "label": "Text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ticker_item",
+      "name": "Ticker item",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text (fallback)",
+          "default": "20 % RABATT MIT DEM CODE GETFIT20",
+          "info": "Used when bold/regular fields are empty. Press Enter to start a new line."
+        },
+        {
+          "type": "text",
+          "id": "text_bold",
+          "label": "Bold text"
+        },
+        {
+          "type": "text",
+          "id": "text_regular",
+          "label": "Regular text"
+        },
+        {
+          "type": "text",
+          "id": "text_bold_suffix",
+          "label": "Bold suffix"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Icon image",
+          "info": "Upload an SVG or PNG icon. Overrides the preset icon below when set."
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Preset icon",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "fire", "label": "Fire" },
+            { "value": "klarna", "label": "Klarna" }
+          ],
+          "default": "none",
+          "info": "Used when no icon image is uploaded."
+        },
+        {
+          "type": "color",
+          "id": "background_color",
+          "label": "Item background color"
+        },
+        {
+          "type": "header",
+          "content": "Text style override"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color"
+        },
+        {
+          "type": "range",
+          "id": "text_size_desktop",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "label": "Text size (desktop)",
+          "default": 0,
+          "info": "0 = use section default"
+        },
+        {
+          "type": "range",
+          "id": "text_size_mobile",
+          "min": 0,
+          "max": 22,
+          "step": 1,
+          "unit": "px",
+          "label": "Text size (mobile)",
+          "default": 0,
+          "info": "0 = use section default"
+        },
+        {
+          "type": "select",
+          "id": "text_font_weight",
+          "label": "Font weight",
+          "options": [
+            { "value": "inherit", "label": "Use section default" },
+            { "value": "400", "label": "Regular" },
+            { "value": "500", "label": "Medium" },
+            { "value": "600", "label": "Semi-bold" },
+            { "value": "700", "label": "Bold" },
+            { "value": "800", "label": "Extra-bold" }
+          ],
+          "default": "inherit"
+        },
+        {
+          "type": "select",
+          "id": "text_font_style",
+          "label": "Font style",
+          "options": [
+            { "value": "inherit", "label": "Use section default" },
+            { "value": "normal", "label": "Normal" },
+            { "value": "italic", "label": "Italic" }
+          ],
+          "default": "inherit"
+        },
+        {
+          "type": "range",
+          "id": "text_line_height",
+          "min": 0,
+          "max": 200,
+          "step": 5,
+          "label": "Line height",
+          "default": 0,
+          "info": "0 = use section default"
+        },
+        {
+          "type": "range",
+          "id": "text_letter_spacing",
+          "min": -20,
+          "max": 30,
+          "step": 1,
+          "unit": "em",
+          "label": "Letter spacing",
+          "default": 0,
+          "info": "0 = use section default"
+        },
+        {
+          "type": "select",
+          "id": "text_text_transform",
+          "label": "Text transform",
+          "options": [
+            { "value": "inherit", "label": "Use section default" },
+            { "value": "none", "label": "None" },
+            { "value": "uppercase", "label": "Uppercase" },
+            { "value": "lowercase", "label": "Lowercase" },
+            { "value": "capitalize", "label": "Capitalize" }
+          ],
+          "default": "inherit"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ticker",
+      "blocks": [
+        {
+          "type": "ticker_item",
+          "settings": {
+            "text": "NEU: KLARNA – KAUF AUF RECHNUNG",
+            "text_bold": "Neu: Klarna – ",
+            "text_regular": "Kauf auf Rechnung",
+            "icon": "klarna"
+          }
+        },
+        {
+          "type": "ticker_item",
+          "settings": {
+            "text": "20 % RABATT MIT DEM CODE GETFIT20",
+            "text_bold": "20 % Rabatt",
+            "text_regular": "mit dem Code ",
+            "text_bold_suffix": "GETFIT20",
+            "icon": "fire",
+            "background_color": "#c92525"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

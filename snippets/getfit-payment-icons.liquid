@@ -1,0 +1,16 @@
+{%- comment -%}
+  Payment icons, rendered from the payment methods enabled in Shopify (same method as Denta-M).
+
+  Accepts:
+  - modifier_class: {String} Optional extra class names, e.g. 'getfit-payment-icons--compact'
+{%- endcomment -%}
+
+{{ 'getfit-shared.css' | asset_url | stylesheet_tag }}
+
+<ul class="getfit-payment-icons{% if modifier_class != blank %} {{ modifier_class }}{% endif %}" role="list">
+  {%- for type in shop.enabled_payment_types -%}
+    <li class="getfit-payment-icons__item">
+      {{- type | payment_type_svg_tag: class: 'icon icon--full-color' -}}
+    </li>
+  {%- endfor -%}
+</ul>

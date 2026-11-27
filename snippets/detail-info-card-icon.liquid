@@ -1,0 +1,27 @@
+{%- liquid
+  assign default_icons = 'detail-info-icon-energy.png,detail-info-icon-lightning.png,detail-info-icon-brain.png,detail-info-icon-heart.png' | split: ','
+  assign icon_index = card_index | default: 0
+  if icon_index > 3
+    assign icon_index = icon_index | modulo: 4
+  endif
+  assign default_icon = default_icons[icon_index]
+-%}
+
+<div class="detail-info-section__card-icon{% if block.settings.icon_dark_background %} detail-info-section__card-icon--dark{% endif %}" aria-hidden="true">
+  {%- if block.settings.icon != blank -%}
+    {{
+      block.settings.icon
+      | image_url: width: 100
+      | image_tag: class: 'detail-info-section__card-icon-image', loading: 'lazy', alt: ''
+    }}
+  {%- else -%}
+    <img
+      class="detail-info-section__card-icon-image"
+      src="{{ default_icon | asset_url }}"
+      alt=""
+      width="50"
+      height="50"
+      loading="lazy"
+    >
+  {%- endif -%}
+</div>

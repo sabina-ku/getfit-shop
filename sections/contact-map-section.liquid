@@ -1,0 +1,1157 @@
+{{ 'section-contact-map-section.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign show_on_mobile = section.settings.show_on_mobile
+  assign show_on_desktop = section.settings.show_on_desktop
+-%}
+
+{%- style -%}
+  #ContactMapSection-{{ section.id }} {
+    --contact-map-accent: {{ section.settings.accent_color }};
+    --contact-map-background: {{ section.settings.background_color }};
+    --contact-map-heading-color: {{ section.settings.heading_color }};
+    --contact-map-label-color: {{ section.settings.label_color }};
+    --contact-map-input-color: {{ section.settings.input_color }};
+    --contact-map-border-color: {{ section.settings.input_border_color }};
+    --contact-map-consent-color: {{ section.settings.consent_color }};
+    --contact-map-button-bg: {{ section.settings.button_background_color }};
+    --contact-map-button-color: {{ section.settings.button_text_color }};
+    --contact-map-card-bg: {{ section.settings.card_background_color }};
+    --contact-map-card-text-color: {{ section.settings.card_text_color }};
+    --contact-map-badge-filled-bg: {{ section.settings.badge_filled_background_color }};
+    --contact-map-badge-filled-color: {{ section.settings.badge_filled_text_color }};
+    --contact-map-badge-outline-color: {{ section.settings.badge_outline_color }};
+    --contact-map-newsletter-input-bg: {{ section.settings.newsletter_input_background_color }};
+    --contact-map-newsletter-button-bg: {{ section.settings.newsletter_button_background_color }};
+    --contact-map-newsletter-button-color: {{ section.settings.newsletter_button_icon_color }};
+
+    --contact-map-heading-size-desktop: {{ section.settings.heading_size_desktop }}px;
+    --contact-map-heading-size-mobile: {{ section.settings.heading_size_mobile }}px;
+    --contact-map-heading-weight: {{ section.settings.heading_font_weight }};
+    --contact-map-heading-style: {{ section.settings.heading_font_style }};
+    --contact-map-heading-line-height: {{ section.settings.heading_line_height | divided_by: 100.0 }};
+    --contact-map-heading-letter-spacing: {{ section.settings.heading_letter_spacing | divided_by: 100.0 }}em;
+    --contact-map-heading-transform: {{ section.settings.heading_text_transform }};
+
+    --contact-map-label-size-desktop: {{ section.settings.label_size_desktop }}px;
+    --contact-map-label-size-mobile: {{ section.settings.label_size_mobile }}px;
+    --contact-map-label-weight: {{ section.settings.label_font_weight }};
+    --contact-map-label-style: {{ section.settings.label_font_style }};
+    --contact-map-label-line-height: {{ section.settings.label_line_height | divided_by: 100.0 }};
+    --contact-map-label-letter-spacing: {{ section.settings.label_letter_spacing | divided_by: 100.0 }}em;
+    --contact-map-label-transform: {{ section.settings.label_text_transform }};
+
+    --contact-map-input-size-desktop: {{ section.settings.input_size_desktop }}px;
+    --contact-map-input-size-mobile: {{ section.settings.input_size_mobile }}px;
+    --contact-map-input-weight: {{ section.settings.input_font_weight }};
+    --contact-map-input-style: {{ section.settings.input_font_style }};
+    --contact-map-input-line-height: {{ section.settings.input_line_height | divided_by: 100.0 }};
+    --contact-map-input-letter-spacing: {{ section.settings.input_letter_spacing | divided_by: 100.0 }}em;
+    --contact-map-input-transform: {{ section.settings.input_text_transform }};
+
+    --contact-map-consent-size-desktop: {{ section.settings.consent_size_desktop }}px;
+    --contact-map-consent-size-mobile: {{ section.settings.consent_size_mobile }}px;
+    --contact-map-consent-weight: {{ section.settings.consent_font_weight }};
+    --contact-map-consent-style: {{ section.settings.consent_font_style }};
+    --contact-map-consent-line-height: {{ section.settings.consent_line_height | divided_by: 100.0 }};
+    --contact-map-consent-letter-spacing: {{ section.settings.consent_letter_spacing | divided_by: 100.0 }}em;
+
+    --contact-map-button-size-desktop: {{ section.settings.button_text_size_desktop }}px;
+    --contact-map-button-size-mobile: {{ section.settings.button_text_size_mobile }}px;
+    --contact-map-button-weight: {{ section.settings.button_font_weight }};
+    --contact-map-button-style: {{ section.settings.button_font_style }};
+    --contact-map-button-line-height: {{ section.settings.button_line_height | divided_by: 100.0 }};
+    --contact-map-button-letter-spacing: {{ section.settings.button_letter_spacing | divided_by: 100.0 }}em;
+    --contact-map-button-transform: {{ section.settings.button_text_transform }};
+
+    --contact-map-badge-size-desktop: {{ section.settings.badge_size_desktop }}px;
+    --contact-map-badge-size-mobile: {{ section.settings.badge_size_mobile }}px;
+    --contact-map-badge-weight: {{ section.settings.badge_font_weight }};
+    --contact-map-badge-style: {{ section.settings.badge_font_style }};
+
+    --contact-map-card-text-size-desktop: {{ section.settings.card_text_size_desktop }}px;
+    --contact-map-card-text-size-mobile: {{ section.settings.card_text_size_mobile }}px;
+    --contact-map-card-text-weight: {{ section.settings.card_text_font_weight }};
+    --contact-map-card-text-style: {{ section.settings.card_text_font_style }};
+    --contact-map-card-text-line-height: {{ section.settings.card_text_line_height | divided_by: 100.0 }};
+    --contact-map-card-text-letter-spacing: {{ section.settings.card_text_letter_spacing | divided_by: 100.0 }}em;
+
+    --contact-map-newsletter-input-size-desktop: {{ section.settings.newsletter_input_size_desktop }}px;
+    --contact-map-newsletter-input-size-mobile: {{ section.settings.newsletter_input_size_mobile }}px;
+    --contact-map-newsletter-input-weight: {{ section.settings.newsletter_input_font_weight }};
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  id="ContactMapSection-{{ section.id }}"
+  class="contact-map-section section-{{ section.id }}-padding{% unless show_on_mobile %} contact-map-section--hide-mobile{% endunless %}{% unless show_on_desktop %} contact-map-section--hide-desktop{% endunless %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+>
+  <div class="contact-map-section__inner page-width">
+    <div class="contact-map-section__grid">
+      <div class="contact-map-section__form-column">
+        {%- unless section.settings.heading == blank -%}
+          <h2 class="contact-map-section__heading contact-map-section__preserve-breaks">
+            {{- section.settings.heading | escape -}}
+          </h2>
+        {%- else -%}
+          <h2 class="visually-hidden">{{ 'templates.contact.form.title' | t }}</h2>
+        {%- endunless -%}
+
+        {%- liquid
+          assign contact_form_id = 'ContactMapForm-' | append: section.id
+          assign contact_form_class = 'contact-map-section__form'
+          if settings.animations_reveal_on_scroll
+            assign contact_form_class = contact_form_class | append: ' scroll-trigger animate--slide-in'
+          endif
+        -%}
+
+        {%- form 'contact', id: contact_form_id, class: contact_form_class -%}
+          {%- if form.posted_successfully? -%}
+            <p class="contact-map-section__form-status contact-map-section__form-status--success" tabindex="-1" autofocus>
+              {{ 'templates.contact.form.post_success' | t }}
+            </p>
+          {%- elsif form.errors -%}
+            <p class="contact-map-section__form-status contact-map-section__form-status--error" role="alert" tabindex="-1" autofocus>
+              {{ 'templates.contact.form.error_heading' | t }}
+            </p>
+          {%- endif -%}
+
+          <div class="contact-map-section__fields">
+            <div class="contact-map-section__field">
+              <label class="contact-map-section__label" for="ContactMapForm-name-{{ section.id }}">
+                {{- section.settings.name_label | escape -}}
+              </label>
+              <input
+                class="contact-map-section__input"
+                autocomplete="name"
+                type="text"
+                id="ContactMapForm-name-{{ section.id }}"
+                name="contact[{{ 'templates.contact.form.name' | t }}]"
+                value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+              >
+            </div>
+
+            <div class="contact-map-section__field">
+              <label class="contact-map-section__label" for="ContactMapForm-phone-{{ section.id }}">
+                {{- section.settings.phone_label | escape -}}
+              </label>
+              <input
+                class="contact-map-section__input"
+                type="tel"
+                id="ContactMapForm-phone-{{ section.id }}"
+                autocomplete="tel"
+                name="contact[{{ 'templates.contact.form.phone' | t }}]"
+                pattern="[0-9\-]*"
+                value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
+              >
+            </div>
+
+            <div class="contact-map-section__field">
+              <label class="contact-map-section__label" for="ContactMapForm-email-{{ section.id }}">
+                {{- section.settings.email_label | escape -}}
+              </label>
+              <input
+                class="contact-map-section__input"
+                autocomplete="email"
+                type="email"
+                id="ContactMapForm-email-{{ section.id }}"
+                name="contact[email]"
+                spellcheck="false"
+                autocapitalize="off"
+                value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+                aria-required="true"
+                {% if form.errors contains 'email' %}
+                  aria-invalid="true"
+                  aria-describedby="ContactMapForm-email-error-{{ section.id }}"
+                {% endif %}
+              >
+              {%- if form.errors contains 'email' -%}
+                <small class="contact-map-section__form-status contact-map-section__form-status--error" id="ContactMapForm-email-error-{{ section.id }}">
+                  {{ form.errors.translated_fields.email | capitalize }}
+                  {{ form.errors.messages.email }}
+                </small>
+              {%- endif -%}
+            </div>
+
+            <div class="contact-map-section__field">
+              <label class="contact-map-section__label" for="ContactMapForm-body-{{ section.id }}">
+                {{- section.settings.message_label | escape -}}
+              </label>
+              <textarea
+                class="contact-map-section__textarea"
+                rows="4"
+                id="ContactMapForm-body-{{ section.id }}"
+                name="contact[{{ 'templates.contact.form.comment' | t }}]"
+                placeholder="{{ section.settings.message_placeholder | escape }}"
+              >{{- form.body -}}</textarea>
+            </div>
+          </div>
+
+          {%- unless section.settings.consent_text == blank and section.settings.consent_text_secondary == blank -%}
+            <div class="contact-map-section__consent">
+           {%- unless section.settings.consent_text == blank -%}
+  {%- liquid
+    assign privacy_url = policies.privacy_policy.url | default: '/policies/privacy-policy'
+    assign consent_html = section.settings.consent_text | escape
+    assign consent_link = '<a href="' | append: privacy_url | append: '" target="_blank" rel="noopener">Datenschutzerklärung</a>'
+    assign consent_html = consent_html | replace: 'Datenschutzerklärung', consent_link
+  -%}
+  <p class="contact-map-section__preserve-breaks">{{ consent_html }}</p>
+{%- endunless -%}
+              {%- unless section.settings.consent_text_secondary == blank -%}
+                <p class="contact-map-section__preserve-breaks">{{ section.settings.consent_text_secondary | escape }}</p>
+              {%- endunless -%}
+            </div>
+          {%- endunless -%}
+
+          <button type="submit" class="contact-map-section__button">
+            <span class="contact-map-section__preserve-breaks">{{ section.settings.button_label | escape }}</span>
+            {%- if section.settings.show_button_icon -%}
+              <span class="svg-wrapper">{{ 'icon-contact-map-send.svg' | inline_asset_content }}</span>
+            {%- endif -%}
+          </button>
+        {%- endform -%}
+      </div>
+
+      <div class="contact-map-section__card-column">
+        <div class="contact-map-section__card">
+          <div class="contact-map-section__card-top">
+            {%- unless section.settings.badge_primary == blank and section.settings.badge_secondary == blank and section.settings.card_text == blank -%}
+              <div class="contact-map-section__card-intro">
+                {%- unless section.settings.badge_primary == blank and section.settings.badge_secondary == blank -%}
+                  <div class="contact-map-section__badges">
+                    {%- unless section.settings.badge_primary == blank -%}
+                      <span class="contact-map-section__badge contact-map-section__badge--filled">
+                        {{- section.settings.badge_primary | escape -}}
+                      </span>
+                    {%- endunless -%}
+                    {%- unless section.settings.badge_secondary == blank -%}
+                      <span class="contact-map-section__badge contact-map-section__badge--outline">
+                        {{- section.settings.badge_secondary | escape -}}
+                      </span>
+                    {%- endunless -%}
+                  </div>
+                {%- endunless -%}
+
+                {%- unless section.settings.card_text == blank -%}
+                  <p class="contact-map-section__card-text contact-map-section__preserve-breaks">
+                    {{- section.settings.card_text | escape -}}
+                  </p>
+                {%- endunless -%}
+              </div>
+            {%- endunless -%}
+
+            {%- if section.settings.show_newsletter -%}
+              {% form 'customer', class: 'contact-map-section__newsletter-form' %}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                <div class="contact-map-section__newsletter-field">
+                  <input
+                    id="ContactMapNewsletter-{{ section.id }}"
+                    type="email"
+                    name="contact[email]"
+                    class="contact-map-section__newsletter-input"
+                    placeholder="{{ section.settings.newsletter_placeholder | escape }}"
+                    value="{{ form.email }}"
+                    aria-required="true"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    autocomplete="email"
+                    {% if form.errors %}
+                      autofocus
+                      aria-invalid="true"
+                      aria-describedby="ContactMapNewsletter-error-{{ section.id }}"
+                    {% elsif form.posted_successfully? %}
+                      aria-describedby="ContactMapNewsletter-success-{{ section.id }}"
+                    {% endif %}
+                    required
+                  >
+                  <button
+                    type="submit"
+                    class="contact-map-section__newsletter-button"
+                    name="commit"
+                    aria-label="{{ section.settings.newsletter_button_label | escape }}"
+                  >
+                    <span class="svg-wrapper">{{ 'icon-arrow.svg' | inline_asset_content }}</span>
+                  </button>
+                </div>
+
+                {%- if form.errors -%}
+                  <p class="contact-map-section__newsletter-message" id="ContactMapNewsletter-error-{{ section.id }}">
+                    {{- form.errors.translated_fields.email | capitalize }}
+                    {{ form.errors.messages.email -}}
+                  </p>
+                {%- elsif form.posted_successfully? -%}
+                  <p class="contact-map-section__newsletter-message" id="ContactMapNewsletter-success-{{ section.id }}">
+                    {{ 'newsletter.success' | t }}
+                  </p>
+                {%- endif -%}
+              {% endform %}
+            {%- endif -%}
+          </div>
+
+          {%- if section.settings.card_image != blank -%}
+            <div class="contact-map-section__image-wrapper">
+              {{
+                section.settings.card_image
+                | image_url: width: 1400
+                | image_tag:
+                  class: 'contact-map-section__image',
+                  loading: 'lazy',
+                  widths: '375, 550, 750, 1100, 1400',
+                  sizes: '(min-width: 990px) 50vw, 100vw',
+                  alt: section.settings.card_image.alt | default: section.settings.heading | escape
+              }}
+            </div>
+          {%- elsif section.settings.show_default_image -%}
+            <div class="contact-map-section__image-wrapper">
+              <img
+                class="contact-map-section__image"
+                src="{{ 'contact-map-section-default.jpg' | asset_url }}"
+                alt="{{ section.settings.heading | escape }}"
+                loading="lazy"
+                width="700"
+                height="500"
+              >
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact-map-section",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_mobile",
+      "label": "Show on mobile",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_desktop",
+      "label": "Show on desktop",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Contact form"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Kontakt"
+    },
+    {
+      "type": "text",
+      "id": "name_label",
+      "label": "Name label",
+      "default": "name"
+    },
+    {
+      "type": "text",
+      "id": "name_placeholder",
+      "label": "Name placeholder",
+      "default": "Sabina K."
+    },
+    {
+      "type": "text",
+      "id": "phone_label",
+      "label": "Phone label",
+      "default": "TELEFON"
+    },
+    {
+      "type": "text",
+      "id": "phone_placeholder",
+      "label": "Phone placeholder",
+      "default": "+1 123-456-7890"
+    },
+    {
+      "type": "text",
+      "id": "email_label",
+      "label": "Email label",
+      "default": "E-MAIL-ADRESSE"
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email placeholder",
+      "default": "email@yourdomain.com"
+    },
+    {
+      "type": "text",
+      "id": "message_label",
+      "label": "Message label",
+      "default": "NACHRICHT"
+    },
+    {
+      "type": "text",
+      "id": "message_placeholder",
+      "label": "Message placeholder",
+      "default": "Deine Nachricht hier eingeben…"
+    },
+    {
+      "type": "textarea",
+      "id": "consent_text",
+      "label": "Consent text",
+      "default": "Mit dem Absenden stimme ich zu, Benachrichtigungen per SMS, E-Mail sowie gelegentliche Marketinginformationen zu erhalten. Die Häufigkeit kann variieren. Du kannst dich jederzeit abmelden. Es können Gebühren für Nachrichten und Daten anfallen."
+    },
+    {
+      "type": "textarea",
+      "id": "consent_text_secondary",
+      "label": "Secondary consent text",
+      "default": "Ich stimme zu, gelegentlich Marketingkommunikation zu erhalten."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Kontakt aufnehmen"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_button_icon",
+      "label": "Show button icon",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Newsletter card"
+    },
+    {
+      "type": "text",
+      "id": "badge_primary",
+      "label": "Primary badge",
+      "default": "Abonnieren"
+    },
+    {
+      "type": "text",
+      "id": "badge_secondary",
+      "label": "Secondary badge",
+      "default": "Newsletter"
+    },
+    {
+      "type": "textarea",
+      "id": "card_text",
+      "label": "Card text",
+      "default": "Bleibe immer auf dem neuesten Stand und erhalte exklusive Updates, Angebote und Neuigkeiten direkt in dein Postfach."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Show newsletter signup",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "newsletter_placeholder",
+      "label": "Newsletter email placeholder",
+      "default": "E-Mail-Adresse eingeben…"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_button_label",
+      "label": "Newsletter button label",
+      "default": "Subscribe",
+      "info": "Used for screen readers."
+    },
+    {
+      "type": "image_picker",
+      "id": "card_image",
+      "label": "Card image"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_default_image",
+      "label": "Show default image when no image is selected",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Heading style"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#222222"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size (desktop)",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 20,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size (mobile)",
+      "default": 32
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Heading font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_style",
+      "label": "Heading font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "heading_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Heading line height",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Heading letter spacing",
+      "default": -4
+    },
+    {
+      "type": "select",
+      "id": "heading_text_transform",
+      "label": "Heading text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Form field style"
+    },
+    {
+      "type": "color",
+      "id": "label_color",
+      "label": "Label color",
+      "default": "#5c5c5c"
+    },
+    {
+      "type": "color",
+      "id": "input_color",
+      "label": "Input text color",
+      "default": "#222222"
+    },
+    {
+      "type": "color",
+      "id": "input_border_color",
+      "label": "Input border color",
+      "default": "#5c5c5c"
+    },
+    {
+      "type": "range",
+      "id": "label_size_desktop",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Label size (desktop)",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "label_size_mobile",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Label size (mobile)",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "label_font_weight",
+      "label": "Label font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "label_font_style",
+      "label": "Label font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "label_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Label line height",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "label_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Label letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "label_text_transform",
+      "label": "Label text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "range",
+      "id": "input_size_desktop",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Input size (desktop)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "input_size_mobile",
+      "min": 14,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Input size (mobile)",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "input_font_weight",
+      "label": "Input font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "input_font_style",
+      "label": "Input font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "input_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Input line height",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "input_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Input letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "input_text_transform",
+      "label": "Input text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "color",
+      "id": "consent_color",
+      "label": "Consent text color",
+      "default": "#5c5c5c"
+    },
+    {
+      "type": "range",
+      "id": "consent_size_desktop",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Consent text size (desktop)",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "consent_size_mobile",
+      "min": 12,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "label": "Consent text size (mobile)",
+      "default": 13
+    },
+    {
+      "type": "select",
+      "id": "consent_font_weight",
+      "label": "Consent text font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "consent_font_style",
+      "label": "Consent text font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "consent_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Consent text line height",
+      "default": 140
+    },
+    {
+      "type": "range",
+      "id": "consent_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Consent text letter spacing",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Button style"
+    },
+    {
+      "type": "color",
+      "id": "button_background_color",
+      "label": "Button background",
+      "default": "#dd3333"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "button_text_size_desktop",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Button text size (desktop)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "button_text_size_mobile",
+      "min": 14,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Button text size (mobile)",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "button_font_weight",
+      "label": "Button font weight",
+      "options": [
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "select",
+      "id": "button_font_style",
+      "label": "Button font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "button_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Button line height",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "button_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Button letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "button_text_transform",
+      "label": "Button text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Card style"
+    },
+    {
+      "type": "color",
+      "id": "card_background_color",
+      "label": "Card background",
+      "default": "#222222"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Card text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "badge_filled_background_color",
+      "label": "Filled badge background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "badge_filled_text_color",
+      "label": "Filled badge text color",
+      "default": "#222222"
+    },
+    {
+      "type": "color",
+      "id": "badge_outline_color",
+      "label": "Outline badge color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "badge_size_desktop",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Badge text size (desktop)",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "badge_size_mobile",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Badge text size (mobile)",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "badge_font_weight",
+      "label": "Primary badge font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
+      "id": "badge_font_style",
+      "label": "Badge font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "card_text_size_desktop",
+      "min": 18,
+      "max": 36,
+      "step": 1,
+      "unit": "px",
+      "label": "Card text size (desktop)",
+      "default": 26
+    },
+    {
+      "type": "range",
+      "id": "card_text_size_mobile",
+      "min": 16,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Card text size (mobile)",
+      "default": 20
+    },
+    {
+      "type": "select",
+      "id": "card_text_font_weight",
+      "label": "Card text font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "card_text_font_style",
+      "label": "Card text font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "card_text_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Card text line height",
+      "default": 140
+    },
+    {
+      "type": "range",
+      "id": "card_text_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Card text letter spacing",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "newsletter_input_background_color",
+      "label": "Newsletter input background",
+      "default": "#ffffff33"
+    },
+    {
+      "type": "color",
+      "id": "newsletter_button_background_color",
+      "label": "Newsletter button background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "newsletter_button_icon_color",
+      "label": "Newsletter button icon color",
+      "default": "#222222"
+    },
+    {
+      "type": "range",
+      "id": "newsletter_input_size_desktop",
+      "min": 14,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Newsletter input size (desktop)",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "newsletter_input_size_mobile",
+      "min": 14,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Newsletter input size (mobile)",
+      "default": 15
+    },
+    {
+      "type": "select",
+      "id": "newsletter_input_font_weight",
+      "label": "Newsletter input font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#dd3333",
+      "info": "Used for input focus state."
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 120
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 120
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact-map-section",
+      "category": "Custom",
+      "settings": {
+        "heading": "Kontakt",
+        "name_label": "name",
+        "name_placeholder": "Sabina K.",
+        "phone_label": "TELEFON",
+        "phone_placeholder": "+1 123-456-7890",
+        "email_label": "E-MAIL-ADRESSE",
+        "email_placeholder": "email@yourdomain.com",
+        "message_label": "NACHRICHT",
+        "message_placeholder": "Deine Nachricht hier eingeben…",
+        "button_label": "Kontakt aufnehmen",
+        "show_button_icon": true,
+        "badge_primary": "Abonnieren",
+        "badge_secondary": "Newsletter",
+        "card_text": "Bleibe immer auf dem neuesten Stand und erhalte exklusive Updates, Angebote und Neuigkeiten direkt in dein Postfach.",
+        "show_newsletter": true,
+        "newsletter_placeholder": "E-Mail-Adresse eingeben…",
+        "show_default_image": true,
+        "heading_color": "#222222",
+        "heading_size_desktop": 56,
+        "heading_size_mobile": 32,
+        "heading_font_weight": "600",
+        "heading_letter_spacing": -4,
+        "accent_color": "#dd3333",
+        "background_color": "#ffffff",
+        "button_background_color": "#dd3333",
+        "card_background_color": "#222222",
+        "padding_top": 120,
+        "padding_bottom": 120
+      }
+    }
+  ]
+}
+{% endschema %}

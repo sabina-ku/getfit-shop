@@ -1,0 +1,73 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main_cart": {
+      "type": "main-cart",
+      "settings": {
+        "show_stock_status": false,
+        "stock_status_label": "In stock",
+        "stock_status_color": "#627d47",
+        "show_added_notice": true,
+        "added_message_template": "„[product]“ wurde deinem Warenkorb hinzugefügt.",
+        "show_shipping_banner": true,
+        "shipping_text_template": "Kostenlose Lieferung: Morgen – bei Bestellung innerhalb von 1 Stunde und 31 Minuten.",
+        "shipping_cutoff_hour": 14,
+        "shipping_cutoff_minute": 0,
+        "heading_product": "PRODUKT",
+        "heading_price": "PREIS",
+        "heading_quantity": "MENGE",
+        "heading_subtotal": "ZWISCHENSUMME",
+        "default_delivery_text": "Lieferzeit: 1 Werktag",
+        "default_unit_label": "90 Kapseln",
+        "product_contains_prefix": "Produkt enthält:",
+        "continue_shopping_label": "Weiter einkaufen",
+        "continue_shopping_url": "",
+        "guarantee_text": "30 Tage risikofrei testen oder Geld zurück",
+        "summary_heading": "WARENKORB-SUMME",
+        "subtotal_label": "Zwischensumme:",
+        "shipping_label": "Versand:",
+        "free_shipping_label": "Kostenloser Versand",
+        "paid_shipping_label": "Wird an der Kasse berechnet",
+        "free_shipping_threshold": 0,
+        "show_shipping_calculator_link": true,
+        "shipping_calculator_label": "Versand berechnen",
+        "shipping_calculator_text": "Die genauen Versandkosten werden an der Kasse berechnet.",
+        "total_label": "Gesamt:",
+        "show_vat_line": true,
+        "vat_rate": 19,
+        "vat_label": "inkl. MwSt.:",
+        "checkout_label": "ZUR KASSE",
+        "show_express_checkout": true,
+        "show_coupon": true,
+        "coupon_heading": "Gutschein",
+        "coupon_placeholder": "Gutscheincode eingeben",
+        "coupon_button_label": "Gutschein anwenden",
+        "empty_heading": "Dein Warenkorb ist leer",
+        "empty_text": "Entdecke unsere Produkte und füge Artikel zu deinem Warenkorb hinzu.",
+        "empty_button_label": "Weiter einkaufen",
+        "accent_color": "#dd3333",
+        "text_color": "#222222",
+        "muted_text_color": "#a69a9a",
+        "border_color": "#404041",
+        "background_color": "#ffffff",
+        "shipping_banner_background": "#e8f7d5",
+        "shipping_banner_text_color": "#264819",
+        "paypal_button_background": "#ffc43a",
+        "klarna_button_background": "#222222",
+        "padding_top": 20,
+        "padding_bottom": 80
+      }
+    }
+  },
+  "order": [
+    "main_cart"
+  ]
+}

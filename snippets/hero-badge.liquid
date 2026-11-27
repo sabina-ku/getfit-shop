@@ -1,0 +1,26 @@
+{% comment %}
+  Renders the hero Made in Germany badge from Figma SVG assets.
+{% endcomment %}
+
+<div class="hero-section__badge-seal" aria-label="Made in Germany">
+  <div class="hero-section__badge-composition">
+    <img
+      src="{{ 'hero-badge-text.svg' | asset_url }}"
+      alt=""
+      width="122"
+      height="122"
+      loading="lazy"
+      class="hero-section__badge-text-image"
+      aria-hidden="true"
+    >
+    <img
+      src="{{ 'hero-badge-flag.svg' | asset_url }}"
+      alt=""
+      width="61"
+      height="61"
+      loading="lazy"
+      class="hero-section__badge-flag-image"
+      aria-hidden="true"
+    >
+  </div>
+</div>

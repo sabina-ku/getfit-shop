@@ -1,0 +1,490 @@
+{%- liquid
+  assign continue_shopping_url = section.settings.continue_shopping_url
+  if continue_shopping_url == blank
+    assign continue_shopping_url = routes.all_products_collection_url
+  endif
+-%}
+
+<style>
+  .drawer {
+    visibility: hidden;
+  }
+</style>
+
+<style>
+  /* Slide 4: remove truck icon + "Kostenloser Versand" (the 30 Tage line stays) */
+  cart-drawer.getfit-cart-drawer .getfit-cart-drawer__trust-item:nth-child(2) {
+    display: none !important;
+  }
+
+  /* Slide 4: no big empty gap, footer sits right below the product */
+  cart-drawer.getfit-cart-drawer cart-drawer-items,
+  cart-drawer.getfit-cart-drawer .getfit-cart-drawer__form {
+    flex: 0 1 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  cart-drawer.getfit-cart-drawer .getfit-cart-drawer__footer-wrap {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  /* Slide 4: tighter spacing in the footer */
+  cart-drawer.getfit-cart-drawer .getfit-cart-drawer__footer {
+    gap: 1rem !important;
+    padding-top: 1rem !important;
+    padding-bottom: 1.2rem !important;
+  }
+  cart-drawer.getfit-cart-drawer .getfit-cart-drawer__summary-note {
+    margin-bottom: 0.6rem !important;
+  }
+  cart-drawer.getfit-cart-drawer .getfit-cart-drawer__payment-icons {
+    margin-top: 0.4rem !important;
+    margin-bottom: 0 !important;
+  }
+  cart-drawer.getfit-cart-drawer .getfit-cart-drawer__trust {
+    margin-top: 0.6rem !important;
+    gap: 0.4rem !important;
+  }
+
+  /* Remove the line under the product image row */
+  cart-drawer.getfit-cart-drawer .getfit-cart-drawer__footer-divider {
+    display: none !important;
+  }
+
+  @media screen and (max-width: 749px) {
+    cart-drawer.getfit-cart-drawer .drawer__inner {
+      width: 88% !important;
+      max-width: 88% !important;
+      margin-left: auto !important;
+    }
+  }
+
+  @media (max-width: 749px) {
+    /* less space between the DHL box and the product */
+    cart-drawer.getfit-cart-drawer .getfit-delivery-box { margin-bottom: 0.6rem !important; }
+    cart-drawer.getfit-cart-drawer .getfit-cart-drawer__items,
+    cart-drawer.getfit-cart-drawer .getfit-cart-drawer__line-items { padding-top: 0 !important; margin-top: 0 !important; }
+
+    /* quantity box: the top line is missing, draw the full border */
+    cart-drawer.getfit-cart-drawer .getfit-cart-drawer__quantity {
+      border: 1px solid #1f1f1f !important;
+      overflow: visible !important;
+    }
+  }
+</style>
+
+
+<cart-drawer
+  class="drawer getfit-cart-drawer{% if cart == empty %} is-empty{% endif %}"
+>
+  <div id="CartDrawer" class="cart-drawer">
+    <div id="CartDrawer-Overlay" class="cart-drawer__overlay"></div>
+    <div
+      class="drawer__inner getfit-cart-drawer__inner"
+      role="dialog"
+      aria-modal="true"
+      aria-label="{{ section.settings.heading | escape }}"
+      tabindex="-1"
+    >
+      {%- if cart == empty -%}
+        <div class="drawer__inner-empty getfit-cart-drawer__empty">
+          <div class="getfit-cart-drawer__empty-content">
+            <button
+              class="getfit-cart-drawer__close"
+              type="button"
+              onclick="this.closest('cart-drawer').close()"
+              aria-label="{{ 'accessibility.close' | t }}"
+            >
+              <span class="svg-wrapper">{{ 'icon-cart-drawer-close.svg' | inline_asset_content }}</span>
+            </button>
+            <h2 class="getfit-cart-drawer__empty-title">{{ section.settings.empty_heading | escape }}</h2>
+            {%- unless section.settings.empty_text == blank -%}
+              <p class="getfit-cart-drawer__empty-text">{{ section.settings.empty_text | escape }}</p>
+            {%- endunless -%}
+            <a href="{{ continue_shopping_url }}" class="getfit-cart-drawer__empty-button">
+              {{ section.settings.empty_button_label | escape }}
+            </a>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <div class="getfit-cart-drawer__header">
+        <h2 class="getfit-cart-drawer__title">{{ section.settings.heading | escape }}</h2>
+        <button
+          class="getfit-cart-drawer__close"
+          type="button"
+          onclick="this.closest('cart-drawer').close()"
+          aria-label="{{ 'accessibility.close' | t }}"
+        >
+          <span class="svg-wrapper">{{ 'icon-cart-drawer-close.svg' | inline_asset_content }}</span>
+        </button>
+      </div>
+
+      <cart-drawer-items
+        {% if cart == empty %}
+          class="is-empty"
+        {% endif %}
+      >
+        <form
+          action="{{ routes.cart_url }}"
+          id="CartDrawer-Form"
+          class="getfit-cart-drawer__form"
+          method="post"
+        >
+          <div id="CartDrawer-CartItems" class="getfit-cart-drawer__items js-contents">
+            {%- if cart != empty -%}
+              {%- if section.settings.show_shipping_banner -%}
+                {%- render 'getfit-delivery-box', modifier_class: 'getfit-cart-drawer__delivery' -%}
+              {%- endif -%}
+
+              <div class="getfit-cart-drawer__line-items">
+                {%- for item in cart.items -%}
+                  {%- liquid
+                    assign can_update_quantity = item.instructions.can_update_quantity | default: true
+                    assign can_remove = item.instructions.can_remove | default: true
+                    assign variant_label = blank
+
+                    if item.product.has_only_default_variant == false
+                      for option in item.options_with_values
+                        assign variant_label = option.name | append: ': ' | append: option.value
+                        break
+                      endfor
+                    endif
+
+                    if variant_label == blank
+                      assign unit_label = item.product.metafields.custom.unit_label.value | default: section.settings.default_unit_label
+                      if unit_label != blank
+                        assign variant_label = 'Größe: ' | append: unit_label
+                      endif
+                    endif
+                  -%}
+
+                  <article
+                    id="CartDrawer-Item-{{ item.index | plus: 1 }}"
+                    class="getfit-cart-drawer__item"
+                  >
+                    <div class="getfit-cart-drawer__item-media">
+                      {%- if item.image -%}
+                        <a href="{{ item.url }}" class="getfit-cart-drawer__item-image-link" tabindex="-1" aria-hidden="true">
+                          {{
+                            item.image
+                            | image_url: width: 300
+                            | image_tag:
+                              class: 'getfit-cart-drawer__item-image',
+                              loading: 'lazy',
+                              widths: '123, 246, 300',
+                              sizes: '12.3rem',
+                              alt: item.image.alt | escape
+                          }}
+                        </a>
+                      {%- endif -%}
+                    </div>
+
+                    <div class="getfit-cart-drawer__item-right">
+                      <div class="getfit-cart-drawer__item-main">
+                        <a href="{{ item.url }}" class="getfit-cart-drawer__item-title">
+                          {{- item.product.title | escape -}}
+                        </a>
+
+                        {%- comment -%}
+                          Old version (price per piece), kept for reference:
+                          {%- if item.original_price != item.final_price -%}
+                            <p class="getfit-cart-drawer__item-price">
+                              <s>{{ item.original_price | money_without_trailing_zeros }}</s>
+                              {{ item.final_price | money_without_trailing_zeros }}
+                            </p>
+                          {%- else -%}
+                            <p class="getfit-cart-drawer__item-price">{{ item.original_price | money_without_trailing_zeros }}</p>
+                          {%- endif -%}
+                        {%- endcomment -%}
+
+                        {%- comment -%} New: price for all pieces in the line (like rw-manufaktur), e.g. 2 pieces = 66,30€ {%- endcomment -%}
+                        {%- if item.original_line_price != item.final_line_price -%}
+                          <p class="getfit-cart-drawer__item-price">
+                            <s>{{ item.original_line_price | money_without_trailing_zeros }}</s>
+                            {{ item.final_line_price | money_without_trailing_zeros }}
+                          </p>
+                        {%- else -%}
+                          <p class="getfit-cart-drawer__item-price">{{ item.final_line_price | money_without_trailing_zeros }}</p>
+                        {%- endif -%}
+
+                        {%- unless variant_label == blank -%}
+                          <p class="getfit-cart-drawer__item-variant">{{ variant_label | escape }}</p>
+                        {%- endunless -%}
+                      </div>
+
+                      <div class="getfit-cart-drawer__item-controls">
+                        <div class="getfit-cart-drawer__quantity-row">
+                          <quantity-input class="getfit-cart-drawer__quantity">
+                            <button
+                              class="getfit-cart-drawer__quantity-button getfit-cart-drawer__quantity-button--minus"
+                              name="minus"
+                              type="button"
+                              {% if can_update_quantity == false %}
+                                disabled
+                              {% endif %}
+                            >
+                              <span class="visually-hidden">
+                                {{-
+                                  'products.product.quantity.decrease'
+                                  | t: product: item.product.title
+                                  | escape
+                                -}}
+                              </span>
+                              <span aria-hidden="true">-</span>
+                            </button>
+                            <input
+                              class="getfit-cart-drawer__quantity-input"
+                              type="number"
+                              data-quantity-variant-id="{{ item.variant.id }}"
+                              name="updates[]"
+                              value="{{ item.quantity }}"
+                              data-cart-quantity="{{ cart | item_count_for_variant: item.variant.id }}"
+                              min="0"
+                              data-min="{{ item.variant.quantity_rule.min }}"
+                              {% if item.variant.quantity_rule.max != null %}
+                                max="{{ item.variant.quantity_rule.max }}"
+                              {% endif %}
+                              step="{{ item.variant.quantity_rule.increment }}"
+                              aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}"
+                              id="Drawer-quantity-{{ item.index | plus: 1 }}"
+                              data-index="{{ item.index | plus: 1 }}"
+                              {% if can_update_quantity == false %}
+                                disabled
+                              {% endif %}
+                            >
+                            <button
+                              class="getfit-cart-drawer__quantity-button getfit-cart-drawer__quantity-button--plus"
+                              name="plus"
+                              type="button"
+                              {% if can_update_quantity == false %}
+                                disabled
+                              {% endif %}
+                            >
+                              <span class="visually-hidden">
+                                {{-
+                                  'products.product.quantity.increase'
+                                  | t: product: item.product.title
+                                  | escape
+                                -}}
+                              </span>
+                              <span aria-hidden="true">+</span>
+                            </button>
+                          </quantity-input>
+                          {%- render 'loading-spinner' -%}
+                        </div>
+
+                        <cart-remove-button
+                          id="CartDrawer-Remove-{{ item.index | plus: 1 }}"
+                          data-index="{{ item.index | plus: 1 }}"
+                          class="getfit-cart-drawer__remove"
+                          {% if can_remove == false %}
+                            hidden
+                          {% endif %}
+                        >
+                          <button
+                            type="button"
+                            class="getfit-cart-drawer__remove-button"
+                            aria-label="{{ section.settings.remove_label | escape }}"
+                          >
+                            <span class="svg-wrapper" aria-hidden="true">
+                              {{- 'icon-cart-drawer-trash.svg' | inline_asset_content -}}
+                            </span>
+                          </button>
+                        </cart-remove-button>
+                      </div>
+
+                      <p
+                        id="CartDrawer-LineItemError-{{ item.index | plus: 1 }}"
+                        class="getfit-cart-drawer__item-error"
+                        role="alert"
+                      >
+                        <small class="cart-item__error-text"></small>
+                      </p>
+                    </div>
+                  </article>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+
+            <p id="CartDrawer-LiveRegionText" class="visually-hidden" role="status"></p>
+            <p id="CartDrawer-LineItemStatus" class="visually-hidden" aria-hidden="true" role="status">
+              {{ 'accessibility.loading' | t }}
+            </p>
+          </div>
+          <div id="CartDrawer-CartErrors" role="alert"></div>
+        </form>
+      </cart-drawer-items>
+
+      <div class="drawer__footer getfit-cart-drawer__footer-wrap">
+        <hr class="getfit-cart-drawer__footer-divider" aria-hidden="true">
+        <div class="cart-drawer__footer getfit-cart-drawer__footer">
+          <div class="getfit-cart-drawer__summary">
+            <div class="getfit-cart-drawer__summary-row">
+              <p class="getfit-cart-drawer__summary-label">{{ section.settings.subtotal_label | escape }}</p>
+              <p class="getfit-cart-drawer__summary-total">{{ cart.total_price | money_without_trailing_zeros }}</p>
+            </div>
+            <p class="getfit-cart-drawer__summary-note">{{ section.settings.tax_note | escape }}</p>
+          </div>
+
+          <div class="getfit-cart-drawer__actions">
+            <button
+              type="submit"
+              id="CartDrawer-Checkout"
+              class="getfit-cart-drawer__button getfit-cart-drawer__button--primary"
+              name="checkout"
+              form="CartDrawer-Form"
+              {% if cart == empty %}
+                disabled
+              {% endif %}
+            >
+              <span>
+                {{- section.settings.checkout_label | escape }}
+                {{ cart.total_price | money_without_trailing_zeros -}}
+              </span>
+            </button>
+          </div>
+
+          {%- if section.settings.show_payment_icons -%}
+            <div class="getfit-cart-drawer__payment-icons">
+              {%- if section.settings.payment_icons_image != blank -%}
+                {{
+                  section.settings.payment_icons_image
+                  | image_url: width: 1062
+                  | image_tag:
+                    class: 'getfit-cart-drawer__payment-icons-image',
+                    loading: 'lazy',
+                    widths: '531, 1062',
+                    sizes: '100vw',
+                    alt: section.settings.payment_icons_image.alt | default: 'Payment methods' | escape
+                }}
+              {%- else -%}
+                {%- render 'getfit-payment-icons', modifier_class: 'getfit-payment-icons--compact' -%}
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+          {%- unless section.settings.guarantee_text == blank and section.settings.free_shipping_text == blank -%}
+            <div class="getfit-cart-drawer__trust">
+              {%- unless section.settings.guarantee_text == blank -%}
+                <div class="getfit-cart-drawer__trust-item">
+                  <span class="svg-wrapper" aria-hidden="true">{{ 'icon-cart-drawer-guarantee.svg' | inline_asset_content }}</span>
+                  <span>{{ section.settings.guarantee_text | escape }}</span>
+                </div>
+              {%- endunless -%}
+              {%- unless section.settings.free_shipping_text == blank -%}
+                <div class="getfit-cart-drawer__trust-item">
+                  <span class="svg-wrapper" aria-hidden="true">{{ 'icon-cart-drawer-shipping.svg' | inline_asset_content }}</span>
+                  <span>{{ section.settings.free_shipping_text | escape }}</span>
+                </div>
+              {%- endunless -%}
+            </div>
+          {%- endunless -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</cart-drawer>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "DEIN WARENKORB"
+    },
+    {
+      "type": "text",
+      "id": "empty_heading",
+      "label": "Empty cart heading",
+      "default": "DEIN WARENKORB IST LEER"
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Empty cart text",
+      "default": "Entdecke unsere Produkte und fülle deinen Warenkorb."
+    },
+    {
+      "type": "text",
+      "id": "empty_button_label",
+      "label": "Empty cart button label",
+      "default": "Weiter einkaufen"
+    },
+    {
+      "type": "url",
+      "id": "continue_shopping_url",
+      "label": "Continue shopping link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shipping_banner",
+      "label": "Show shipping banner",
+      "default": true
+    },
+    {
+      "type": "paragraph",
+      "content": "Shipping banner text is generated automatically (cutoff 12:30)."
+    },
+    {
+      "type": "text",
+      "id": "remove_label",
+      "label": "Remove button label",
+      "default": "Entfernen",
+      "info": "Used for the remove button screen reader label."
+    },
+    {
+      "type": "text",
+      "id": "default_unit_label",
+      "label": "Default size label",
+      "default": "90 Kapseln",
+      "info": "Shown as \"Größe: …\" when no variant option is available."
+    },
+    {
+      "type": "text",
+      "id": "subtotal_label",
+      "label": "Subtotal label",
+      "default": "GESAMTBETRAG"
+    },
+    {
+      "type": "text",
+      "id": "tax_note",
+      "label": "Tax and shipping note",
+      "default": "Gesamtbetrag inkl. Mehrwertsteuer"
+    },
+    {
+      "type": "text",
+      "id": "checkout_label",
+      "label": "Checkout button label",
+      "default": "Zur Kasse"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show payment icons",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_icons_image",
+      "label": "Payment icons image (optional, replaces the icons)"
+    },
+    {
+      "type": "text",
+      "id": "guarantee_text",
+      "label": "Guarantee text",
+      "default": "30 Tage risikofrei testen oder Geld zurück"
+    },
+    {
+      "type": "text",
+      "id": "free_shipping_text",
+      "label": "Free shipping text",
+      "default": "Kostenloser Versand"
+    }
+  ]
+}
+{% endschema %}

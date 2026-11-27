@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon">
+<rect width="50" height="50" rx="25" fill="var(--fill-0, #F6A5A5)"/>
+<path id="Vector" d="M23.6667 21.1H21V12H18.3333V21.1H15.6667V12H13V21.1C13 23.856 15.2133 26.092 18 26.261V38H21.3333V26.261C24.12 26.092 26.3333 23.856 26.3333 21.1V12H23.6667V21.1ZM30.3333 17.2V27.6H33.6667V38H37V12C33.32 12 30.3333 14.912 30.3333 17.2Z" fill="var(--fill-0, white)"/>
+</g>
+</svg>

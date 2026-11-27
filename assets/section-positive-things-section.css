@@ -1,0 +1,442 @@
+.positive-things-section {
+  --positive-things-accent: #dd3333;
+  --positive-things-background: #ffffff;
+  --positive-things-heading-color: #1a1a1a;
+  --positive-things-description-color: #4d4d4d;
+  --positive-things-pink-box-bg: #ffeaea;
+  --positive-things-dark-box-bg: #222222;
+  --positive-things-benefit-card-bg: #f8f8f8;
+  --positive-things-benefit-title-color: #222222;
+  --positive-things-benefit-text-color: #222222;
+  --positive-things-highlight-title-color: #dd3333;
+  --positive-things-dark-box-text-color: #ffffff;
+  background: var(--positive-things-background);
+}
+
+.positive-things-section__preserve-breaks {
+  white-space: pre-line;
+}
+
+.positive-things-section__inner {
+  max-width: 133rem;
+}
+
+.positive-things-section__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+  align-items: center;
+}
+
+.positive-things-section__header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.positive-things-section__heading {
+  margin: 0;
+  font-size: var(--positive-things-heading-size-mobile);
+  font-weight: var(--positive-things-heading-weight);
+  font-style: var(--positive-things-heading-style);
+  line-height: var(--positive-things-heading-line-height);
+  letter-spacing: var(--positive-things-heading-letter-spacing);
+  text-transform: var(--positive-things-heading-transform);
+  color: var(--positive-things-heading-color);
+}
+
+.positive-things-section__heading-accent {
+  color: var(--positive-things-accent);
+}
+
+.positive-things-section__description {
+  margin: 0;
+  max-width: 90rem;
+  font-size: var(--positive-things-description-size-mobile);
+  font-weight: var(--positive-things-description-weight);
+  font-style: var(--positive-things-description-style);
+  line-height: var(--positive-things-description-line-height);
+  letter-spacing: var(--positive-things-description-letter-spacing);
+  text-transform: var(--positive-things-description-transform);
+  color: var(--positive-things-description-color);
+}
+
+@media screen and (min-width: 750px) {
+  .positive-things-section__heading {
+    font-size: var(--positive-things-heading-size-desktop);
+  }
+
+  .positive-things-section__description {
+    font-size: var(--positive-things-description-size-desktop);
+  }
+
+}
+
+.positive-things-section__content {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  width: 100%;
+}
+
+@media screen and (min-width: 990px) {
+  .positive-things-section__content {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 3rem;
+  }
+}
+
+.positive-things-section__boxes {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.positive-things-section__boxes-left,
+.positive-things-section__boxes-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.positive-things-section__boxes-left {
+  flex: 1 1 auto;
+}
+
+.positive-things-section__boxes-right {
+  flex: 0 0 31.4rem;
+}
+
+@media screen and (max-width: 989px) {
+  .positive-things-section__boxes {
+    flex-direction: column;
+  }
+
+  .positive-things-section__boxes-right {
+    flex: 1 1 auto;
+  }
+}
+
+.positive-things-section__highlight-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  justify-content: center;
+  padding: 3rem 2.5rem;
+  border-radius: 1.5rem;
+}
+
+.positive-things-section__highlight-box--pink {
+  background: var(--positive-things-pink-box-bg);
+}
+
+.positive-things-section__highlight-box--dark {
+  min-height: 15.3rem;
+  background: var(--positive-things-dark-box-bg);
+}
+
+.positive-things-section__highlight-icon {
+  display: block;
+  width: 5rem;
+  height: 5rem;
+  object-fit: contain;
+}
+
+.positive-things-section__highlight-title {
+  margin: 0;
+  font-size: var(--positive-things-highlight-title-size-mobile);
+  font-weight: var(--positive-things-highlight-title-weight);
+  font-style: var(--positive-things-highlight-title-style);
+  line-height: var(--positive-things-highlight-title-line-height);
+  letter-spacing: var(--positive-things-highlight-title-letter-spacing);
+  text-transform: var(--positive-things-highlight-title-transform);
+}
+
+.positive-things-section__highlight-box--pink .positive-things-section__highlight-title {
+  color: var(--positive-things-highlight-title-color);
+}
+
+.positive-things-section__highlight-box--dark .positive-things-section__highlight-title {
+  color: var(--positive-things-dark-box-text-color);
+}
+
+@media screen and (min-width: 750px) {
+  .positive-things-section__highlight-title {
+      font-size: var(--positive-things-highlight-title-size-desktop);
+  }
+}
+
+.positive-things-section__image-box {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 24rem;
+  overflow: hidden;
+  border-radius: 3rem;
+}
+
+.positive-things-section__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 24rem;
+  object-fit: cover;
+  border-radius: 3rem;
+}
+
+.positive-things-section__image-box--running .positive-things-section__image {
+  object-position: 38% center;
+}
+
+.positive-things-section__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+}
+
+@media screen and (min-width: 990px) {
+  .positive-things-section__cards {
+    flex: 0 0 61.5rem;
+    width: 61.5rem;
+  }
+}
+
+.positive-things-section__benefit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  justify-content: center;
+  min-height: 25.5rem;
+  padding: 3rem 3.5rem;
+  border-radius: 3rem;
+  background: var(--positive-things-benefit-card-bg);
+}
+
+.positive-things-section__benefit-icon {
+  display: block;
+  width: 5rem;
+  height: 5rem;
+  object-fit: contain;
+}
+
+.positive-things-section__benefit-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.positive-things-section__benefit-title {
+  margin: 0;
+  font-size: var(--positive-things-block-benefit-title-size-mobile, var(--positive-things-benefit-title-size-mobile));
+  font-weight: var(--positive-things-benefit-title-weight);
+  font-style: var(--positive-things-benefit-title-style);
+  line-height: var(--positive-things-benefit-title-line-height);
+  letter-spacing: var(--positive-things-benefit-title-letter-spacing);
+  text-transform: var(--positive-things-benefit-title-transform);
+  color: var(--positive-things-benefit-title-color);
+}
+
+.positive-things-section__benefit-text {
+  margin: 0;
+  font-size: var(--positive-things-block-benefit-text-size-mobile, var(--positive-things-benefit-text-size-mobile));
+  font-weight: var(--positive-things-benefit-text-weight);
+  font-style: var(--positive-things-benefit-text-style);
+  line-height: var(--positive-things-benefit-text-line-height);
+  letter-spacing: var(--positive-things-benefit-text-letter-spacing);
+  text-transform: var(--positive-things-benefit-text-transform);
+  color: var(--positive-things-benefit-text-color);
+}
+
+@media screen and (min-width: 750px) {
+  .positive-things-section__benefit-title {
+    font-size: var(--positive-things-block-benefit-title-size-desktop, var(--positive-things-benefit-title-size-desktop));
+  }
+
+  .positive-things-section__benefit-text {
+    font-size: var(--positive-things-block-benefit-text-size-desktop, var(--positive-things-benefit-text-size-desktop));
+  }
+}
+
+.positive-things-section__footer {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.positive-things-section__purchase-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.8rem;
+  align-items: stretch;
+  width: 100%;
+}
+
+.positive-things-section__form,
+.positive-things-section__purchase-form,
+product-form.positive-things-section__form {
+  display: block;
+  width: 100%;
+}
+
+quantity-input.positive-things-section__quantity {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: auto;
+}
+
+.positive-things-section__quantity.quantity {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  width: auto;
+  min-width: 13.3rem;
+  min-height: 5rem;
+  padding: 0 2.4rem;
+  border: 0.1rem solid #b3aaaa;
+  border-radius: 2.95rem;
+  color: #404041;
+  box-sizing: border-box;
+}
+
+.positive-things-section__quantity.quantity::before,
+.positive-things-section__quantity.quantity::after {
+  content: none;
+  display: none;
+}
+
+.positive-things-section__quantity-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.2rem;
+  height: 3rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #404041;
+  cursor: pointer;
+}
+
+.positive-things-section__quantity-button > * {
+  pointer-events: none;
+}
+
+.positive-things-section__quantity-button.disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.positive-things-section__quantity-minus {
+  display: block;
+  width: 1.2rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.positive-things-section__quantity-plus {
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.positive-things-section__quantity-input,
+.positive-things-section__quantity-input:not(:focus-visible):not(.focused) {
+  width: 2.4rem;
+  min-width: 2.4rem;
+  height: 3rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #404041;
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 3rem;
+  text-align: center;
+  appearance: textfield;
+  box-shadow: none;
+}
+
+.positive-things-section__quantity-input:focus,
+.positive-things-section__quantity-input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.positive-things-section__quantity-input::-webkit-outer-spin-button,
+.positive-things-section__quantity-input::-webkit-inner-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.positive-things-section__add-to-cart {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  flex: 1 1 0;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 5rem;
+  margin-bottom: 0;
+  padding: 0 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: #222222;
+  color: #ffffff;
+  font-size: 1.8rem;
+  font-weight: 500;
+  line-height: 3rem;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.positive-things-section__add-to-cart > * {
+  pointer-events: none;
+}
+
+.positive-things-section__add-to-cart[disabled],
+.positive-things-section__add-to-cart[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.positive-things-section__add-to-cart.loading {
+  opacity: 0.85;
+}
+
+.positive-things-section__add-to-cart .loading__spinner {
+  position: absolute;
+  z-index: 1;
+  width: 2rem;
+  height: 2rem;
+}
+
+.positive-things-section__add-to-cart-icon svg {
+  display: block;
+  width: 2.1rem;
+  height: 2.1rem;
+}
+
+.positive-things-section__add-to-cart-icon svg path {
+  fill: currentColor;
+}
+
+@media screen and (max-width: 430px) {
+  .positive-things-section__add-to-cart {
+    padding: 0 1rem;
+    font-size: 1.5rem;
+  }
+}

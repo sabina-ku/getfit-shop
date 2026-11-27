@@ -1,0 +1,163 @@
+.product-info-section {
+  --product-info-accent: #dd3333;
+  --product-info-background: #ffffff;
+  --product-info-heading-color: #222222;
+  --product-info-border-color: #dd3333;
+  --product-info-pill-primary-bg: #222222;
+  --product-info-pill-secondary-bg: #dd3333;
+  --product-info-pill-color: #ffffff;
+  --product-info-title-color: #222222;
+  --product-info-body-color: #222222;
+  background: var(--product-info-background);
+}
+
+.product-info-section__preserve-breaks {
+  white-space: pre-line;
+}
+
+.product-info-section__inner {
+  max-width: 133rem;
+}
+
+.product-info-section__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+@media screen and (min-width: 750px) {
+  .product-info-section__stack {
+    gap: 5rem;
+  }
+}
+
+.product-info-section__heading {
+  margin: 0;
+  font-size: var(--product-info-heading-size-mobile);
+  font-weight: var(--product-info-heading-weight);
+  font-style: var(--product-info-heading-style);
+  line-height: var(--product-info-heading-line-height);
+  letter-spacing: var(--product-info-heading-letter-spacing);
+  text-transform: var(--product-info-heading-transform);
+  color: var(--product-info-heading-color);
+}
+
+.product-info-section__heading-accent {
+  color: var(--product-info-accent);
+}
+
+@media screen and (min-width: 750px) {
+  .product-info-section__heading {
+    font-size: var(--product-info-heading-size-desktop);
+  }
+}
+
+.product-info-section__box {
+  width: 100%;
+  border: 0.2rem solid var(--product-info-border-color);
+  border-radius: 4rem;
+  padding: 3.2rem 2.4rem;
+}
+
+.product-info-section__columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+}
+
+.product-info-section__column {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.product-info-section__pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 5rem;
+  border-radius: 999px;
+  padding: 1rem 3rem;
+  color: var(--product-info-pill-color);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.364;
+}
+
+.product-info-section__pill--primary {
+  background: var(--product-info-pill-primary-bg);
+}
+
+.product-info-section__pill--secondary {
+  background: var(--product-info-pill-secondary-bg);
+}
+
+@media screen and (max-width: 770px) {
+  .product-info-section__pill--primary{
+    font-size: 16px;
+  }
+  .product-info-section__pill--secondary{
+    font-size: 16px;
+  }
+}
+
+.product-info-section__column-body {
+  display: grid;
+  gap: 2.8rem;
+}
+
+.product-info-section__column-text {
+  margin: 0;
+  color: var(--product-info-body-color);
+  font-size: var(--product-info-answer-size-mobile);
+  font-weight: var(--product-info-answer-weight);
+  font-style: var(--product-info-answer-style);
+  line-height: 1.5;
+  letter-spacing: var(--product-info-answer-letter-spacing);
+  text-transform: var(--product-info-answer-transform);
+}
+
+.product-info-section__column--primary .product-info-section__column-body {
+  gap: 3rem;
+}
+
+.product-info-section__column-text--primary {
+  color: var(--product-info-title-color);
+  font-size: 2.8rem;
+  font-weight: 600;
+  font-style: var(--product-info-question-style);
+  line-height: 1.4;
+  letter-spacing: var(--product-info-question-letter-spacing);
+  text-transform: var(--product-info-question-transform);
+}
+
+@media screen and (min-width: 750px) {
+  .product-info-section__box {
+    padding: 4rem 6rem 6rem;
+  }
+
+  .product-info-section__columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5.5rem;
+  }
+
+  .product-info-section__column {
+    gap: 8.2rem;
+  }
+
+  .product-info-section__column-body {
+    gap: 5rem;
+  }
+
+  .product-info-section__column--primary .product-info-section__column-body {
+    gap: 5rem;
+  }
+
+  .product-info-section__column-text {
+    font-size: 17px;
+  }
+
+  .product-info-section__column-text--primary {
+    font-size: 2.8rem;
+  }
+}

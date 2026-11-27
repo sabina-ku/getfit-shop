@@ -1,0 +1,31 @@
+{%- comment -%}
+  Mobile product header: breadcrumb, rating, and stock badge.
+  Reordered below the gallery on mobile via CSS only.
+
+  Accepts:
+  - section: {Object} Section object
+  - product: {Object} Product object
+  - stock_status: {String} Stock status value
+{%- endcomment -%}
+
+{%- if section.settings.show_breadcrumb or section.settings.show_rating or stock_status != blank -%}
+  <div class="getfit-product-section__mobile-intro">
+    {%- if section.settings.show_breadcrumb or section.settings.show_rating -%}
+      <div class="getfit-product-section__mobile-intro-meta">
+        {%- if section.settings.show_breadcrumb -%}
+          <nav class="getfit-product-section__breadcrumb" aria-label="Breadcrumb">
+            <a href="{{ routes.root_url }}">{{ section.settings.breadcrumb_home_label | escape }}</a>
+            <span aria-hidden="true">/</span>
+            <a href="{{ routes.all_products_collection_url }}">{{ section.settings.breadcrumb_shop_label | escape }}</a>
+            <span aria-hidden="true">/</span>
+            <span class="getfit-product-section__breadcrumb-current">{{ product.title | escape }}</span>
+          </nav>
+        {%- endif -%}
+
+        {%- render 'getfit-product-rating', section: section, layout: 'stacked' -%}
+      </div>
+    {%- endif -%}
+
+    {%- render 'getfit-product-stock-badge', section: section, stock_status: stock_status, modifier_class: 'getfit-product-section__stock-badge--mobile' -%}
+  </div>
+{%- endif -%}

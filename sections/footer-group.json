@@ -1,0 +1,74 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "menu_account": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Menü",
+            "menu": "menu"
+          }
+        },
+        "menu_support": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Details",
+            "menu": "details"
+          }
+        },
+        "menu_navigation": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Informationen",
+            "menu": "informationen"
+          }
+        }
+      },
+      "block_order": [
+        "menu_account",
+        "menu_support",
+        "menu_navigation"
+      ],
+      "settings": {
+        "logo": "shopify://shop_images/Logo-GetFit_1.svg",
+        "logo_width": 208,
+        "logo_height": 72,
+        "description": "<p>F-Komplex steht für Qualität, moderne Rezepturen und eine einfache Integration in deinen Alltag. Entwickelt für Menschen mit einem aktiven und bewussten Lebensstil.</p>",
+        "show_payment": true,
+        "payment_heading": "Wir akzeptieren",
+        "payment_image": "shopify://shop_images/zahlung-icons_3e530333-7f36-4020-81b6-4dd726992d00.webp",
+        "payment_image_width": 300,
+        "show_social": false,
+        "social_facebook_url": "",
+        "social_instagram_url": "",
+        "copyright_text": "©Copyright | 2026 | getfit-shop.com",
+        "disclaimer_text": "Alle Preise verstehen sich inklusive gesetzlicher Mehrwertsteuer. Die durchgestrichenen Preise entsprechen dem vorherigen Preis in diesem Online-Shop.",
+        "menu_item_color": "#b1b1b1",
+        "menu_item_hover_color": "#ffffff",
+        "menu_item_font_weight": "400",
+        "background_color": "#222222",
+        "bottom_bar_color": "#161616",
+        "border_color": "#333333",
+        "heading_color": "#ffffff",
+        "text_color": "#808080",
+        "padding_top": 60,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

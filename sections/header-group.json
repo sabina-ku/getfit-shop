@@ -1,0 +1,95 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement-bar-language": {
+          "type": "language_selector",
+          "settings": {
+            "alignment": "left",
+            "custom_label": "",
+            "hide_on_mobile": false
+          }
+        },
+        "announcement-bar-currency": {
+          "type": "currency_selector",
+          "settings": {
+            "alignment": "left",
+            "custom_label": "",
+            "hide_on_mobile": false
+          }
+        },
+        "announcement-bar-social": {
+          "type": "social_follow",
+          "disabled": true,
+          "settings": {
+            "alignment": "right",
+            "follow_text": "Folge uns",
+            "show_facebook": true,
+            "facebook_url": "",
+            "show_instagram": true,
+            "instagram_url": "",
+            "hide_on_mobile": false
+          }
+        }
+      },
+      "block_order": [
+        "announcement-bar-language",
+        "announcement-bar-currency",
+        "announcement-bar-social"
+      ],
+      "disabled": true,
+      "settings": {
+        "background_color": "#222222",
+        "text_color": "#e6e6e6"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "show_second_header_desktop": true,
+        "show_second_header_mobile": false,
+        "sticky_first_header": true,
+        "sticky_on_phone": false,
+        "sticky_second_header": false,
+        "mobile_menu_banner_image": "shopify://shop_images/menu-banner-1.jpg",
+        "mobile_menu_banner_product": "",
+        "mobile_menu_show_search": false,
+        "mobile_menu_payment_image": "shopify://shop_images/zahlung-icons.webp",
+        "mobile_menu_payment_width": 300,
+        "logo": "shopify://shop_images/Logo-GetFit.svg",
+        "logo_width": 208,
+        "logo_height": 74,
+        "logo_position": "middle-left",
+        "mobile_logo_position": "left",
+        "menu": "main-menu",
+        "menu_type_desktop": "dropdown",
+        "sticky_header_type": "on-scroll-up",
+        "show_line_separator": false,
+        "color_scheme": "scheme-1",
+        "menu_color_scheme": "scheme-1",
+        "enable_country_selector": false,
+        "enable_language_selector": false,
+        "enable_customer_avatar": false,
+        "margin_bottom": 0,
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

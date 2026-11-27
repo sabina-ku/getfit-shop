@@ -1,0 +1,286 @@
+{{ 'section-announcement-bar.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign needs_localization = false
+  for block in section.blocks
+    if block.type == 'language_selector' or block.type == 'currency_selector'
+      assign needs_localization = true
+      break
+    endif
+  endfor
+-%}
+
+{%- if needs_localization -%}
+  {{ 'component-localization-form.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'localization-form.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .getfit-announcement-bar {
+    --announcement-bar-bg: {{ section.settings.background_color }};
+    --announcement-bar-text: {{ section.settings.text_color }};
+  }
+{%- endstyle -%}
+
+{%- if section.blocks.size > 0 -%}
+  <div
+    class="getfit-announcement-bar"
+    role="region"
+    aria-label="{{ 'sections.header.announcement' | t }}"
+  >
+    <div class="getfit-announcement-bar__container page-width">
+      <div class="getfit-announcement-bar__inner">
+        <div class="getfit-announcement-bar__group getfit-announcement-bar__group--left">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign block_alignment = block.settings.alignment
+              if block_alignment == blank
+                if block.type == 'social_follow'
+                  assign block_alignment = 'right'
+                else
+                  assign block_alignment = 'left'
+                endif
+              endif
+            -%}
+            {%- if block_alignment != 'right' -%}
+              {%- render 'announcement-bar-block', block: block, section: section -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        <div class="getfit-announcement-bar__group getfit-announcement-bar__group--right">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign block_alignment = block.settings.alignment
+              if block_alignment == blank
+                if block.type == 'social_follow'
+                  assign block_alignment = 'right'
+                else
+                  assign block_alignment = 'left'
+                endif
+              endif
+            -%}
+            {%- if block_alignment == 'right' -%}
+              {%- render 'announcement-bar-block', block: block, section: section -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "max_blocks": 12,
+  "class": "announcement-bar-section",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#222222"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#e6e6e6"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "language_selector",
+      "name": "Language selector",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "text",
+          "id": "custom_label",
+          "label": "Custom label",
+          "info": "Leave blank to use the current language code (e.g. DE)."
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_on_mobile",
+          "label": "Hide on mobile",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "currency_selector",
+      "name": "Currency selector",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "text",
+          "id": "custom_label",
+          "label": "Custom label",
+          "info": "Leave blank to use the current currency code (e.g. EUR)."
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_on_mobile",
+          "label": "Hide on mobile",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "social_follow",
+      "name": "Social follow",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "right"
+        },
+        {
+          "type": "text",
+          "id": "follow_text",
+          "label": "Follow text",
+          "default": "Folge uns"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_facebook",
+          "label": "Show Facebook icon",
+          "default": true
+        },
+        {
+          "type": "url",
+          "id": "facebook_url",
+          "label": "Facebook URL",
+          "info": "Overrides Theme settings > Social media when set."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_instagram",
+          "label": "Show Instagram icon",
+          "default": true
+        },
+        {
+          "type": "url",
+          "id": "instagram_url",
+          "label": "Instagram URL",
+          "info": "Overrides Theme settings > Social media when set."
+        },
+        {
+          "type": "paragraph",
+          "content": "Social links can be set here or in Theme settings > Social media."
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_on_mobile",
+          "label": "Hide on mobile",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "announcement",
+      "name": "Announcement text",
+      "settings": [
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Welcome to our store"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_on_mobile",
+          "label": "Hide on mobile",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement bar",
+      "blocks": [
+        {
+          "type": "language_selector"
+        },
+        {
+          "type": "currency_selector"
+        },
+        {
+          "type": "social_follow"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

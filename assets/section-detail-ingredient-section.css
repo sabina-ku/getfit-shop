@@ -1,0 +1,176 @@
+.detail-ingredient-section {
+  --detail-ingredient-background: #ffffff;
+  --detail-ingredient-box-background: #ffffff;
+  --detail-ingredient-box-border: #e4e4e4;
+  --detail-ingredient-row-border: #ececec;
+  --detail-ingredient-heading-color: #555555;
+  --detail-ingredient-label-color: #4a4a4a;
+  --detail-ingredient-value-color: #666666;
+  background: var(--detail-ingredient-background);
+}
+
+.detail-ingredient-section__preserve-breaks {
+  white-space: pre-line;
+}
+
+.detail-ingredient-section__inner {
+  max-width: 133rem;
+}
+
+.detail-ingredient-section__card {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  width: 100%;
+  padding: 3rem 2.4rem;
+  border: 0.1rem solid var(--detail-ingredient-box-border);
+  border-radius: 4rem;
+  background: var(--detail-ingredient-box-background);
+  overflow: hidden;
+}
+
+@media screen and (min-width: 750px) {
+  .detail-ingredient-section__card {
+    gap: 5rem;
+    padding: 5rem 4rem;
+  }
+}
+
+.detail-ingredient-section__heading {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: var(--detail-ingredient-heading-size-mobile);
+  font-weight: var(--detail-ingredient-heading-weight);
+  font-style: var(--detail-ingredient-heading-style);
+  line-height: var(--detail-ingredient-heading-line-height);
+  letter-spacing: var(--detail-ingredient-heading-letter-spacing);
+  text-transform: var(--detail-ingredient-heading-transform);
+  color: var(--detail-ingredient-heading-color);
+}
+
+@media screen and (min-width: 750px) {
+  .detail-ingredient-section__heading {
+    font-size: var(--detail-ingredient-heading-size-desktop);
+  }
+}
+
+.detail-ingredient-section__table {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  width: 100%;
+}
+
+@media screen and (min-width: 990px) {
+  .detail-ingredient-section__table {
+    flex-direction: row;
+    gap: 9rem;
+  }
+}
+
+.detail-ingredient-section__column {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 3rem;
+  min-width: 0;
+}
+
+.detail-ingredient-section__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  width: 100%;
+  min-width: 0;
+  padding-bottom: 2rem;
+  border-bottom: 0.1rem solid var(--detail-ingredient-row-border);
+}
+
+.detail-ingredient-section__label-wrap,
+.detail-ingredient-section__value-wrap {
+  border-bottom: 0;
+}
+
+.detail-ingredient-section__label-wrap {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  min-height: 5rem;
+  padding-bottom: 0;
+}
+
+.detail-ingredient-section__value-wrap {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  min-height: 5rem;
+  padding-bottom: 0;
+  padding-left: 2rem;
+}
+
+@media screen and (min-width: 750px) {
+  .detail-ingredient-section__value-wrap {
+    padding-left: 1.9rem;
+  }
+}
+
+.detail-ingredient-section__label {
+  margin: 0;
+  font-family: var(--font-body-family);
+  font-size: var(--detail-ingredient-label-size-mobile);
+  font-weight: var(--detail-ingredient-label-weight);
+  font-style: var(--detail-ingredient-label-style);
+  line-height: var(--detail-ingredient-label-line-height);
+  letter-spacing: var(--detail-ingredient-label-letter-spacing);
+  text-transform: var(--detail-ingredient-label-transform);
+  color: var(--detail-ingredient-label-color);
+}
+
+@media screen and (min-width: 750px) {
+  .detail-ingredient-section__label {
+    font-size: var(--detail-ingredient-label-size-desktop);
+  }
+}
+
+.detail-ingredient-section__value {
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-body-family);
+  font-size: var(--detail-ingredient-value-size-mobile);
+  font-weight: var(--detail-ingredient-value-weight);
+  font-style: var(--detail-ingredient-value-style);
+  line-height: var(--detail-ingredient-value-line-height);
+  letter-spacing: var(--detail-ingredient-value-letter-spacing);
+  text-transform: var(--detail-ingredient-value-transform);
+  text-align: right;
+  color: var(--detail-ingredient-value-color);
+  word-break: break-word;
+}
+
+@media screen and (min-width: 750px) {
+  .detail-ingredient-section__value {
+    font-size: var(--detail-ingredient-value-size-desktop);
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .detail-ingredient-section__row {
+    flex-direction: column;
+    gap: 0.8rem;
+    padding-bottom: 2rem;
+  }
+
+  .detail-ingredient-section__label-wrap,
+  .detail-ingredient-section__value-wrap {
+    width: 100%;
+    min-height: auto;
+    padding-left: 0;
+  }
+
+  .detail-ingredient-section__value {
+    text-align: left;
+  }
+}

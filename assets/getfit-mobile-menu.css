@@ -1,0 +1,313 @@
+/* GetFit mobile menu and mobile header (copied from the Sifuplex mobile menu, colors changed to red) */
+
+/* ---- Menu drawer ---- */
+.menu-drawer--getfit .getfit-mm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 1.6rem 2rem 2.4rem;
+  background: #ffffff;
+}
+
+/* Search bar */
+.getfit-mm__search {
+  display: flex;
+  align-items: stretch;
+  gap: 0.8rem;
+  margin: 0;
+}
+
+.getfit-mm__search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 4.4rem;
+  padding: 0 1.2rem;
+  border: 0.1rem solid #d9d9d9;
+  border-radius: 0.6rem;
+  background: #ffffff;
+  color: #1a1a1a;
+  font-family: inherit;
+  font-size: 1.6rem;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.getfit-mm__search-input::placeholder {
+  color: #888888;
+}
+
+.getfit-mm__search-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 4.4rem;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.6rem;
+  background: #dd3333;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.getfit-mm__search-submit .svg-wrapper {
+  display: block;
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+/* Menu links */
+.getfit-mm__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.getfit-mm__list > li {
+  margin: 0;
+}
+
+.getfit-mm__link {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.1rem 0;
+  color: #1a1a1a;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.getfit-mm__link:hover,
+.getfit-mm__link:focus {
+  color: #1a1a1a;
+}
+
+.getfit-mm__link--active .getfit-mm__link-text {
+  color: #dd3333;
+  font-weight: 600;
+}
+
+.getfit-mm__link-icon {
+  display: inline-flex;
+  flex: 0 0 2.8rem;
+  width: 2.8rem;
+  height: 2.8rem;
+  color: #333333;
+}
+
+.getfit-mm__link-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.getfit-mm__link-text {
+  flex: 1 1 auto;
+}
+
+.getfit-mm__link-arrow {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: #1a1a1a;
+  opacity: 0.45;
+}
+
+/* Submenus (only used if a menu item has children) */
+.getfit-mm__list .menu-drawer__getfit-link {
+  width: 100%;
+  padding: 1.1rem 0;
+  font-size: 1.5rem;
+}
+
+/* Konto row */
+.getfit-mm__account {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.4rem 0 0.4rem;
+  border-top: 0.1rem solid #e5e5e5;
+  color: #1a1a1a;
+  text-decoration: none;
+}
+
+.getfit-mm__account-icon {
+  display: inline-flex;
+  flex: 0 0 2.2rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  color: #333333;
+}
+
+.getfit-mm__account-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.getfit-mm__account-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  line-height: 1.3;
+}
+
+.getfit-mm__account-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.getfit-mm__account-sub {
+  font-size: 1.2rem;
+  opacity: 0.65;
+}
+
+/* 3 trust badges (red icons) */
+.getfit-mm__trust {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  padding: 1rem 0.6rem;
+  border-radius: 1rem;
+  background: #f2f2f2;
+}
+
+.getfit-mm__trust-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  text-align: center;
+}
+
+.getfit-mm__trust-icon {
+  display: block;
+  width: 3.4rem;
+  height: 3.4rem;
+  color: #dd3333;
+}
+
+.getfit-mm__trust-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.getfit-mm__trust-text {
+  color: #333333;
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* Payment icons */
+.getfit-mm__payment .getfit-payment-icons {
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.getfit-mm__payment .getfit-payment-icons__item svg,
+.getfit-payment-icons--menu .getfit-payment-icons__item svg {
+  height: 2rem;
+  width: auto;
+}
+
+/* ---- Mobile header: account icon next to the cart ---- */
+.header--getfit .header__account-icon {
+  display: none;
+}
+
+@media screen and (max-width: 989px) {
+  .header--getfit .header__account-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.4rem;
+    height: 3.4rem;
+    color: var(--header-text-strong, #1a1a1a);
+    text-decoration: none;
+  }
+
+  .header--getfit .header__account-icon .svg-wrapper {
+    display: block;
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+
+  .header--getfit .header__account-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* Banner image at the top of the mobile menu (links to the product) */
+.getfit-mm__banner {
+  display: block;
+  margin: 0 0 1.6rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.getfit-mm__banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Product thumbnail instead of an icon on product links */
+.getfit-mm__link-icon--thumb {
+  flex: 0 0 4.4rem;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 0.6rem;
+  overflow: hidden;
+  background: #f2f2f2;
+}
+
+.getfit-mm__link-icon--thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Menu is about 80% of the screen width on phones */
+@media screen and (max-width: 749px) {
+  .menu-drawer.menu-drawer--getfit {
+    width: 80vw;
+    max-width: 80vw;
+  }
+}
+
+/* Every menu icon sits in the same grey 4.4rem tile, so icons, texts and arrows line up */
+.getfit-mm__link-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 4.4rem;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 0.6rem;
+  background: #f2f2f2;
+  color: #333333;
+}
+
+.getfit-mm__link-icon svg {
+  display: block;
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+.getfit-mm__link {
+  gap: 1.4rem;
+}
+/* Product link in the mobile menu (GetFit Fitness F-Komplex) in bold */
+.getfit-mm__link[href*="/products/"] .getfit-mm__link-text {
+  font-weight: 700;
+}

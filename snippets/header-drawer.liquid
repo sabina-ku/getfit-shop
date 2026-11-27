@@ -1,0 +1,424 @@
+{{ 'getfit-mobile-menu.css' | asset_url | stylesheet_tag }}
+
+{% comment %}
+  Renders a header drawer menu for mobile and desktop.
+
+  Usage:
+  {% render 'header-drawer' %}
+{% endcomment %}
+
+<header-drawer data-breakpoint="{% if section.settings.menu_type_desktop == 'drawer' %}desktop{% else %}tablet{% endif %}">
+  <details id="Details-menu-drawer-container" class="menu-drawer-container">
+    <summary
+      class="header__icon header__icon--menu header__icon--summary link focus-inset"
+      aria-label="{{ 'sections.header.menu' | t }}"
+    >
+      <span>
+        {{- 'icon-hamburger-getfit.svg' | inline_asset_content -}}
+        {{- 'icon-close.svg' | inline_asset_content -}}
+      </span>
+    </summary>
+    <div id="menu-drawer" class="gradient menu-drawer motion-reduce menu-drawer--getfit color-{{ section.settings.menu_color_scheme }}">
+      <div class="menu-drawer__inner-container">
+        {%- comment -%}
+          NEW mobile menu design (copied from the Sifuplex mobile menu, colors changed to red):
+          search bar, menu links with icons and arrows, Konto row, 3 trust badges, payment icons.
+          The menu comes from a menu with the handle "mobile-menu" (Online Store > Navigation).
+          If that menu does not exist, the normal header menu is used.
+          The previous drawer code is kept at the bottom of this file inside a comment.
+        {%- endcomment -%}
+        {%- liquid
+          assign getfit_mm = linklists['mobile-menu']
+          if getfit_mm.links.size > 0
+            assign getfit_mm_links = getfit_mm.links
+          else
+            assign getfit_mm_links = section.settings.menu.links
+          endif
+        -%}
+        <div class="getfit-mm">
+          {%- if section.settings.mobile_menu_banner_image != blank -%}
+            {%- assign getfit_banner_url = section.settings.mobile_menu_banner_product.url | default: routes.all_products_collection_url -%}
+            <a href="{{ getfit_banner_url }}" class="getfit-mm__banner">
+              {{
+                section.settings.mobile_menu_banner_image
+                | image_url: width: 900
+                | image_tag: loading: 'lazy', widths: '450, 600, 900', sizes: '(max-width: 749px) 80vw, 400px', alt: section.settings.mobile_menu_banner_product.title
+              }}
+            </a>
+          {%- endif -%}
+
+          {%- if section.settings.mobile_menu_show_search -%}
+          <form action="{{ routes.search_url }}" method="get" role="search" class="getfit-mm__search">
+            <input type="hidden" name="type" value="product">
+            <input
+              class="getfit-mm__search-input"
+              type="search"
+              name="q"
+              autocomplete="off"
+              autocorrect="off"
+              aria-label="{{ 'general.search.search' | t }}"
+              placeholder="{{ 'general.search.search' | t }}"
+            >
+            <button type="submit" class="getfit-mm__search-submit" aria-label="{{ 'general.search.search' | t }}">
+              <span class="svg-wrapper">{{- 'icon-search.svg' | inline_asset_content -}}</span>
+            </button>
+          </form>
+          {%- endif -%}
+
+          <nav class="getfit-mm__nav">
+            <ul class="getfit-mm__list list-menu" role="list">
+              {%- for link in getfit_mm_links -%}
+                {%- assign getfit_mm_title = link.title | downcase -%}
+                               {%- if getfit_mm_title contains 'faq' -%}
+                  {%- assign getfit_mm_icon = 'kay-faq' -%}
+                {%- elsif getfit_mm_title contains 'kontakt' -%}
+                  {%- assign getfit_mm_icon = 'kay-kontakt' -%}
+                {%- else -%}
+                  {%- assign getfit_mm_icon = 'kay-allproducts' -%}
+                {%- endif -%}
+                <li>
+                  {%- if link.links != blank -%}
+                    <details id="Details-menu-drawer-menu-item-{{ forloop.index }}" class="menu-drawer__getfit-submenu">
+                      <summary
+                        id="HeaderDrawer-{{ link.handle }}"
+                        class="menu-drawer__getfit-link menu-drawer__getfit-link--summary link focus-inset{% if link.current or link.child_active %} menu-drawer__getfit-link--active{% endif %}"
+                      >
+                        {{ link.title | escape }}
+                        <span class="svg-wrapper menu-drawer__getfit-submenu-icon">
+                          {{- 'icon-caret.svg' | inline_asset_content -}}
+                        </span>
+                      </summary>
+                      <div
+                        id="link-{{ link.handle | escape }}"
+                        class="menu-drawer__submenu has-submenu gradient motion-reduce"
+                        tabindex="-1"
+                      >
+                        <div class="menu-drawer__inner-submenu">
+                          <button class="menu-drawer__close-button link link--text focus-inset" aria-expanded="true">
+                            <span class="svg-wrapper">
+                              {{- 'icon-arrow.svg' | inline_asset_content -}}
+                            </span>
+                            {{ link.title | escape }}
+                          </button>
+                          <ul class="menu-drawer__menu list-menu" role="list" tabindex="-1">
+                            {%- for childlink in link.links -%}
+                              <li>
+                                {%- if childlink.links == blank -%}
+                                  <a
+                                    id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
+                                    href="{{ childlink.url }}"
+                                    class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
+                                    {% if childlink.current %}
+                                      aria-current="page"
+                                    {% endif %}
+                                  >
+                                    {{ childlink.title | escape }}
+                                  </a>
+                                {%- else -%}
+                                  <details id="Details-menu-drawer-{{ link.handle }}-{{ childlink.handle }}">
+                                    <summary
+                                      id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
+                                      class="menu-drawer__menu-item link link--text list-menu__item focus-inset"
+                                    >
+                                      {{ childlink.title | escape }}
+                                      <span class="svg-wrapper">
+                                        {{- 'icon-arrow.svg' | inline_asset_content -}}
+                                      </span>
+                                      <span class="svg-wrapper">
+                                        {{- 'icon-caret.svg' | inline_asset_content -}}
+                                      </span>
+                                    </summary>
+                                    <div
+                                      id="childlink-{{ childlink.handle | escape }}"
+                                      class="menu-drawer__submenu has-submenu gradient motion-reduce"
+                                    >
+                                      <button
+                                        class="menu-drawer__close-button link link--text focus-inset"
+                                        aria-expanded="true"
+                                      >
+                                        <span class="svg-wrapper">
+                                          {{- 'icon-arrow.svg' | inline_asset_content -}}
+                                        </span>
+                                        {{ childlink.title | escape }}
+                                      </button>
+                                      <ul
+                                        class="menu-drawer__menu list-menu"
+                                        role="list"
+                                        tabindex="-1"
+                                      >
+                                        {%- for grandchildlink in childlink.links -%}
+                                          <li>
+                                            <a
+                                              id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
+                                              href="{{ grandchildlink.url }}"
+                                              class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %}"
+                                              {% if grandchildlink.current %}
+                                                aria-current="page"
+                                              {% endif %}
+                                            >
+                                              {{ grandchildlink.title | escape }}
+                                            </a>
+                                          </li>
+                                        {%- endfor -%}
+                                      </ul>
+                                    </div>
+                                  </details>
+                                {%- endif -%}
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+                        </div>
+                      </div>
+                    </details>
+                  {%- else -%}
+                    <a
+                      id="HeaderDrawer-{{ link.handle }}"
+                      href="{{ link.url }}"
+                      class="getfit-mm__link link focus-inset{% if link.current %} getfit-mm__link--active{% endif %}"
+                      {% if link.current %}
+                        aria-current="page"
+                      {% endif %}
+                    >
+                      {%- if link.type == 'product_link' and link.object.featured_image != blank -%}
+                        <span class="getfit-mm__link-icon getfit-mm__link-icon--thumb" aria-hidden="true">
+                          {{ link.object.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', widths: '60, 120', alt: '' }}
+                        </span>
+                      {%- else -%}
+                        <span class="getfit-mm__link-icon" aria-hidden="true">{%- render 'getfit-kay-icon', icon: getfit_mm_icon -%}</span>
+                      {%- endif -%}
+                      <span class="getfit-mm__link-text">{{ link.title | escape }}</span>
+                      <span class="getfit-mm__link-arrow" aria-hidden="true">
+                        <svg viewBox="0 0 10 16" width="8" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l6 6-6 6"/></svg>
+                      </span>
+                    </a>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </nav>
+
+          {%- comment -%} Konto row is always shown (set to a link here even if accounts are off) {%- endcomment -%}
+          {%- if true -%}
+            <a href="{{ routes.account_url }}" class="getfit-mm__account link focus-inset" rel="nofollow">
+              <span class="getfit-mm__account-icon svg-wrapper" aria-hidden="true">{{- 'icon-account.svg' | inline_asset_content -}}</span>
+              <span class="getfit-mm__account-text">
+                <span class="getfit-mm__account-title">Konto</span>
+                <span class="getfit-mm__account-sub">
+                  {%- if customer -%}
+                    {{ customer.first_name | default: customer.email | escape }}
+                  {%- else -%}
+                    Einloggen / Registrieren
+                  {%- endif -%}
+                </span>
+              </span>
+              <span class="getfit-mm__link-arrow" aria-hidden="true">
+                <svg viewBox="0 0 10 16" width="8" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l6 6-6 6"/></svg>
+              </span>
+            </a>
+          {%- endif -%}
+
+          <div class="getfit-mm__trust">
+            <div class="getfit-mm__trust-item">
+              <span class="getfit-mm__trust-icon" aria-hidden="true">{%- render 'getfit-kay-icon', icon: 'kay-safepayment' -%}</span>
+              <span class="getfit-mm__trust-text">Sichere<br>Bezahlung</span>
+            </div>
+            <div class="getfit-mm__trust-item">
+              <span class="getfit-mm__trust-icon" aria-hidden="true">{%- render 'getfit-kay-icon', icon: 'kay-quality' -%}</span>
+              <span class="getfit-mm__trust-text">Geprüfte<br>Qualität</span>
+            </div>
+            <div class="getfit-mm__trust-item">
+              <span class="getfit-mm__trust-icon" aria-hidden="true">{%- render 'getfit-kay-icon', icon: 'kay-package' -%}</span>
+              <span class="getfit-mm__trust-text">Schneller<br>Versand</span>
+            </div>
+          </div>
+
+          <div class="getfit-mm__payment">
+            {%- if section.settings.mobile_menu_payment_image != blank -%}
+              {%- capture getfit_pay_style -%}width:100%;max-width:{{ section.settings.mobile_menu_payment_width }}px;height:auto;display:block;margin:0 auto;{%- endcapture -%}
+              {{
+                section.settings.mobile_menu_payment_image
+                | image_url: width: 840
+                | image_tag: loading: 'lazy', widths: '300, 420, 600, 840', class: 'getfit-mm__payment-image', style: getfit_pay_style, alt: 'Zahlungsarten'
+              }}
+            {%- else -%}
+              {%- render 'getfit-payment-icons', modifier_class: 'getfit-payment-icons--menu' -%}
+            {%- endif -%}
+          </div>
+        </div>
+
+        {%- comment -%}
+          PREVIOUS drawer content (kept, not used):
+        <div class="menu-drawer__getfit-content">
+          <div class="menu-drawer__getfit-utilities">
+            {%- if shop.customer_accounts_enabled -%}
+              <div class="menu-drawer__getfit-account">
+                {%- if customer -%}
+                  <a href="{{ routes.account_url }}" class="menu-drawer__getfit-account-link" rel="nofollow">
+                    {{- 'customer.account_fallback' | t -}}
+                  </a>
+                {%- else -%}
+                  <a href="{{ routes.account_login_url }}" class="menu-drawer__getfit-account-link" rel="nofollow">
+                    {{- 'sections.header.sign_in' | t -}}
+                  </a>
+                  <span class="menu-drawer__getfit-account-separator" aria-hidden="true">/</span>
+                  <a href="{{ routes.account_register_url }}" class="menu-drawer__getfit-account-link" rel="nofollow">
+                    {{- 'sections.header.register' | t -}}
+                  </a>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+
+            <div class="menu-drawer__getfit-actions">
+              <div class="menu-drawer__getfit-icons">
+                <button type="button" class="menu-drawer__getfit-icon-link menu-drawer__getfit-icon-link--wishlist focus-inset" aria-label="{{ 'customer.account_fallback' | t }}">
+                  <span class="svg-wrapper">{{ 'icon-menu-heart.svg' | inline_asset_content }}</span>
+                </button>
+
+                <a href="{{ routes.cart_url }}" class="menu-drawer__getfit-icon-link menu-drawer__getfit-icon-link--cart link focus-inset" id="menu-drawer-cart-icon-bubble">
+                  <span class="menu-drawer__getfit-cart-icon">
+                    <span class="svg-wrapper">{{ 'icon-cart-bag.svg' | inline_asset_content }}</span>
+                    {%- if cart != empty -%}
+                      <span class="menu-drawer__getfit-cart-count" aria-hidden="true">
+                        {%- if cart.item_count < 100 -%}
+                          {{- cart.item_count -}}
+                        {%- else -%}
+                          99+
+                        {%- endif -%}
+                      </span>
+                    {%- endif -%}
+                  </span>
+                  <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
+                  {%- if cart != empty -%}
+                    <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
+                  {%- endif -%}
+                </a>
+              </div>
+
+              <div class="menu-drawer__getfit-cart-info">
+                <span class="menu-drawer__getfit-cart-label">{{ 'sections.header.cart_label' | t }}</span>
+                <span class="menu-drawer__getfit-cart-total">{{ cart.total_price | money }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-drawer__getfit-divider" aria-hidden="true"></div>
+
+          <nav class="menu-drawer__getfit-nav">
+            <ul class="menu-drawer__getfit-menu list-menu" role="list">
+              {%- for link in section.settings.menu.links -%}
+                <li>
+                  {%- if link.links != blank -%}
+                    <details id="Details-menu-drawer-menu-item-{{ forloop.index }}" class="menu-drawer__getfit-submenu">
+                      <summary
+                        id="HeaderDrawer-{{ link.handle }}"
+                        class="menu-drawer__getfit-link menu-drawer__getfit-link--summary link focus-inset{% if link.current or link.child_active %} menu-drawer__getfit-link--active{% endif %}"
+                      >
+                        {{ link.title | escape }}
+                        <span class="svg-wrapper menu-drawer__getfit-submenu-icon">
+                          {{- 'icon-caret.svg' | inline_asset_content -}}
+                        </span>
+                      </summary>
+                      <div
+                        id="link-{{ link.handle | escape }}"
+                        class="menu-drawer__submenu has-submenu gradient motion-reduce"
+                        tabindex="-1"
+                      >
+                        <div class="menu-drawer__inner-submenu">
+                          <button class="menu-drawer__close-button link link--text focus-inset" aria-expanded="true">
+                            <span class="svg-wrapper">
+                              {{- 'icon-arrow.svg' | inline_asset_content -}}
+                            </span>
+                            {{ link.title | escape }}
+                          </button>
+                          <ul class="menu-drawer__menu list-menu" role="list" tabindex="-1">
+                            {%- for childlink in link.links -%}
+                              <li>
+                                {%- if childlink.links == blank -%}
+                                  <a
+                                    id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
+                                    href="{{ childlink.url }}"
+                                    class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
+                                    {% if childlink.current %}
+                                      aria-current="page"
+                                    {% endif %}
+                                  >
+                                    {{ childlink.title | escape }}
+                                  </a>
+                                {%- else -%}
+                                  <details id="Details-menu-drawer-{{ link.handle }}-{{ childlink.handle }}">
+                                    <summary
+                                      id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
+                                      class="menu-drawer__menu-item link link--text list-menu__item focus-inset"
+                                    >
+                                      {{ childlink.title | escape }}
+                                      <span class="svg-wrapper">
+                                        {{- 'icon-arrow.svg' | inline_asset_content -}}
+                                      </span>
+                                      <span class="svg-wrapper">
+                                        {{- 'icon-caret.svg' | inline_asset_content -}}
+                                      </span>
+                                    </summary>
+                                    <div
+                                      id="childlink-{{ childlink.handle | escape }}"
+                                      class="menu-drawer__submenu has-submenu gradient motion-reduce"
+                                    >
+                                      <button
+                                        class="menu-drawer__close-button link link--text focus-inset"
+                                        aria-expanded="true"
+                                      >
+                                        <span class="svg-wrapper">
+                                          {{- 'icon-arrow.svg' | inline_asset_content -}}
+                                        </span>
+                                        {{ childlink.title | escape }}
+                                      </button>
+                                      <ul
+                                        class="menu-drawer__menu list-menu"
+                                        role="list"
+                                        tabindex="-1"
+                                      >
+                                        {%- for grandchildlink in childlink.links -%}
+                                          <li>
+                                            <a
+                                              id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
+                                              href="{{ grandchildlink.url }}"
+                                              class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %}"
+                                              {% if grandchildlink.current %}
+                                                aria-current="page"
+                                              {% endif %}
+                                            >
+                                              {{ grandchildlink.title | escape }}
+                                            </a>
+                                          </li>
+                                        {%- endfor -%}
+                                      </ul>
+                                    </div>
+                                  </details>
+                                {%- endif -%}
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+                        </div>
+                      </div>
+                    </details>
+                  {%- else -%}
+                    <a
+                      id="HeaderDrawer-{{ link.handle }}"
+                      href="{{ link.url }}"
+                      class="menu-drawer__getfit-link link focus-inset{% if link.current %} menu-drawer__getfit-link--active{% endif %}"
+                      {% if link.current %}
+                        aria-current="page"
+                      {% endif %}
+                    >
+                      {{ link.title | escape }}
+                    </a>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </nav>
+        </div>
+        {%- endcomment -%}
+      </div>
+    </div>
+  </details>
+</header-drawer>

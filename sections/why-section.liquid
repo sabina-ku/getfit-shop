@@ -1,0 +1,692 @@
+{{ 'section-why-section.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #WhySection-{{ section.id }} {
+    --why-accent: {{ section.settings.accent_color }};
+    --why-background: {{ section.settings.background_color }};
+    --why-heading-color: {{ section.settings.heading_color }};
+    --why-heading-size-desktop: {{ section.settings.heading_size_desktop }}px;
+    --why-heading-size-mobile: {{ section.settings.heading_size_mobile }}px;
+    --why-heading-weight: {{ section.settings.heading_font_weight }};
+    --why-heading-style: {{ section.settings.heading_font_style }};
+    --why-heading-line-height: {{ section.settings.heading_line_height | divided_by: 100.0 }};
+    --why-heading-letter-spacing: {{ section.settings.heading_letter_spacing | divided_by: 100.0 }}em;
+    --why-heading-transform: {{ section.settings.heading_text_transform }};
+
+    --why-description-color: {{ section.settings.description_color }};
+    --why-description-size-desktop: {{ section.settings.description_size_desktop }}px;
+    --why-description-size-mobile: {{ section.settings.description_size_mobile }}px;
+    --why-description-weight: {{ section.settings.description_font_weight }};
+    --why-description-style: {{ section.settings.description_font_style }};
+    --why-description-line-height: {{ section.settings.description_line_height | divided_by: 100.0 }};
+    --why-description-letter-spacing: {{ section.settings.description_letter_spacing | divided_by: 100.0 }}em;
+    --why-description-transform: {{ section.settings.description_text_transform }};
+
+    --why-number-size-desktop: {{ section.settings.number_size_desktop }}px;
+    --why-number-size-mobile: {{ section.settings.number_size_mobile }}px;
+    --why-number-weight: {{ section.settings.number_font_weight }};
+    --why-number-style: {{ section.settings.number_font_style }};
+    --why-number-line-height: {{ section.settings.number_line_height | divided_by: 100.0 }};
+    --why-number-letter-spacing: {{ section.settings.number_letter_spacing | divided_by: 100.0 }}em;
+
+    --why-reason-title-color: {{ section.settings.reason_title_color }};
+    --why-reason-title-size-desktop: {{ section.settings.reason_title_size_desktop }}px;
+    --why-reason-title-size-mobile: {{ section.settings.reason_title_size_mobile }}px;
+    --why-reason-title-weight: {{ section.settings.reason_title_font_weight }};
+    --why-reason-title-style: {{ section.settings.reason_title_font_style }};
+    --why-reason-title-line-height: {{ section.settings.reason_title_line_height | divided_by: 100.0 }};
+    --why-reason-title-letter-spacing: {{ section.settings.reason_title_letter_spacing | divided_by: 100.0 }}em;
+    --why-reason-title-transform: {{ section.settings.reason_title_text_transform }};
+
+    --why-reason-text-color: {{ section.settings.reason_text_color }};
+    --why-reason-text-size-desktop: {{ section.settings.reason_text_size_desktop }}px;
+    --why-reason-text-size-mobile: {{ section.settings.reason_text_size_mobile }}px;
+    --why-reason-text-weight: {{ section.settings.reason_text_font_weight }};
+    --why-reason-text-style: {{ section.settings.reason_text_font_style }};
+    --why-reason-text-line-height: {{ section.settings.reason_text_line_height | divided_by: 100.0 }};
+    --why-reason-text-letter-spacing: {{ section.settings.reason_text_letter_spacing | divided_by: 100.0 }}em;
+    --why-reason-text-transform: {{ section.settings.reason_text_text_transform }};
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  id="WhySection-{{ section.id }}"
+  class="why-section section-{{ section.id }}-padding{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+>
+  <div class="why-section__inner page-width">
+    <div class="why-section__grid{% if section.settings.image_position == 'right' %} why-section__grid--image-right{% endif %}">
+      <div class="why-section__media">
+        <div class="why-section__image-wrap">
+          {%- if section.settings.product_image != blank -%}
+            {%- assign product_alt = section.settings.product_image.alt | default: section.settings.heading | escape -%}
+            {{
+              section.settings.product_image
+              | image_url: width: 1200
+              | image_tag:
+                class: 'why-section__image',
+                widths: '400, 600, 800, 1000, 1200',
+                sizes: '(min-width: 990px) 40vw, 80vw',
+                loading: 'lazy',
+                alt: product_alt
+            }}
+          {%- else -%}
+            <img
+              class="why-section__image"
+              src="{{ 'why-section-product.png' | asset_url }}"
+              alt="{{ section.settings.heading | escape }}"
+              width="454"
+              height="605"
+              loading="lazy"
+            >
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="why-section__content">
+        {%- unless section.settings.heading == blank and section.settings.description == blank -%}
+          <header class="why-section__header">
+            {%- unless section.settings.heading == blank -%}
+              <h2 class="why-section__heading why-section__preserve-breaks">
+                {{- section.settings.heading | escape -}}
+              </h2>
+            {%- endunless -%}
+
+            {%- unless section.settings.description == blank -%}
+              <p class="why-section__description why-section__preserve-breaks">
+                {{- section.settings.description | escape -}}
+              </p>
+            {%- endunless -%}
+          </header>
+        {%- endunless -%}
+
+        {%- if section.blocks.size > 0 -%}
+          <div class="why-section__reasons">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign reason_number = block.settings.number
+                if reason_number == blank
+                  assign reason_number = forloop.index
+                  if reason_number < 10
+                    assign reason_number = reason_number | prepend: '0'
+                  endif
+                endif
+              -%}
+              <div class="why-section__reason" {{ block.shopify_attributes }}>
+                <p class="why-section__number">{{ reason_number | escape }}</p>
+                <div class="why-section__reason-content">
+                  {%- unless block.settings.title == blank -%}
+                    <h3 class="why-section__reason-title why-section__preserve-breaks">
+                      {{- block.settings.title | escape -}}
+                    </h3>
+                  {%- endunless -%}
+
+                  {%- unless block.settings.text == blank -%}
+                    <p class="why-section__reason-text why-section__preserve-breaks">
+                      {{- block.settings.text | escape -}}
+                    </p>
+                  {%- endunless -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Why section",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 4,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Warum F-Komplex?",
+      "info": "Press Enter to start a new line."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Nicht alle Nahrungsergänzungsmittel sind gleich. F-Komplex steht für Qualität,\nTransparenz und durchdachte Zusammensetzung.",
+      "info": "Press Enter to start a new line."
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Product image",
+      "info": "Optional. Uses the default product image when empty."
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Heading style"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#222222"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "min": 24,
+      "max": 72,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading size (desktop)",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 20,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading size (mobile)",
+      "default": 32
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Heading font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_style",
+      "label": "Heading font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "heading_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Heading line height",
+      "default": 145
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Heading letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "heading_text_transform",
+      "label": "Heading text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Description style"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description color",
+      "default": "#222222"
+    },
+    {
+      "type": "range",
+      "id": "description_size_desktop",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Description size (desktop)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "description_size_mobile",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Description size (mobile)",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "description_font_weight",
+      "label": "Description font weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "description_font_style",
+      "label": "Description font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "description_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Description line height",
+      "default": 165
+    },
+    {
+      "type": "range",
+      "id": "description_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Description letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "description_text_transform",
+      "label": "Description text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Reason number style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Number color",
+      "default": "#dd3333"
+    },
+    {
+      "type": "range",
+      "id": "number_size_desktop",
+      "min": 32,
+      "max": 96,
+      "step": 1,
+      "unit": "px",
+      "label": "Number size (desktop)",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "number_size_mobile",
+      "min": 28,
+      "max": 72,
+      "step": 1,
+      "unit": "px",
+      "label": "Number size (mobile)",
+      "default": 48
+    },
+    {
+      "type": "select",
+      "id": "number_font_weight",
+      "label": "Number font weight",
+      "options": [
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "select",
+      "id": "number_font_style",
+      "label": "Number font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "number_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Number line height",
+      "default": 125
+    },
+    {
+      "type": "range",
+      "id": "number_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Number letter spacing",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Reason title style"
+    },
+    {
+      "type": "color",
+      "id": "reason_title_color",
+      "label": "Reason title color",
+      "default": "#222222"
+    },
+    {
+      "type": "range",
+      "id": "reason_title_size_desktop",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Reason title size (desktop)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "reason_title_size_mobile",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Reason title size (mobile)",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "reason_title_font_weight",
+      "label": "Reason title font weight",
+      "options": [
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "select",
+      "id": "reason_title_font_style",
+      "label": "Reason title font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "reason_title_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Reason title line height",
+      "default": 165
+    },
+    {
+      "type": "range",
+      "id": "reason_title_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Reason title letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "reason_title_text_transform",
+      "label": "Reason title text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Reason description style"
+    },
+    {
+      "type": "color",
+      "id": "reason_text_color",
+      "label": "Reason description color",
+      "default": "#777777"
+    },
+    {
+      "type": "range",
+      "id": "reason_text_size_desktop",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Reason description size (desktop)",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "reason_text_size_mobile",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Reason description size (mobile)",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "reason_text_font_weight",
+      "label": "Reason description font weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "reason_text_font_style",
+      "label": "Reason description font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "reason_text_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Reason description line height",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "reason_text_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Reason description letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "reason_text_text_transform",
+      "label": "Reason description text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#f7f7f7"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "reason",
+      "name": "Reason",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number",
+          "info": "Optional. Leave empty to auto-number (01, 02, 03, 04)."
+        },
+        {
+          "type": "textarea",
+          "id": "title",
+          "label": "Title",
+          "default": "Reason title",
+          "info": "Press Enter to start a new line."
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Reason description",
+          "info": "Press Enter to start a new line."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Why section",
+      "blocks": [
+        {
+          "type": "reason",
+          "settings": {
+            "title": "Hochwertige Inhaltsstoffe",
+            "text": "Nur sorgfältig ausgewählte Komponenten."
+          }
+        },
+        {
+          "type": "reason",
+          "settings": {
+            "title": "Wissenschaftlich inspiriert",
+            "text": "Formuliert nach modernen Erkenntnissen."
+          }
+        },
+        {
+          "type": "reason",
+          "settings": {
+            "title": "Rein & klar",
+            "text": "Ohne unnötige Füllstoffe."
+          }
+        },
+        {
+          "type": "reason",
+          "settings": {
+            "title": "Alltagstauglich",
+            "text": "Einfach in jede Routine integrierbar."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

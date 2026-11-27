@@ -1,0 +1,153 @@
+{%- comment -%}
+  Renders a single announcement bar block.
+
+  Accepts:
+    - block: {Object} section block
+    - section: {Object} parent section
+{%- endcomment -%}
+
+{%- case block.type -%}
+  {%- when 'language_selector' -%}
+    {%- liquid
+      assign form_id = 'AnnouncementBarLanguageForm-' | append: section.id | append: '-' | append: block.id
+      assign local_position = 'AnnouncementBarLanguage-' | append: block.id
+      assign language_count = localization.available_languages.size
+    -%}
+    <div
+      class="getfit-announcement-bar__block getfit-announcement-bar__selector header-localization{% if block.settings.hide_on_mobile %} getfit-announcement-bar__block--hide-mobile{% endif %}"
+      {{ block.shopify_attributes }}
+    >
+      {%- if language_count > 1 -%}
+        <localization-form>
+          {%- form 'localization', id: form_id, class: 'localization-form' -%}
+            <h2 class="visually-hidden" id="{{ local_position }}Label">
+              {{- 'localization.language_label' | t -}}
+            </h2>
+            {%- render 'announcement-bar-language',
+              localPosition: local_position,
+              custom_label: block.settings.custom_label
+            -%}
+          {%- endform -%}
+        </localization-form>
+      {%- else -%}
+        <p class="getfit-announcement-bar__static-label">
+          {%- if block.settings.custom_label != blank -%}
+            {{- block.settings.custom_label | escape -}}
+          {%- else -%}
+            {{- localization.language.iso_code | upcase -}}
+          {%- endif -%}
+        </p>
+      {%- endif -%}
+    </div>
+
+  {%- when 'currency_selector' -%}
+    {%- liquid
+      assign form_id = 'AnnouncementBarCurrencyForm-' | append: section.id | append: '-' | append: block.id
+      assign local_position = 'AnnouncementBarCurrency-' | append: block.id
+      assign country_count = localization.available_countries.size
+    -%}
+    <div
+      class="getfit-announcement-bar__block getfit-announcement-bar__selector header-localization{% if block.settings.hide_on_mobile %} getfit-announcement-bar__block--hide-mobile{% endif %}"
+      {{ block.shopify_attributes }}
+    >
+      {%- if country_count > 1 -%}
+        <localization-form>
+          {%- form 'localization', id: form_id, class: 'localization-form' -%}
+            <h2 class="visually-hidden" id="{{ local_position }}Label">
+              {{- 'localization.country_label' | t -}}
+            </h2>
+            {%- render 'announcement-bar-currency',
+              localPosition: local_position,
+              custom_label: block.settings.custom_label
+            -%}
+          {%- endform -%}
+        </localization-form>
+      {%- else -%}
+        <p class="getfit-announcement-bar__static-label">
+          {%- if block.settings.custom_label != blank -%}
+            {{- block.settings.custom_label | escape -}}
+          {%- else -%}
+            {{- localization.country.currency.iso_code -}}
+          {%- endif -%}
+        </p>
+      {%- endif -%}
+    </div>
+
+  {%- when 'social_follow' -%}
+    {%- liquid
+      assign facebook_url = block.settings.facebook_url | default: settings.social_facebook_link
+      assign instagram_url = block.settings.instagram_url | default: settings.social_instagram_link
+    -%}
+    <div
+      class="getfit-announcement-bar__block getfit-announcement-bar__social{% if block.settings.hide_on_mobile %} getfit-announcement-bar__block--hide-mobile{% endif %}"
+      {{ block.shopify_attributes }}
+    >
+      {%- if block.settings.show_instagram or block.settings.show_facebook -%}
+        <div class="getfit-announcement-bar__social-icons">
+          {%- if block.settings.show_facebook -%}
+            {%- if facebook_url != blank -%}
+              <a
+                href="{{ facebook_url }}"
+                class="getfit-announcement-bar__social-link getfit-announcement-bar__social-link--facebook link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="getfit-announcement-bar__social-icon" aria-hidden="true">
+                  {{ 'announcement-social-facebook.svg' | inline_asset_content }}
+                </span>
+                <span class="visually-hidden">{{ 'general.social.links.facebook' | t }}</span>
+              </a>
+            {%- else -%}
+              <span class="getfit-announcement-bar__social-link getfit-announcement-bar__social-link--facebook getfit-announcement-bar__social-link--static" aria-hidden="true">
+                <span class="getfit-announcement-bar__social-icon">
+                  {{ 'announcement-social-facebook.svg' | inline_asset_content }}
+                </span>
+              </span>
+            {%- endif -%}
+          {%- endif -%}
+
+          {%- if block.settings.show_instagram -%}
+            {%- if instagram_url != blank -%}
+              <a
+                href="{{ instagram_url }}"
+                class="getfit-announcement-bar__social-link getfit-announcement-bar__social-link--instagram link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="getfit-announcement-bar__social-icon" aria-hidden="true">
+                  {{ 'announcement-social-instagram.svg' | inline_asset_content }}
+                </span>
+                <span class="visually-hidden">{{ 'general.social.links.instagram' | t }}</span>
+              </a>
+            {%- else -%}
+              <span class="getfit-announcement-bar__social-link getfit-announcement-bar__social-link--instagram getfit-announcement-bar__social-link--static" aria-hidden="true">
+                <span class="getfit-announcement-bar__social-icon">
+                  {{ 'announcement-social-instagram.svg' | inline_asset_content }}
+                </span>
+              </span>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- unless block.settings.follow_text == blank -%}
+        <p class="getfit-announcement-bar__follow-text">{{ block.settings.follow_text | escape }}</p>
+      {%- endunless -%}
+    </div>
+
+  {%- when 'announcement' -%}
+    {%- unless block.settings.text == blank -%}
+      <div
+        class="getfit-announcement-bar__block{% if block.settings.hide_on_mobile %} getfit-announcement-bar__block--hide-mobile{% endif %}"
+        {{ block.shopify_attributes }}
+      >
+        {%- if block.settings.link != blank -%}
+          <a href="{{ block.settings.link }}" class="getfit-announcement-bar__message-link">
+        {%- endif -%}
+        <p class="getfit-announcement-bar__message">{{ block.settings.text | escape }}</p>
+        {%- if block.settings.link != blank -%}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endunless -%}
+{%- endcase -%}

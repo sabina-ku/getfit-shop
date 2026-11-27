@@ -1,0 +1,321 @@
+{{ 'section-contact-hero-section.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #ContactHeroSection-{{ section.id }} {
+    --contact-hero-heading-color: {{ section.settings.heading_color }};
+    --contact-hero-breadcrumb-color: {{ section.settings.breadcrumb_color }};
+    --contact-hero-heading-size-desktop: {{ section.settings.heading_size_desktop }}px;
+    --contact-hero-heading-size-mobile: {{ section.settings.heading_size_mobile }}px;
+    --contact-hero-heading-weight: {{ section.settings.heading_font_weight }};
+    --contact-hero-heading-style: {{ section.settings.heading_font_style }};
+    --contact-hero-heading-line-height: {{ section.settings.heading_line_height | divided_by: 100.0 }};
+    --contact-hero-heading-letter-spacing: {{ section.settings.heading_letter_spacing | divided_by: 100.0 }}em;
+    --contact-hero-heading-transform: {{ section.settings.heading_text_transform }};
+    --contact-hero-breadcrumb-size-desktop: {{ section.settings.breadcrumb_size_desktop }}px;
+    --contact-hero-breadcrumb-size-mobile: {{ section.settings.breadcrumb_size_mobile }}px;
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  id="ContactHeroSection-{{ section.id }}"
+  class="contact-hero-section section-{{ section.id }}-padding{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+>
+  <div class="contact-hero-section__background" aria-hidden="true">
+    <div class="contact-hero-section__background-layer contact-hero-section__background-layer--desktop">
+      {%- if section.settings.background_image != blank -%}
+        {{
+          section.settings.background_image
+          | image_url: width: 2400
+          | image_tag:
+            class: 'contact-hero-section__background-image',
+            loading: 'eager',
+            fetchpriority: 'high',
+            widths: '750, 1100, 1500, 2000, 2400',
+            sizes: '100vw',
+            alt: ''
+        }}
+      {%- elsif section.settings.show_default_image -%}
+        <img
+          class="contact-hero-section__background-image"
+          src="{{ 'contact-hero-default.jpg' | asset_url }}"
+          alt=""
+          loading="eager"
+          fetchpriority="high"
+          width="1920"
+          height="1080"
+        >
+      {%- endif -%}
+    </div>
+
+    <div class="contact-hero-section__background-layer contact-hero-section__background-layer--mobile">
+      {%- if section.settings.background_image_mobile != blank -%}
+        {{
+          section.settings.background_image_mobile
+          | image_url: width: 1200
+          | image_tag:
+            class: 'contact-hero-section__background-image',
+            loading: 'eager',
+            fetchpriority: 'high',
+            widths: '375, 550, 750, 1100, 1200',
+            sizes: '100vw',
+            alt: ''
+        }}
+      {%- elsif section.settings.background_image != blank -%}
+        {{
+          section.settings.background_image
+          | image_url: width: 1200
+          | image_tag:
+            class: 'contact-hero-section__background-image',
+            loading: 'eager',
+            fetchpriority: 'high',
+            widths: '375, 550, 750, 1100, 1200',
+            sizes: '100vw',
+            alt: ''
+        }}
+      {%- elsif section.settings.show_default_image -%}
+        <img
+          class="contact-hero-section__background-image"
+          src="{{ 'contact-hero-mobile-default.jpg' | asset_url }}"
+          alt=""
+          loading="eager"
+          fetchpriority="high"
+          width="750"
+          height="1000"
+        >
+      {%- endif -%}
+    </div>
+
+    <div class="contact-hero-section__background-overlay"></div>
+  </div>
+
+  <div class="contact-hero-section__inner page-width">
+    <div class="contact-hero-section__content">
+      {%- unless section.settings.heading == blank -%}
+        <h1 class="contact-hero-section__heading">
+          {{- section.settings.heading | escape -}}
+        </h1>
+      {%- endunless -%}
+
+      {%- if section.settings.show_breadcrumb -%}
+        <nav aria-label="Breadcrumb">
+          <ol class="contact-hero-section__breadcrumb">
+            <li>
+              <a href="{{ routes.root_url }}">{{ section.settings.breadcrumb_home_label | escape }}</a>
+            </li>
+            <li class="contact-hero-section__breadcrumb-separator" aria-hidden="true">
+              <svg viewBox="0 0 4 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0.5 0.5L3.5 12.5" stroke="currentColor" stroke-width="1"/>
+              </svg>
+            </li>
+            <li>
+              <span class="contact-hero-section__breadcrumb-current" aria-current="page">
+                {{- section.settings.breadcrumb_current_label | escape -}}
+              </span>
+            </li>
+          </ol>
+        </nav>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact hero",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Kontakt Aufnehmen"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "label": "Show breadcrumb",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_home_label",
+      "label": "Breadcrumb home label",
+      "default": "STARTSEITE"
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_current_label",
+      "label": "Breadcrumb current page label",
+      "default": "KONTAKT"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_mobile",
+      "label": "Background image (mobile)",
+      "info": "Shown below 750px. Falls back to the desktop image when empty."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_default_image",
+      "label": "Show default image when no image is selected",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "min": 28,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size (desktop)",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 24,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size (mobile)",
+      "default": 32
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Heading font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_style",
+      "label": "Heading font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "heading_line_height",
+      "min": 100,
+      "max": 150,
+      "step": 5,
+      "label": "Heading line height",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "min": -10,
+      "max": 10,
+      "step": 1,
+      "unit": "em",
+      "label": "Heading letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "heading_text_transform",
+      "label": "Heading text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "color",
+      "id": "breadcrumb_color",
+      "label": "Breadcrumb color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "breadcrumb_size_desktop",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Breadcrumb size (desktop)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "breadcrumb_size_mobile",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Breadcrumb size (mobile)",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 40,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 148
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 40,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 148
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact hero",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

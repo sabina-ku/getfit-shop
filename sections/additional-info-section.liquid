@@ -1,0 +1,1119 @@
+{{ 'section-additional-info-section.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign benefit_blocks = section.blocks | where: 'type', 'benefit_card'
+  assign info_box_blocks = section.blocks | where: 'type', 'info_box'
+  assign feature_blocks = section.blocks | where: 'type', 'feature'
+  assign stat_blocks = section.blocks | where: 'type', 'stat'
+-%}
+
+{%- style -%}
+  #AdditionalInfoSection-{{ section.id }} {
+    --additional-info-accent: {{ section.settings.accent_color }};
+    --additional-info-badge-bg: {{ section.settings.badge_background_color }};
+    --additional-info-card-title-color: {{ section.settings.card_title_color }};
+    --additional-info-card-text-color: {{ section.settings.card_text_color }};
+    --additional-info-badge-text-color: {{ section.settings.badge_text_color }};
+    --additional-info-box-text-color: {{ section.settings.box_text_color }};
+    --additional-info-feature-title-color: {{ section.settings.feature_title_color }};
+    --additional-info-feature-text-color: {{ section.settings.feature_text_color }};
+    --additional-info-stat-number-color: {{ section.settings.stat_number_color }};
+
+    --additional-info-card-title-size-desktop: {{ section.settings.card_title_size_desktop }}px;
+    --additional-info-card-title-size-mobile: {{ section.settings.card_title_size_mobile }}px;
+    --additional-info-card-title-weight: {{ section.settings.card_title_font_weight }};
+    --additional-info-card-title-style: {{ section.settings.card_title_font_style }};
+    --additional-info-card-title-line-height: {{ section.settings.card_title_line_height | divided_by: 100.0 }};
+    --additional-info-card-title-letter-spacing: {{ section.settings.card_title_letter_spacing | divided_by: 100.0 }}em;
+    --additional-info-card-title-transform: {{ section.settings.card_title_text_transform }};
+
+    --additional-info-card-text-size-desktop: {{ section.settings.card_text_size_desktop }}px;
+    --additional-info-card-text-size-mobile: {{ section.settings.card_text_size_mobile }}px;
+    --additional-info-card-text-weight: {{ section.settings.card_text_font_weight }};
+    --additional-info-card-text-style: {{ section.settings.card_text_font_style }};
+    --additional-info-card-text-line-height: {{ section.settings.card_text_line_height | divided_by: 100.0 }};
+    --additional-info-card-text-letter-spacing: {{ section.settings.card_text_letter_spacing | divided_by: 100.0 }}em;
+    --additional-info-card-text-transform: {{ section.settings.card_text_text_transform }};
+
+    --additional-info-badge-text-size-desktop: {{ section.settings.badge_text_size_desktop }}px;
+    --additional-info-badge-text-size-mobile: {{ section.settings.badge_text_size_mobile }}px;
+    --additional-info-badge-text-weight: {{ section.settings.badge_text_font_weight }};
+    --additional-info-badge-text-style: {{ section.settings.badge_text_font_style }};
+    --additional-info-badge-text-line-height: {{ section.settings.badge_text_line_height | divided_by: 100.0 }};
+    --additional-info-badge-text-letter-spacing: {{ section.settings.badge_text_letter_spacing | divided_by: 100.0 }}em;
+    --additional-info-badge-text-transform: {{ section.settings.badge_text_text_transform }};
+
+    --additional-info-box-text-size-desktop: {{ section.settings.box_text_size_desktop }}px;
+    --additional-info-box-text-size-mobile: {{ section.settings.box_text_size_mobile }}px;
+    --additional-info-box-text-weight: {{ section.settings.box_text_font_weight }};
+    --additional-info-box-text-style: {{ section.settings.box_text_font_style }};
+    --additional-info-box-text-line-height: {{ section.settings.box_text_line_height | divided_by: 100.0 }};
+    --additional-info-box-text-letter-spacing: {{ section.settings.box_text_letter_spacing | divided_by: 100.0 }}em;
+    --additional-info-box-text-transform: {{ section.settings.box_text_text_transform }};
+
+    --additional-info-feature-title-size-desktop: {{ section.settings.feature_title_size_desktop }}px;
+    --additional-info-feature-title-size-mobile: {{ section.settings.feature_title_size_mobile }}px;
+    --additional-info-feature-title-weight: {{ section.settings.feature_title_font_weight }};
+    --additional-info-feature-title-style: {{ section.settings.feature_title_font_style }};
+    --additional-info-feature-title-line-height: {{ section.settings.feature_title_line_height | divided_by: 100.0 }};
+    --additional-info-feature-title-letter-spacing: {{ section.settings.feature_title_letter_spacing | divided_by: 100.0 }}em;
+    --additional-info-feature-title-transform: {{ section.settings.feature_title_text_transform }};
+
+    --additional-info-feature-text-size-desktop: {{ section.settings.feature_text_size_desktop }}px;
+    --additional-info-feature-text-size-mobile: {{ section.settings.feature_text_size_mobile }}px;
+    --additional-info-feature-text-weight: {{ section.settings.feature_text_font_weight }};
+    --additional-info-feature-text-style: {{ section.settings.feature_text_font_style }};
+    --additional-info-feature-text-line-height: {{ section.settings.feature_text_line_height | divided_by: 100.0 }};
+    --additional-info-feature-text-letter-spacing: {{ section.settings.feature_text_letter_spacing | divided_by: 100.0 }}em;
+    --additional-info-feature-text-transform: {{ section.settings.feature_text_text_transform }};
+
+    --additional-info-stat-number-size-desktop: {{ section.settings.stat_number_size_desktop }}px;
+    --additional-info-stat-number-size-mobile: {{ section.settings.stat_number_size_mobile }}px;
+    --additional-info-stat-number-weight: {{ section.settings.stat_number_font_weight }};
+    --additional-info-stat-number-style: {{ section.settings.stat_number_font_style }};
+    --additional-info-stat-number-line-height: {{ section.settings.stat_number_line_height | divided_by: 100.0 }};
+    --additional-info-stat-number-letter-spacing: {{ section.settings.stat_number_letter_spacing | divided_by: 100.0 }}em;
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  id="AdditionalInfoSection-{{ section.id }}"
+  class="additional-info-section section-{{ section.id }}-padding{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+>
+  <div class="additional-info-section__inner page-width">
+    <div class="additional-info-section__stack">
+      {%- if benefit_blocks.size > 0 -%}
+        <div class="additional-info-section__benefits">
+          {%- for block in benefit_blocks -%}
+            <div class="additional-info-section__benefit-card" {{ block.shopify_attributes }}>
+              <div class="additional-info-section__benefit-badge" aria-hidden="true">
+                <div class="additional-info-section__benefit-badge-inner">
+                  {{ 'additional-info-check-white.svg' | inline_asset_content }}
+                </div>
+              </div>
+              <div class="additional-info-section__benefit-content">
+                {%- unless block.settings.title == blank -%}
+                  <h3 class="additional-info-section__benefit-title additional-info-section__preserve-breaks">
+                    {{- block.settings.title | escape -}}
+                  </h3>
+                {%- endunless -%}
+                {%- unless block.settings.text == blank -%}
+                  <p class="additional-info-section__benefit-text additional-info-section__preserve-breaks">
+                    {{- block.settings.text | escape -}}
+                  </p>
+                {%- endunless -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.product_image != blank or info_box_blocks.size > 0 -%}
+        <div class="additional-info-section__showcase">
+          <div class="additional-info-section__product-wrap">
+            {%- if section.settings.product_image != blank -%}
+              {{
+                section.settings.product_image
+                | image_url: width: 1200
+                | image_tag:
+                  class: 'additional-info-section__product-image',
+                  widths: '400, 600, 800, 1000, 1200',
+                  sizes: '(min-width: 990px) 45vw, 90vw',
+                  loading: 'lazy',
+                  alt: section.settings.product_image.alt | escape
+              }}
+            {%- else -%}
+              <img
+                class="additional-info-section__product-image"
+                src="{{ 'additional-info-product.png' | asset_url }}"
+                alt=""
+                width="615"
+                height="409"
+                loading="lazy"
+              >
+            {%- endif -%}
+          </div>
+
+          {%- if info_box_blocks.size > 0 -%}
+            <div class="additional-info-section__info-boxes">
+              {%- for block in info_box_blocks -%}
+                <div class="additional-info-section__info-box" {{ block.shopify_attributes }}>
+                  {%- unless block.settings.badge_label == blank -%}
+                    <span class="additional-info-section__badge additional-info-section__preserve-breaks">
+                      {{- block.settings.badge_label | escape -}}
+                    </span>
+                  {%- endunless -%}
+                  {%- unless block.settings.text == blank -%}
+                    <p class="additional-info-section__info-box-text additional-info-section__preserve-breaks">
+                      {{- block.settings.text | escape -}}
+                    </p>
+                  {%- endunless -%}
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if feature_blocks.size > 0 or section.settings.pills_image != blank or section.settings.show_pills_image -%}
+        <div class="additional-info-section__features-row">
+          {%- if feature_blocks.size > 0 -%}
+            <div class="additional-info-section__features">
+              {%- for block in feature_blocks -%}
+                <div class="additional-info-section__feature" {{ block.shopify_attributes }}>
+                  <div class="additional-info-section__feature-content">
+                    <div class="additional-info-section__feature-icon" aria-hidden="true">
+                      {{ 'additional-info-check-red.svg' | inline_asset_content }}
+                    </div>
+                    <div class="additional-info-section__feature-divider" aria-hidden="true">
+                      {{ 'additional-info-feature-line.svg' | inline_asset_content }}
+                    </div>
+                    <div class="additional-info-section__feature-info">
+                      {%- unless block.settings.title == blank -%}
+                        <h3 class="additional-info-section__feature-title additional-info-section__preserve-breaks">
+                          {{- block.settings.title | escape -}}
+                        </h3>
+                      {%- endunless -%}
+                      {%- unless block.settings.text == blank -%}
+                        <p class="additional-info-section__feature-text additional-info-section__preserve-breaks">
+                          {{- block.settings.text | escape -}}
+                        </p>
+                      {%- endunless -%}
+                    </div>
+                  </div>
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.pills_image != blank or section.settings.show_pills_image -%}
+            <div class="additional-info-section__pills-wrap">
+              {%- if section.settings.pills_image != blank -%}
+                {{
+                  section.settings.pills_image
+                  | image_url: width: 800
+                  | image_tag:
+                    class: 'additional-info-section__pills-image',
+                    widths: '300, 400, 600, 800',
+                    sizes: '(min-width: 990px) 25vw, 80vw',
+                    loading: 'lazy',
+                    alt: section.settings.pills_image.alt | escape
+                }}
+              {%- else -%}
+                <img
+                  class="additional-info-section__pills-image"
+                  src="{{ 'additional-info-pills.png' | asset_url }}"
+                  alt=""
+                  width="357"
+                  height="257"
+                  loading="lazy"
+                >
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if stat_blocks.size > 0 -%}
+        <div class="additional-info-section__stats">
+          {%- for block in stat_blocks -%}
+            <div class="additional-info-section__stat-card" {{ block.shopify_attributes }}>
+              {%- unless block.settings.number == blank -%}
+                <p class="additional-info-section__stat-number">{{ block.settings.number | escape }}</p>
+              {%- endunless -%}
+              <div class="additional-info-section__stat-content">
+                {%- unless block.settings.badge_label == blank -%}
+                  <span class="additional-info-section__badge additional-info-section__preserve-breaks">
+                    {{- block.settings.badge_label | escape -}}
+                  </span>
+                {%- endunless -%}
+                {%- unless block.settings.text == blank -%}
+                  <p class="additional-info-section__info-box-text additional-info-section__preserve-breaks">
+                    {{- block.settings.text | escape -}}
+                  </p>
+                {%- endunless -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Additional info section",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 12,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Use blocks to edit each area: Benefit cards (top row), Info boxes (middle right), Features (bottom left), and Stat cards (bottom row)."
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Product image",
+      "info": "Optional. Uses the default product image when empty."
+    },
+    {
+      "type": "image_picker",
+      "id": "pills_image",
+      "label": "Pills image",
+      "info": "Optional. Uses the default pills image when empty."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pills_image",
+      "label": "Show pills image",
+      "default": true,
+      "info": "Shows the default pills image when no custom image is selected."
+    },
+    {
+      "type": "header",
+      "content": "Benefit card style"
+    },
+    {
+      "type": "color",
+      "id": "card_title_color",
+      "label": "Benefit title color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "card_title_size_desktop",
+      "min": 20,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Benefit title size (desktop)",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "card_title_size_mobile",
+      "min": 18,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "Benefit title size (mobile)",
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "card_title_font_weight",
+      "label": "Benefit title font weight",
+      "options": [
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra-bold" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
+      "id": "card_title_font_style",
+      "label": "Benefit title font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "card_title_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Benefit title line height",
+      "default": 140
+    },
+    {
+      "type": "range",
+      "id": "card_title_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Benefit title letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "card_title_text_transform",
+      "label": "Benefit title text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Benefit text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "card_text_size_desktop",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Benefit text size (desktop)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "card_text_size_mobile",
+      "min": 14,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Benefit text size (mobile)",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "card_text_font_weight",
+      "label": "Benefit text font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "select",
+      "id": "card_text_font_style",
+      "label": "Benefit text font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "card_text_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Benefit text line height",
+      "default": 160
+    },
+    {
+      "type": "range",
+      "id": "card_text_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Benefit text letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "card_text_text_transform",
+      "label": "Benefit text text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Badge style"
+    },
+    {
+      "type": "color",
+      "id": "badge_background_color",
+      "label": "Badge background color",
+      "default": "#222222"
+    },
+    {
+      "type": "color",
+      "id": "badge_text_color",
+      "label": "Badge text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "badge_text_size_desktop",
+      "min": 16,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Badge text size (desktop)",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "badge_text_size_mobile",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Badge text size (mobile)",
+      "default": 18
+    },
+    {
+      "type": "select",
+      "id": "badge_text_font_weight",
+      "label": "Badge text font weight",
+      "options": [
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra-bold" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
+      "id": "badge_text_font_style",
+      "label": "Badge text font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "badge_text_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Badge text line height",
+      "default": 135
+    },
+    {
+      "type": "range",
+      "id": "badge_text_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Badge text letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "badge_text_text_transform",
+      "label": "Badge text text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Info box text style"
+    },
+    {
+      "type": "color",
+      "id": "box_text_color",
+      "label": "Info box text color",
+      "default": "#dd3333"
+    },
+    {
+      "type": "range",
+      "id": "box_text_size_desktop",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Info box text size (desktop)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "box_text_size_mobile",
+      "min": 14,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Info box text size (mobile)",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "box_text_font_weight",
+      "label": "Info box text font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "select",
+      "id": "box_text_font_style",
+      "label": "Info box text font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "box_text_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Info box text line height",
+      "default": 140
+    },
+    {
+      "type": "range",
+      "id": "box_text_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Info box text letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "box_text_text_transform",
+      "label": "Info box text text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Feature style"
+    },
+    {
+      "type": "color",
+      "id": "feature_title_color",
+      "label": "Feature title color",
+      "default": "#222222"
+    },
+    {
+      "type": "range",
+      "id": "feature_title_size_desktop",
+      "min": 16,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Feature title size (desktop)",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "feature_title_size_mobile",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Feature title size (mobile)",
+      "default": 18
+    },
+    {
+      "type": "select",
+      "id": "feature_title_font_weight",
+      "label": "Feature title font weight",
+      "options": [
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra-bold" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
+      "id": "feature_title_font_style",
+      "label": "Feature title font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "feature_title_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Feature title line height",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "feature_title_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Feature title letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "feature_title_text_transform",
+      "label": "Feature title text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "color",
+      "id": "feature_text_color",
+      "label": "Feature text color",
+      "default": "#777777"
+    },
+    {
+      "type": "range",
+      "id": "feature_text_size_desktop",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Feature text size (desktop)",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "feature_text_size_mobile",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Feature text size (mobile)",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "feature_text_font_weight",
+      "label": "Feature text font weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "feature_text_font_style",
+      "label": "Feature text font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "feature_text_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Feature text line height",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "feature_text_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Feature text letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "feature_text_text_transform",
+      "label": "Feature text text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Stat number style"
+    },
+    {
+      "type": "color",
+      "id": "stat_number_color",
+      "label": "Stat number color",
+      "default": "#dd3333"
+    },
+    {
+      "type": "range",
+      "id": "stat_number_size_desktop",
+      "min": 64,
+      "max": 164,
+      "step": 1,
+      "unit": "px",
+      "label": "Stat number size (desktop)",
+      "default": 155
+    },
+    {
+      "type": "range",
+      "id": "stat_number_size_mobile",
+      "min": 48,
+      "max": 120,
+      "step": 1,
+      "unit": "px",
+      "label": "Stat number size (mobile)",
+      "default": 96
+    },
+    {
+      "type": "select",
+      "id": "stat_number_font_weight",
+      "label": "Stat number font weight",
+      "options": [
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra-bold" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
+      "id": "stat_number_font_style",
+      "label": "Stat number font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "stat_number_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Stat number line height",
+      "default": 140
+    },
+    {
+      "type": "range",
+      "id": "stat_number_letter_spacing",
+      "min": -20,
+      "max": 0,
+      "step": 1,
+      "unit": "em",
+      "label": "Stat number letter spacing",
+      "default": -6,
+      "info": "Use negative values for tighter multi-digit numbers like 60."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#dd3333",
+      "info": "Used for benefit cards, borders, and icons."
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 100
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit_card",
+      "name": "Benefit card",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Shown in the top row of red benefit cards."
+        },
+        {
+          "type": "textarea",
+          "id": "title",
+          "label": "Title",
+          "default": "Benefit title",
+          "info": "Press Enter to start a new line."
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Benefit description",
+          "info": "Press Enter to start a new line."
+        }
+      ]
+    },
+    {
+      "type": "info_box",
+      "name": "Info box",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Shown beside the product image in the middle section."
+        },
+        {
+          "type": "text",
+          "id": "badge_label",
+          "label": "Badge label",
+          "default": "Badge label"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Info box description",
+          "info": "Press Enter to start a new line."
+        }
+      ]
+    },
+    {
+      "type": "feature",
+      "name": "Feature",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Shown in the feature list next to the pills image."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Feature title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Feature description"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "name": "Stat card",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Shown in the bottom row with a large number and badge."
+        },
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number",
+          "default": "2"
+        },
+        {
+          "type": "text",
+          "id": "badge_label",
+          "label": "Badge label",
+          "default": "Stat label"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Stat description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Additional info section",
+      "category": "Custom",
+      "settings": {
+        "show_pills_image": true,
+        "accent_color": "#dd3333",
+        "badge_background_color": "#222222",
+        "card_title_color": "#ffffff",
+        "card_text_color": "#ffffff",
+        "badge_text_color": "#ffffff",
+        "box_text_color": "#dd3333",
+        "feature_title_color": "#222222",
+        "feature_text_color": "#777777",
+        "stat_number_color": "#dd3333",
+        "card_title_size_desktop": 32,
+        "card_title_size_mobile": 24,
+        "card_title_font_weight": "700",
+        "card_title_line_height": 140,
+        "card_text_size_desktop": 18,
+        "card_text_size_mobile": 16,
+        "card_text_font_weight": "600",
+        "card_text_line_height": 160,
+        "badge_text_size_desktop": 22,
+        "badge_text_size_mobile": 18,
+        "badge_text_font_weight": "700",
+        "badge_text_line_height": 135,
+        "box_text_size_desktop": 18,
+        "box_text_size_mobile": 16,
+        "box_text_font_weight": "600",
+        "box_text_line_height": 140,
+        "feature_title_size_desktop": 20,
+        "feature_title_size_mobile": 18,
+        "feature_title_font_weight": "700",
+        "feature_title_line_height": 150,
+        "feature_text_size_desktop": 16,
+        "feature_text_size_mobile": 14,
+        "feature_text_font_weight": "400",
+        "feature_text_line_height": 150,
+        "stat_number_size_desktop": 155,
+        "stat_number_size_mobile": 96,
+        "stat_number_font_weight": "700",
+        "stat_number_line_height": 140,
+        "stat_number_letter_spacing": -6,
+        "padding_top": 72,
+        "padding_bottom": 100
+      },
+      "blocks": [
+        {
+          "type": "benefit_card",
+          "settings": {
+            "title": "Mehr Fokus\nim Alltag",
+            "text": "Bleib konzentriert und strukturiert\n– auch an langen Tagen."
+          }
+        },
+        {
+          "type": "benefit_card",
+          "settings": {
+            "title": "Konstante\nEnergie",
+            "text": "Unterstützt dich dabei, dich den ganzen Tag über leistungsfähig zu fühlen."
+          }
+        },
+        {
+          "type": "benefit_card",
+          "settings": {
+            "title": "Ausgeglichenes\nWohlbefinden",
+            "text": "Für ein gutes Gefühl –\nkörperlich und mental."
+          }
+        },
+        {
+          "type": "info_box",
+          "settings": {
+            "badge_label": "Durchdachte Formel",
+            "text": "Sinnvoll kombiniert für deine tägliche Routine."
+          }
+        },
+        {
+          "type": "info_box",
+          "settings": {
+            "badge_label": "Einfache Einnahme",
+            "text": "Praktisch im Alltag und leicht anzuwenden."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Premium-Qualität",
+            "text": "Sorgfältig hergestellt."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Alltagstauglich",
+            "text": "Einfach zu integrieren."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Ausgewählte Rezeptur",
+            "text": "Auf Qualität ausgelegt."
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "number": "2",
+            "badge_label": "Kapseln täglich",
+            "text": "Einfach mit Wasser einnehmen."
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "number": "60",
+            "badge_label": "Kapseln pro Dose",
+            "text": "Ideal für deine Routine."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

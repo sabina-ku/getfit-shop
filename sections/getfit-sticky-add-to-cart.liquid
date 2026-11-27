@@ -1,0 +1,613 @@
+{%- comment -%}
+  GetFit: sticky add-to-cart bar, phone AND desktop.
+  Ported 1:1 from the Sifuplex "Kay: Sticky ATC" section (same markup, same CSS, same breakpoint 749px).
+
+  - Desktop: full-width white bar at the bottom with product image, title + rating, price + shipping
+    text, and a plain button.
+  - Mobile: floating pill with cart icon + label on the left and the price on the right.
+
+  Differences to Sifuplex (because GetFit's product form is custom):
+  - The bar does not add to cart by itself. It clicks the real "In den Warenkorb" button of the product
+    section, so the selected bundle quantity, the cart drawer and error handling work like the normal button.
+  - The price shown is the price of the selected bundle (copied from the "JETZT KAUFEN | price" value).
+  - z-index is 2 on purpose: below the sticky header (z-index 3) and far below the cart drawer (z-index 1000).
+{%- endcomment -%}
+
+
+
+{%- if product -%}
+  {%- liquid
+    assign selected_variant = product.selected_or_first_available_variant
+    assign sticky_available = false
+    if selected_variant != null and selected_variant.available
+      assign sticky_available = true
+    endif
+    assign sticky_has_compare = false
+    if section.settings.show_compare_price and selected_variant.compare_at_price > selected_variant.price
+      assign sticky_has_compare = true
+    endif
+  -%}
+
+  <style>
+    #shopify-section-{{ section.id }} .getfit-sticky-atc {
+      {%- if section.settings.background_desktop != blank -%}
+        --getfit-sticky-atc-bg-desktop: {{ section.settings.background_desktop }};
+      {%- endif -%}
+      {%- if section.settings.background_mobile != blank -%}
+        --getfit-sticky-atc-bg-mobile: {{ section.settings.background_mobile }};
+      {%- endif -%}
+      {%- if section.settings.desktop_title_color != blank -%}
+        --getfit-sticky-atc-desktop-title-color: {{ section.settings.desktop_title_color }};
+      {%- endif -%}
+      {%- if section.settings.desktop_price_color != blank -%}
+        --getfit-sticky-atc-desktop-price-color: {{ section.settings.desktop_price_color }};
+      {%- endif -%}
+      {%- if section.settings.desktop_button_background != blank -%}
+        --getfit-sticky-atc-desktop-button-bg: {{ section.settings.desktop_button_background }};
+      {%- endif -%}
+      {%- if section.settings.desktop_button_text_color != blank -%}
+        --getfit-sticky-atc-desktop-button-text-color: {{ section.settings.desktop_button_text_color }};
+      {%- endif -%}
+      {%- if section.settings.mobile_button_background != blank -%}
+        --getfit-sticky-atc-mobile-button-bg: {{ section.settings.mobile_button_background }};
+      {%- endif -%}
+      {%- if section.settings.mobile_label_color != blank -%}
+        --getfit-sticky-atc-mobile-label-color: {{ section.settings.mobile_label_color }};
+      {%- endif -%}
+      {%- if section.settings.mobile_icon_color != blank -%}
+        --getfit-sticky-atc-mobile-icon-color: {{ section.settings.mobile_icon_color }};
+      {%- endif -%}
+      {%- if section.settings.mobile_price_color != blank -%}
+        --getfit-sticky-atc-mobile-price-color: {{ section.settings.mobile_price_color }};
+      {%- endif -%}
+    }
+  </style>
+
+  <getfit-sticky-atc
+    class="getfit-sticky-atc{% if section.settings.always_visible %} getfit-sticky-atc--always-visible is-visible{% endif %}"
+    data-section-id="{{ section.id }}"
+    data-reveal-offset="{{ section.settings.reveal_offset }}"
+    data-always-visible="{{ section.settings.always_visible }}"
+  >
+    <div class="getfit-sticky-atc__inner">
+      {%- if section.settings.show_image and product.featured_image -%}
+        <a href="{{ product.url }}" class="getfit-sticky-atc__image-link" aria-hidden="true" tabindex="-1">
+          {{- product.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', sizes: '48px', widths: '48,96', alt: product.featured_image.alt | default: product.title, class: 'getfit-sticky-atc__image' -}}
+        </a>
+      {%- endif -%}
+
+      <div class="getfit-sticky-atc__meta">
+        <p class="getfit-sticky-atc__title">{{ product.title }}</p>
+
+        {%- if section.settings.rating_text != blank -%}
+          <p class="getfit-sticky-atc__rating">{{ section.settings.rating_text }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="getfit-sticky-atc__desktop-price-block">
+        <div class="getfit-sticky-atc__desktop-price-list">
+          <span class="price" data-getfit-sticky-desktop-price>{{ selected_variant.price | money }}</span>
+          {%- if sticky_has_compare -%}
+            <span class="price price--compare" data-getfit-sticky-compare>{{ selected_variant.compare_at_price | money }}</span>
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.shipping_text != blank -%}
+          <p class="getfit-sticky-atc__shipping-text">{{ section.settings.shipping_text }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="getfit-sticky-atc__form">
+        {%- if sticky_available -%}
+          <button type="button" class="getfit-sticky-atc__button" data-getfit-sticky-button>
+            <span class="getfit-sticky-atc__left">
+              <span class="material-symbols-outlined getfit-sticky-atc__icon" aria-hidden="true">add_shopping_cart</span>
+              <span class="getfit-sticky-atc__label">{{ section.settings.button_text }}</span>
+            </span>
+
+            <span class="getfit-sticky-atc__price-list">
+              <span class="getfit-sticky-atc__price" data-getfit-sticky-price>{{ selected_variant.price | money }}</span>
+              {%- if sticky_has_compare -%}
+                <span class="getfit-sticky-atc__price getfit-sticky-atc__price--compare" data-getfit-sticky-compare>{{ selected_variant.compare_at_price | money }}</span>
+              {%- endif -%}
+            </span>
+          </button>
+        {%- else -%}
+          <button type="button" class="getfit-sticky-atc__button getfit-sticky-atc__button--disabled" disabled aria-disabled="true">
+            <span class="getfit-sticky-atc__left">
+              <span class="getfit-sticky-atc__label">{{- 'products.product.sold_out' | t -}}</span>
+            </span>
+          </button>
+        {%- endif -%}
+      </div>
+    </div>
+  </getfit-sticky-atc>
+
+  <script>
+    (function () {
+      if (window.customElements.get('getfit-sticky-atc')) return;
+
+      class GetfitStickyAtc extends HTMLElement {
+        connectedCallback() {
+          this.button = this.querySelector('[data-getfit-sticky-button]');
+              this.target = document.querySelector('.getfit-product-section__buy-now[data-buy-now]')
+            || document.querySelector('.getfit-product-section__add-to-cart[data-add-to-cart]');
+          this.priceSource = document.querySelector('[data-buy-now-price]');
+          this.revealOffset = parseInt(this.getAttribute('data-reveal-offset'), 10) || 600;
+          this.alwaysVisible = this.getAttribute('data-always-visible') === 'true';
+
+          this.onClick = this.onClick.bind(this);
+          this.onScroll = this.onScroll.bind(this);
+
+          if (this.button) this.button.addEventListener('click', this.onClick);
+
+          if (!this.alwaysVisible) {
+            /* Scroll listener always runs, so a fast fling past the button
+               (which can skip an IntersectionObserver) still shows the bar. */
+            window.addEventListener('scroll', this.onScroll, { passive: true });
+            this.onScroll();
+          }
+
+          this.syncPrice();
+        }
+
+        disconnectedCallback() {
+          if (this.button) this.button.removeEventListener('click', this.onClick);
+          if (this.mutationObserver) this.mutationObserver.disconnect();
+          window.removeEventListener('scroll', this.onScroll);
+        }
+
+        onScroll() {
+          if (this.target && this.target.isConnected) {
+            this.classList.toggle('is-visible', this.target.getBoundingClientRect().bottom < 0);
+          } else {
+            this.classList.toggle('is-visible', window.scrollY > this.revealOffset);
+          }
+        }
+
+        syncPrice() {
+          if (!this.priceSource) return;
+
+          const priceEls = this.querySelectorAll('[data-getfit-sticky-price], [data-getfit-sticky-desktop-price]');
+          const compareEls = this.querySelectorAll('[data-getfit-sticky-compare]');
+          const startText = priceEls.length ? priceEls[0].textContent.trim() : '';
+
+          const copyPrice = () => {
+            const text = this.priceSource.textContent.trim();
+            if (!text) return;
+            priceEls.forEach((el) => {
+              el.textContent = text;
+            });
+            /* The compare price belongs to the variant, not to a bundle, so hide it
+               as soon as a different bundle price is selected. */
+            compareEls.forEach((el) => {
+              el.style.display = text === startText ? '' : 'none';
+            });
+          };
+
+          copyPrice();
+          this.mutationObserver = new MutationObserver(copyPrice);
+          this.mutationObserver.observe(this.priceSource, { childList: true, characterData: true, subtree: true });
+        }
+
+        onClick(event) {
+          event.preventDefault();
+          if (!this.target || this.target.dataset.soldOut === 'true') return;
+          this.target.click();
+        }
+      }
+
+      window.customElements.define('getfit-sticky-atc', GetfitStickyAtc);
+    })();
+  </script>
+{%- endif -%}
+
+{% stylesheet %}
+  /*
+   * Same CSS as Sifuplex kay-section-sticky-add-to-cart.css (renamed to getfit-sticky-atc).
+   * z-index 2: below the sticky header (3), far below the cart drawer (1000).
+   */
+  .getfit-sticky-atc {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    background: var(--getfit-sticky-atc-bg-desktop, #ffffff);
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+    transform: translateY(100%);
+    transition: transform 0.25s ease;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+    pointer-events: none;
+  }
+
+  .getfit-sticky-atc.is-visible {
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .getfit-sticky-atc--always-visible {
+    transform: none;
+    pointer-events: auto;
+  }
+
+  /* Desktop layout (default) */
+  .getfit-sticky-atc__inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    box-sizing: border-box;
+  }
+
+  .getfit-sticky-atc__image-link {
+    flex: 0 0 auto;
+    display: block;
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .getfit-sticky-atc__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .getfit-sticky-atc__meta {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .getfit-sticky-atc__title {
+    margin: 0;
+    font-weight: 600;
+    color: var(--getfit-sticky-atc-desktop-title-color, #000000);
+    font-size: 14px;
+    line-height: 1.3;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  .getfit-sticky-atc__rating {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--getfit-sticky-atc-desktop-title-color, #000000);
+    opacity: 0.85;
+  }
+
+  .getfit-sticky-atc__desktop-price-block {
+    flex: 0 0 auto;
+    text-align: right;
+  }
+
+  .getfit-sticky-atc__desktop-price-list {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .getfit-sticky-atc__desktop-price-list .price {
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--getfit-sticky-atc-desktop-price-color, #000000);
+  }
+
+  .getfit-sticky-atc__desktop-price-list .price--compare {
+    font-weight: 400;
+    font-size: 13px;
+    text-decoration: line-through;
+    color: var(--getfit-sticky-atc-desktop-title-color, #000000);
+    opacity: 0.6;
+  }
+
+  .getfit-sticky-atc__shipping-text {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: #008a00;
+    white-space: nowrap;
+  }
+
+  .getfit-sticky-atc__form {
+    flex: 0 0 auto;
+    margin: 0;
+  }
+
+  /* Desktop: normal, content-width button showing only the label */
+  .getfit-sticky-atc__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 12px 28px;
+    font-family: inherit;
+    background: var(--getfit-sticky-atc-desktop-button-bg, #dd3333);
+    color: var(--getfit-sticky-atc-desktop-button-text-color, #ffffff);
+    white-space: nowrap;
+  }
+
+  .getfit-sticky-atc__button--disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .getfit-sticky-atc__left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .getfit-sticky-atc__icon {
+    display: none;
+    flex: 0 0 auto;
+    font-family: 'Material Symbols Outlined';
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    font-size: 20px;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    color: var(--getfit-sticky-atc-mobile-icon-color, #ffffff);
+  }
+
+  .getfit-sticky-atc__label {
+    flex: 0 1 auto;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .getfit-sticky-atc__price-list {
+    display: none;
+  }
+
+  /* Mobile layout: floating rounded pill with icon + label + price */
+  @media screen and (max-width: 749px) {
+    .getfit-sticky-atc {
+      background: var(--getfit-sticky-atc-bg-mobile, transparent);
+      border-top: 0;
+      box-shadow: none;
+      bottom: 10px;
+      transform: translateY(calc(100% + 20px));
+    }
+
+    .getfit-sticky-atc.is-visible {
+      transform: translateY(0);
+    }
+
+    .getfit-sticky-atc--always-visible {
+      transform: none;
+    }
+
+    .getfit-sticky-atc__inner {
+      display: block;
+      padding: 10px 14px;
+    }
+
+    .getfit-sticky-atc__image-link,
+    .getfit-sticky-atc__meta,
+    .getfit-sticky-atc__desktop-price-block {
+      display: none;
+    }
+
+    .getfit-sticky-atc__form {
+      display: block;
+      width: 100%;
+    }
+
+    .getfit-sticky-atc__button {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 50px;
+      padding: 18px 26px;
+      background: var(--getfit-sticky-atc-mobile-button-bg, #dd3333);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      color: var(--getfit-sticky-atc-mobile-label-color, #ffffff);
+    }
+
+    .getfit-sticky-atc__icon {
+      display: block;
+      font-size: 24px;
+    }
+
+    .getfit-sticky-atc__label {
+      font-size: 18px;
+    }
+
+    .getfit-sticky-atc__price-list {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .getfit-sticky-atc__price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--getfit-sticky-atc-mobile-price-color, #ffffff);
+    }
+
+    .getfit-sticky-atc__price--compare {
+      font-weight: 400;
+      font-size: 13px;
+      text-decoration: line-through;
+      color: var(--getfit-sticky-atc-mobile-price-color, #ffffff);
+      opacity: 0.6;
+    }
+  }
+
+  @media screen and (max-width: 374px) {
+    .getfit-sticky-atc__button {
+      gap: 6px;
+      padding: 14px 16px;
+    }
+
+    .getfit-sticky-atc__price--compare {
+      display: none;
+    }
+  }
+
+    /* Cart icon (same as buy button), all screen sizes, no Google Fonts needed */
+  .getfit-sticky-atc__icon {
+    display: block !important;
+    font-size: 0 !important;
+    width: 2.4rem;
+    height: 2.4rem;
+    flex: 0 0 2.4rem;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M440-600v-120H320v-80h120v-120h80v120h120v80H520v120h-80ZM280-80q-33 0-56.5-23.5T200-160q0-33 23.5-56.5T280-240q33 0 56.5 23.5T360-160q0 33-23.5 56.5T280-80Zm400 0q-33 0-56.5-23.5T600-160q0-33 23.5-56.5T680-240q33 0 56.5 23.5T760-160q0 33-23.5 56.5T680-80ZM40-800v-80h131l170 360h280l156-280h91L692-482q-11 20-29.5 31T622-440H324l-44 80h480v80H280q-45 0-68.5-39t-1.5-79l54-98-144-304H40Z'/%3E%3C/svg%3E") center/contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M440-600v-120H320v-80h120v-120h80v120h120v80H520v120h-80ZM280-80q-33 0-56.5-23.5T200-160q0-33 23.5-56.5T280-240q33 0 56.5 23.5T360-160q0 33-23.5 56.5T280-80Zm400 0q-33 0-56.5-23.5T600-160q0-33 23.5-56.5T680-240q33 0 56.5 23.5T760-160q0 33-23.5 56.5T680-80ZM40-800v-80h131l170 360h280l156-280h91L692-482q-11 20-29.5 31T622-440H324l-44 80h480v80H280q-45 0-68.5-39t-1.5-79l54-98-144-304H40Z'/%3E%3C/svg%3E") center/contain no-repeat;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "GetFit Sticky Add to Cart",
+  "tag": "section",
+  "class": "getfit-sticky-atc-section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Sticky add-to-cart bar. Desktop: image, title, rating, price, shipping text and button. Phone: compact pill with icon, label and price. It appears after the customer scrolls past the main 'In den Warenkorb' button and clicks that button for them."
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show product image (desktop)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "rating_text",
+      "label": "Rating text under title (desktop)",
+      "info": "Leave blank to hide.",
+      "default": "★★★★★ 1562 Bewertungen"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_compare_price",
+      "label": "Show crossed-out compare-at price",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button label",
+      "default": "In den Warenkorb"
+    },
+    {
+      "type": "text",
+      "id": "shipping_text",
+      "label": "Text under price (desktop)",
+      "info": "Leave blank to hide.",
+      "default": "Kostenloser Versand"
+    },
+    {
+      "type": "header",
+      "content": "Behavior"
+    },
+    {
+      "type": "checkbox",
+      "id": "always_visible",
+      "label": "Always show (skip scroll reveal)",
+      "info": "Useful for previewing the bar while editing. Leave off for the normal behavior.",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "reveal_offset",
+      "label": "Fallback reveal offset (px)",
+      "info": "Only used if the main add-to-cart button can't be found on the page.",
+      "min": 200,
+      "max": 2000,
+      "step": 50,
+      "default": 600
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "background_desktop",
+      "label": "Bar background (desktop)",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "background_mobile",
+      "label": "Bar background (mobile)",
+      "info": "Leave blank for a transparent bar so only the rounded button floats over the page."
+    },
+    {
+      "type": "color",
+      "id": "mobile_button_background",
+      "label": "Button background (mobile)",
+      "default": "#dd3333"
+    },
+    {
+      "type": "color",
+      "id": "desktop_title_color",
+      "label": "Title, rating & compare-price color (desktop)",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "desktop_price_color",
+      "label": "Price color (desktop)",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "desktop_button_background",
+      "label": "Button background (desktop)",
+      "default": "#dd3333"
+    },
+    {
+      "type": "color",
+      "id": "desktop_button_text_color",
+      "label": "Button label color (desktop)",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "mobile_label_color",
+      "label": "Button label color (mobile)",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "mobile_icon_color",
+      "label": "Cart icon color (mobile)",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "mobile_price_color",
+      "label": "Price & compare-price color (mobile)",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "GetFit Sticky Add to Cart"
+    }
+  ]
+}
+{% endschema %}

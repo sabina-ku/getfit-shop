@@ -1,0 +1,38 @@
+{% comment %}
+  Renders the header logo image.
+
+  Accepts:
+  - logo: {Object} Image object (required)
+  - logo_width: {Number} Display width in px (required)
+  - logo_height: {Number} Display height in px (required)
+  - sizes: {String} Image sizes attribute
+  - preload: {Boolean} Preload the image
+  - logo_class: {String} CSS class for the image tag
+{% endcomment %}
+
+{%- if logo != blank -%}
+  {%- liquid
+    assign image_src_width = logo_width | times: 3 | at_most: 900
+    if image_src_width < 416
+      assign image_src_width = 416
+    endif
+    assign retina_width = logo_width | times: 2
+    assign max_width = logo_width | times: 3
+  -%}
+  <div class="header__heading-logo-wrapper">
+    {%- assign logo_alt = logo.alt | default: shop.name | escape -%}
+    {% capture widths %}{{ logo_width }}, {{ retina_width }}, {{ max_width }}{% endcapture %}
+    {{
+      logo
+      | image_url: width: image_src_width
+      | image_tag:
+        class: logo_class,
+        widths: widths,
+        width: logo_width,
+        height: logo_height,
+        alt: logo_alt,
+        sizes: sizes,
+        preload: preload
+    }}
+  </div>
+{%- endif -%}

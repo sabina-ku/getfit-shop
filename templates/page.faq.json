@@ -1,0 +1,149 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "faq_page": {
+      "type": "faq-page",
+      "blocks": {
+        "faq_item_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Wie lange dauert der Versand?",
+            "answer": "Die Lieferung erfolgt in der Regel innerhalb von 1–3 Werktagen. Du erhältst eine Versandbestätigung mit Tracking-Link, sobald deine Bestellung versendet wurde."
+          }
+        },
+        "faq_item_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Wie nehme ich das Produkt richtig ein?",
+            "answer": "Wir empfehlen die tägliche Einnahme von 2–3 Kapseln mit ausreichend Wasser, idealerweise zu einer Mahlzeit."
+          }
+        },
+        "faq_item_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Ist das Produkt für den täglichen Gebrauch geeignet?",
+            "answer": "Ja, das Produkt ist für die regelmäßige Anwendung konzipiert und lässt sich problemlos in deine tägliche Routine integrieren."
+          }
+        },
+        "faq_item_4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Kann ich meine Bestellung ändern oder stornieren?",
+            "answer": "Änderungen oder Stornierungen sind nur möglich, solange die Bestellung noch nicht versendet wurde. Kontaktiere dazu bitte schnellstmöglich unseren Support."
+          }
+        },
+        "faq_item_5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Welche Zahlungsmethoden werden akzeptiert?",
+            "answer": "Wir akzeptieren gängige Zahlungsmethoden wie Kreditkarte, PayPal und Klarna."
+          }
+        },
+        "faq_item_6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Wie funktioniert die Geld-zurück-Garantie?",
+            "answer": "Du kannst das Produkt bis zu 30 Tage risikofrei testen. Solltest du nicht zufrieden sein, kontaktiere unseren Support für eine Rückerstattung."
+          }
+        },
+        "faq_item_7": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Ist das Produkt für Männer und Frauen geeignet?",
+            "answer": "Ja, das Produkt ist für Erwachsene geeignet und kann sowohl von Männern als auch von Frauen verwendet werden."
+          }
+        },
+        "faq_item_8": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Wie wird das Produkt gelagert?",
+            "answer": "Bitte kühl, trocken und außerhalb der Reichweite von Kindern lagern."
+          }
+        },
+        "faq_item_9": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Wie kann ich den Kundenservice kontaktieren?",
+            "answer": "Du kannst uns jederzeit über das Kontaktformular oder per E-Mail erreichen. Unser Support-Team antwortet in der Regel innerhalb von 24 Stunden."
+          }
+        },
+        "faq_item_10": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Wie lange habe ich Zeit für eine Rückgabe?",
+            "answer": "Du kannst das Produkt innerhalb von 30 Tagen testen. Solltest du nicht zufrieden sein, hast du die Möglichkeit, eine Rückerstattung zu beantragen."
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_1",
+        "faq_item_2",
+        "faq_item_3",
+        "faq_item_4",
+        "faq_item_5",
+        "faq_item_6",
+        "faq_item_7",
+        "faq_item_8",
+        "faq_item_9",
+        "faq_item_10"
+      ],
+      "settings": {
+        "show_hero": false,
+        "hero_heading": "FAQ",
+        "show_breadcrumb": true,
+        "breadcrumb_home_label": "STARTSEITE",
+        "breadcrumb_current_label": "FAQ",
+        "hero_background_image": "shopify://shop_images/Bg_1.png",
+        "show_default_hero_image": true,
+        "hero_heading_color": "#ffffff",
+        "hero_breadcrumb_color": "#ffffff",
+        "hero_heading_size_desktop": 48,
+        "hero_heading_size_mobile": 32,
+        "hero_heading_font_weight": "600",
+        "hero_heading_font_style": "normal",
+        "hero_heading_line_height": 100,
+        "hero_heading_letter_spacing": 0,
+        "hero_heading_text_transform": "none",
+        "hero_breadcrumb_size_desktop": 18,
+        "hero_breadcrumb_size_mobile": 14,
+        "hero_padding_top": 148,
+        "hero_padding_bottom": 148,
+        "heading": "FAQ",
+        "intro": "Bitte lies dir die folgenden häufig gestellten Fragen durch, bevor du uns kontaktierst. Zum detaillierten FAQ-Bereich gelangst du hier",
+        "intro_link_label": "",
+        "intro_link_url": "",
+        "intro_suffix": ".",
+        "open_first_item": false,
+        "heading_color": "#222222",
+        "heading_size_desktop": 36,
+        "heading_size_mobile": 28,
+        "heading_font_weight": "600",
+        "text_color": "#4d4d4d",
+        "text_size_desktop": 18,
+        "text_size_mobile": 16,
+        "faq_question_color": "#1a1a1a",
+        "faq_border_color": "#c2bfbf",
+        "faq_toggle_background_color": "#e5e4e4",
+        "faq_question_size_desktop": 18,
+        "faq_question_size_mobile": 16,
+        "faq_answer_size_desktop": 18,
+        "faq_answer_size_mobile": 16,
+        "accent_color": "#dd3333",
+        "background_color": "#ffffff",
+        "padding_top": 92,
+        "padding_bottom": 92
+      }
+    }
+  },
+  "order": [
+    "faq_page"
+  ]
+}

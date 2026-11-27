@@ -1,0 +1,1105 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "ticker_section_4AjqED": {
+      "type": "ticker-section",
+      "blocks": {
+        "ticker_item_JUriU7": {
+          "type": "ticker_item",
+          "settings": {
+            "text": "NEU: KLARNA – KAUF AUF RECHNUNG",
+            "text_bold": "Bis zu -36% Rabatt",
+            "text_regular": "",
+            "text_bold_suffix": "",
+            "icon_image": "shopify://shop_images/mingcute_star-fill.svg",
+            "icon": "klarna",
+            "background_color": "",
+            "text_color": "",
+            "text_size_desktop": 0,
+            "text_size_mobile": 0,
+            "text_font_weight": "inherit",
+            "text_font_style": "inherit",
+            "text_line_height": 0,
+            "text_letter_spacing": 0,
+            "text_text_transform": "inherit"
+          }
+        },
+        "ticker_item_KtfK9J": {
+          "type": "ticker_item",
+          "settings": {
+            "text": "20 % RABATT MIT DEM CODE GETFIT20",
+            "text_bold": "1–2 Tage Express-Versand",
+            "text_regular": "",
+            "text_bold_suffix": "",
+            "icon_image": "shopify://shop_images/icon-park-solid_lightning.svg",
+            "icon": "fire",
+            "background_color": "#dd3333",
+            "text_color": "",
+            "text_size_desktop": 0,
+            "text_size_mobile": 0,
+            "text_font_weight": "inherit",
+            "text_font_style": "inherit",
+            "text_line_height": 0,
+            "text_letter_spacing": 0,
+            "text_text_transform": "inherit"
+          }
+        },
+        "ticker_item_iQQXU4": {
+          "type": "ticker_item",
+          "settings": {
+            "text": "20 % RABATT MIT DEM CODE GETFIT20",
+            "text_bold": "30 Tage Geld-zurück Garantie",
+            "text_regular": "",
+            "text_bold_suffix": "",
+            "icon_image": "shopify://shop_images/mdi_shield-check.svg",
+            "icon": "none",
+            "background_color": "",
+            "text_color": "",
+            "text_size_desktop": 0,
+            "text_size_mobile": 0,
+            "text_font_weight": "inherit",
+            "text_font_style": "inherit",
+            "text_line_height": 0,
+            "text_letter_spacing": 0,
+            "text_text_transform": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "ticker_item_JUriU7",
+        "ticker_item_KtfK9J",
+        "ticker_item_iQQXU4"
+      ],
+      "name": "Ticker",
+      "settings": {
+        "show_on_mobile": true,
+        "show_on_desktop": false,
+        "ticker_speed": 40,
+        "ticker_background_color": "#dd3333",
+        "ticker_pill_background_color": "#dd3333",
+        "ticker_text_color": "#ffffff",
+        "ticker_text_size_desktop": 21,
+        "ticker_text_size_mobile": 14,
+        "ticker_font_weight": "400",
+        "ticker_font_style": "normal",
+        "ticker_line_height": 100,
+        "ticker_letter_spacing": 0,
+        "ticker_text_transform": "uppercase",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "main": {
+      "type": "getfit-product-section",
+      "blocks": {
+        "press_welt": {
+          "type": "press_logo",
+          "settings": {
+            "logo": "shopify://shop_images/image_5.png",
+            "alt_text": "WELT",
+            "image_width": 115
+          }
+        },
+        "press_logo_ztPHhQ": {
+          "type": "press_logo",
+          "settings": {
+            "logo": "shopify://shop_images/N-tv_logo-september2017_svg.webp",
+            "alt_text": "",
+            "image_width": 180
+          }
+        },
+        "press_logo_iDxTLc": {
+          "type": "press_logo",
+          "settings": {
+            "logo": "shopify://shop_images/images.png",
+            "alt_text": "",
+            "image_width": 180
+          }
+        },
+        "spec_weight": {
+          "type": "spec_attribute",
+          "settings": {
+            "value": "39.3 g",
+            "is_highlighted": true
+          }
+        },
+        "spec_capsules": {
+          "type": "spec_attribute",
+          "settings": {
+            "value": "90 Kapseln",
+            "is_highlighted": false
+          }
+        },
+        "spec_category": {
+          "type": "spec_attribute",
+          "settings": {
+            "value": "3 Monate",
+            "is_highlighted": false
+          }
+        },
+        "description_intro": {
+          "type": "description_block",
+          "settings": {
+            "heading": "",
+            "text": "<p><strong>JETZT NEU: 30 Tage risikofrei testen.</strong><br/>Nicht zufrieden mit dem Produkt? Wir erstatten dir dein Geld.<br/><br/>F-Komplex von GetFit Fitness ist ein Nahrungsergänzungsmittel mit L-Carnitin und pflanzlichen Extrakten. Die ausgewählten Inhaltsstoffe wurden sorgfältig kombiniert und unterstützen dich optimal in deinem Alltag.</p>"
+          }
+        },
+        "description_ingredients": {
+          "type": "description_block",
+          "settings": {
+            "heading": "Inhaltsstoffe:",
+            "text": "<p>• L-Carnitin<br/>• Grüntee-Extrakt<br/>• Guarana-Extrakt</p>"
+          }
+        },
+        "description_usage": {
+          "type": "description_block",
+          "settings": {
+            "heading": "Verzehrempfehlung:",
+            "text": "<p>Täglich drei Kapseln mit ausreichend Flüssigkeit einnehmen.</p>"
+          }
+        },
+        "accordion_benefits": {
+          "type": "detail_accordion",
+          "settings": {
+            "question": "Vielseitige Vorteile für dein Wohlbefinden",
+            "answer": "F-Komplex unterstützt dich dabei, deinen Alltag aktiv und ausgeglichen zu gestalten. Die sorgfältig ausgewählten Inhaltsstoffe sind darauf abgestimmt, deine tägliche Routine sinnvoll zu ergänzen und dein allgemeines Wohlbefinden zu fördern."
+          }
+        },
+        "accordion_application": {
+          "type": "detail_accordion",
+          "settings": {
+            "question": "Wie wird es angewendet?",
+            "answer": "Die Einnahme ist unkompliziert: Täglich 2–3 Kapseln mit ausreichend Wasser einnehmen, idealerweise zu einer Mahlzeit. So lässt sich F-Komplex einfach und ohne zusätzlichen Aufwand in deinen Alltag integrieren."
+          }
+        },
+        "bundle_single": {
+          "type": "quantity_offer",
+          "settings": {
+            "title": "1 Stück (90 Kapseln)",
+            "price_prefix": "für",
+            "price_label": "39€",
+            "compare_price_label": "",
+            "quantity": 1,
+            "discount_percent": "",
+            "discount_label": "SPAREN",
+            "discount_style": "dark",
+            "is_recommended": false,
+            "recommended_label": "EMPFOHLEN",
+            "is_default": false,
+            "product_image": "shopify://shop_images/Full-F-Komplex_LIE_2.png"
+          }
+        },
+        "bundle_double": {
+          "type": "quantity_offer",
+          "settings": {
+            "title": "2 Stück (180 Kapseln)",
+            "price_prefix": "für",
+            "price_label": "66,3€",
+            "compare_price_label": "78€",
+            "quantity": 2,
+            "discount_percent": "-15%",
+            "discount_label": "SPAREN",
+            "discount_style": "dark",
+            "is_recommended": false,
+            "recommended_label": "EMPFOHLEN",
+            "is_default": false
+          }
+        },
+        "bundle_triple": {
+          "type": "quantity_offer",
+          "settings": {
+            "title": "3 Stück (270 Kapseln)",
+            "price_prefix": "für",
+            "price_label": "93,6€",
+            "compare_price_label": "117€",
+            "quantity": 3,
+            "discount_percent": "-20%",
+            "discount_label": "SPAREN",
+            "discount_style": "gray",
+            "is_recommended": true,
+            "recommended_label": "EMPFOHLEN",
+            "is_default": true
+          }
+        },
+        "bundle_bulk": {
+          "type": "quantity_offer",
+          "settings": {
+            "title": "Ab 4 Stück",
+            "price_prefix": "für",
+            "price_label": "25€ pro Stück!",
+            "compare_price_label": "",
+            "quantity": 4,
+            "discount_percent": "-35.9%",
+            "discount_label": "SPAREN",
+            "discount_style": "pink",
+            "is_recommended": false,
+            "recommended_label": "EMPFOHLEN",
+            "is_default": false
+          }
+        }
+      },
+      "block_order": [
+        "press_welt",
+        "press_logo_ztPHhQ",
+        "press_logo_iDxTLc",
+        "spec_weight",
+        "spec_capsules",
+        "spec_category",
+        "description_intro",
+        "description_ingredients",
+        "description_usage",
+        "accordion_benefits",
+        "accordion_application",
+        "bundle_single",
+        "bundle_double",
+        "bundle_triple",
+        "bundle_bulk"
+      ],
+      "settings": {
+        "discount_badge_label": "RABATT",
+        "enable_zoom": true,
+        "show_gallery_actions": true,
+        "likes_count": "50",
+        "show_description_heading": true,
+        "description_heading": "Beschreibung",
+        "open_first_accordion": true,
+        "show_breadcrumb": true,
+        "breadcrumb_home_label": "STARTSEITE",
+        "breadcrumb_shop_label": "SHOP",
+        "show_rating": true,
+        "rating_value": "4.7",
+        "review_count": "1562",
+        "review_count_label": "BEWERTUNGEN",
+        "reviews_anchor": "#product-reviews",
+        "show_stock_status": true,
+        "inventory_threshold": 10,
+        "stock_badge_low_text": "Lagerbestand: niedrig",
+        "stock_badge_in_stock_text": "Lagerbestand: niedrig",
+        "stock_badge_out_of_stock_text": "Lagerbestand: nicht vorrätig",
+        "unit_label": "90 Kapseln",
+        "unit_price_compare": "1.500€",
+        "unit_price_current": "999€",
+        "unit_price_unit": "kg",
+        "add_to_cart_label": "In den Warenkorb",
+        "usage_note": "<p>Eine Packung reicht für einen Monat.<br/>Wir empfehlen eine Anwendung über <strong>3 Monate.</strong></p>",
+        "show_press_section": true,
+        "press_heading": "Erschienen bei:",
+        "show_shipping_banner": true,
+        "bundle_heading": "Sonderaktion – Mehr kaufen & sparen",
+        "guarantee_text": "30 Tage risikofrei testen oder Geld zurück.",
+        "buy_now_label": "JETZT KAUFEN |",
+        "payment_icons_image": "shopify://shop_images/zahlung-icons.webp",
+        "payment_icons_image_width": 380,
+        "payment_icons_image_width_mobile": 260,
+        "show_shipping_partners": false,
+        "shipping_partners_alt": "DHL",
+        "accent_color": "#dd3333",
+        "text_color": "#222222",
+        "muted_text_color": "#555555",
+        "border_color": "#e4e4e4",
+        "surface_color": "#ffffff",
+        "highlight_surface_color": "#ffe4e4",
+        "neutral_surface_color": "#f2f2f2",
+        "accordion_answer_background_color": "#ffeeee",
+        "accordion_toggle_background_color": "#222222",
+        "accordion_toggle_text_color": "#ffffff",
+        "shipping_background_color": "#dafac2",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "disabled": true,
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "detail_ingredient_section_DgcmQE": {
+      "type": "detail-ingredient-section",
+      "blocks": {
+        "info_row_XKxLhg": {
+          "type": "info_row",
+          "settings": {
+            "column": "left",
+            "label": "GEWICHT",
+            "value": "0,110 kg"
+          }
+        },
+        "info_row_cN7TPJ": {
+          "type": "info_row",
+          "settings": {
+            "column": "left",
+            "label": "GRÖSSE",
+            "value": "11 × 6 × 6 cm"
+          }
+        },
+        "info_row_aHJUAr": {
+          "type": "info_row",
+          "settings": {
+            "column": "left",
+            "label": "PRODUKTINHALT",
+            "value": "90 Kapseln"
+          }
+        },
+        "info_row_wiEFYU": {
+          "type": "info_row",
+          "settings": {
+            "column": "left",
+            "label": "INHALTSSTOFFE PRO KAPSEL",
+            "value": "L-Carnitin-Tartrat: 98,0 mg\nGrüntee-Extrakt: 83,3 mg\nGuarana-Extrakt: 50,0 mg\nGarcinia-Cambogia-Extrakt: 42,0 mg\nCitrus-Aurantium-Extrakt: 37,2 mg\nPfefferextrakt: 1,8 mg\nKoffein: 45,0 mg"
+          }
+        },
+        "info_row_pDNQPf": {
+          "type": "info_row",
+          "settings": {
+            "column": "right",
+            "label": "TAGESDOSIS",
+            "value": "1071,3 mg"
+          }
+        },
+        "info_row_YtRmgR": {
+          "type": "info_row",
+          "settings": {
+            "column": "right",
+            "label": "EMPFOHLENE EINNAHME",
+            "value": "3 Kapseln täglich mit ausreichend Wasser einnehmen."
+          }
+        },
+        "info_row_KPFtm4": {
+          "type": "info_row",
+          "settings": {
+            "column": "right",
+            "label": "PRODUKTGEWICHT",
+            "value": "39,3 g"
+          }
+        },
+        "info_row_kGKAz3": {
+          "type": "info_row",
+          "settings": {
+            "column": "right",
+            "label": "WICHTIGE HINWEISE",
+            "value": "Nicht geeignet für Kinder sowie schwangere oder stillende Frauen. Enthält Koffein (135 mg pro 3 Kapseln). Die empfohlene tägliche Verzehrmenge darf nicht überschritten werden. Kein Ersatz für eine ausgewogene und abwechslungsreiche Ernährung. Außerhalb der Reichweite von Kindern aufbewahren."
+          }
+        }
+      },
+      "block_order": [
+        "info_row_XKxLhg",
+        "info_row_cN7TPJ",
+        "info_row_aHJUAr",
+        "info_row_wiEFYU",
+        "info_row_pDNQPf",
+        "info_row_YtRmgR",
+        "info_row_KPFtm4",
+        "info_row_kGKAz3"
+      ],
+      "name": "Detail ingredient section",
+      "settings": {
+        "heading": "Produktdetails",
+        "heading_color": "#555555",
+        "heading_size_desktop": 20,
+        "heading_size_mobile": 18,
+        "heading_font_weight": "700",
+        "heading_font_style": "normal",
+        "heading_line_height": 150,
+        "heading_letter_spacing": 0,
+        "heading_text_transform": "none",
+        "label_color": "#4a4a4a",
+        "label_size_desktop": 16,
+        "label_size_mobile": 14,
+        "label_font_weight": "400",
+        "label_font_style": "normal",
+        "label_line_height": 190,
+        "label_letter_spacing": 0,
+        "label_text_transform": "uppercase",
+        "value_color": "#666666",
+        "value_size_desktop": 18,
+        "value_size_mobile": 16,
+        "value_font_weight": "300",
+        "value_font_style": "normal",
+        "value_line_height": 170,
+        "value_letter_spacing": 0,
+        "value_text_transform": "none",
+        "background_color": "#ffffff",
+        "box_background_color": "#ffffff",
+        "box_border_color": "#e4e4e4",
+        "row_border_color": "#ececec",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "custom_liquid_DeVqNU": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<!-- F-Komplex · \"Alles, was du wissen solltest\" (in Shopify z. B. als \"Benutzerdefiniertes Liquid\" einfügen) -->\n<section class=\"fki\" id=\"fki\">\n  <div class=\"fki-wrap\">\n\n    <header class=\"fki-head\">\n      <div>\n        <span class=\"fki-eyebrow\">Gut zu wissen</span>\n        <h2>Alles, was du wissen <span>solltest.</span></h2>\n      </div>\n      <p>Anwendung, Qualität und Details zu F-Komplex – kurz und übersichtlich auf einen Blick.</p>\n    </header>\n\n    <div class=\"fki-card\">\n      <div class=\"fki-tabs\" role=\"tablist\" aria-label=\"Produktinformationen\">\n        <button class=\"fki-tab\" role=\"tab\" id=\"fki-tab-1\" aria-controls=\"fki-panel-1\" aria-selected=\"true\">\n          <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"8\" y=\"2.5\" width=\"8\" height=\"19\" rx=\"4\"/><path d=\"M8 12h8\"/></svg>\n          Anwendung\n        </button>\n        <button class=\"fki-tab\" role=\"tab\" id=\"fki-tab-2\" aria-controls=\"fki-panel-2\" aria-selected=\"false\" tabindex=\"-1\">\n          <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z\"/><path d=\"m9 12 2 2 4-4\"/></svg>\n          Über F-Komplex\n        </button>\n        <button class=\"fki-tab\" role=\"tab\" id=\"fki-tab-3\" aria-controls=\"fki-panel-3\" aria-selected=\"false\" tabindex=\"-1\">\n          <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5M12 8h.01\"/></svg>\n          Weitere Informationen\n        </button>\n      </div>\n\n      <!-- Anwendung -->\n      <div class=\"fki-panel\" role=\"tabpanel\" id=\"fki-panel-1\" aria-labelledby=\"fki-tab-1\">\n        <h3 class=\"fki-panel-title\">So einfach geht’s</h3>\n        <ol class=\"fki-steps\">\n          <li class=\"fki-step\">\n            <span class=\"fki-step-num\">01</span>\n            <h4>3 Kapseln täglich einnehmen</h4>\n            <p>Die empfohlene Tagesmenge – nicht überschreiten.</p>\n          </li>\n          <li class=\"fki-step\">\n            <span class=\"fki-step-num\">02</span>\n            <h4>Mit Wasser zu einer Mahlzeit</h4>\n            <p>Einfach mit ausreichend Flüssigkeit schlucken.</p>\n          </li>\n          <li class=\"fki-step\">\n            <span class=\"fki-step-num\">03</span>\n            <h4>Leicht in die Routine integrierbar</h4>\n            <p>Zum Frühstück, Mittag oder wann es dir passt.</p>\n          </li>\n        </ol>\n      </div>\n\n      <!-- Produktdetails -->\n      <div class=\"fki-panel\" role=\"tabpanel\" id=\"fki-panel-2\" aria-labelledby=\"fki-tab-2\">\n        <h3 class=\"fki-panel-title\">Qualität, auf die du dich verlassen kannst</h3>\n        <ul class=\"fki-features\">\n          <li class=\"fki-feature\">\n            <span class=\"fki-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z\"/><path d=\"m9 12 2 2 4-4\"/></svg></span>\n            <h4>Geprüfte Qualität</h4>\n            <p>Hergestellt nach strengen und mehrfach geprüften Qualitätsstandards für ein sicheres und zuverlässiges Produkt.</p>\n          </li>\n          <li class=\"fki-feature\">\n            <span class=\"fki-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 19c0-8 5-14 15-15-1 10-7 15-15 15z\"/><path d=\"M5 19l7-7\"/></svg></span>\n            <h4>Transparente Rezeptur</h4>\n            <p>Sorgfältig ausgewählte Inhaltsstoffe, die zu einer transparenten und durchdachten Rezeptur kombiniert werden.</p>\n          </li>\n          <li class=\"fki-feature\">\n            <span class=\"fki-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 12h4l3-8 4 16 3-8h4\"/></svg></span>\n            <h4>Für aktive Menschen</h4>\n            <p>Entwickelt für die täglichen Anforderungen eines aktiven, modernen und leistungsorientierten Lebensstils.</p>\n          </li>\n        </ul>\n      </div>\n\n      <!-- Weitere Informationen -->\n      <div class=\"fki-panel\" role=\"tabpanel\" id=\"fki-panel-3\" aria-labelledby=\"fki-tab-3\">\n        <h3 class=\"fki-panel-title\">Für wen &amp; wofür</h3>\n        <ul class=\"fki-features\">\n          <li class=\"fki-feature\">\n            <span class=\"fki-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"8\" r=\"3.5\"/><path d=\"M5 20c.6-4 3.4-6.5 7-6.5s6.4 2.5 7 6.5\"/></svg></span>\n            <h4>Für Erwachsene</h4>\n            <p>Entwickelt für Erwachsene mit einem aktiven, bewussten und strukturierten Alltag, die Wert auf Qualität und einfache Anwendung legen.</p>\n          </li>\n          <li class=\"fki-feature\">\n            <span class=\"fki-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg></span>\n            <h4>Flexibel im Alltag</h4>\n            <p>Einfach und flexibel in jede tägliche Routine integrierbar – ohne zusätzlichen Aufwand oder komplizierte Abläufe.</p>\n          </li>\n          <li class=\"fki-feature\">\n            <span class=\"fki-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M6 8h12l-1 12H7z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/></svg></span>\n            <h4>Immer griffbereit</h4>\n            <p>Praktische und handliche Verpackung – ideal für Zuhause, im Büro oder unterwegs.</p>\n          </li>\n        </ul>\n      </div>\n\n      <p class=\"fki-note\">\n        <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3 2 20h20z\"/><path d=\"M12 10v4M12 17h.01\"/></svg>\n        Enthält Koffein (168 mg pro 3 Kapseln). Für Kinder und schwangere Frauen nicht empfohlen.\n      </p>\n    </div>\n\n  </div>\n</section>\n\n<style>\n  .fki {\n    --fki-accent: #c8423b;\n    --fki-accent-dark: #a9332d;\n    --fki-accent-soft: #fbeceb;\n    --fki-ink: #1f1d1b;\n    --fki-muted: #6b645c;\n    --fki-cream: #f8f3ec;\n    padding: 110px 24px;\n    background: linear-gradient(180deg, var(--fki-cream) 0%, #ffffff 100%);\n    color: var(--fki-ink);\n    font-family: var(--font-body-family, \"Source Sans 3\", \"Source Sans Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);\n  }\n  .fki *, .fki *::before, .fki *::after { box-sizing: border-box; }\n  .fki-wrap { max-width: 1200px; margin: 0 auto; }\n  .fki svg {\n    fill: none; stroke: currentColor;\n    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;\n  }\n\n  /* Kopf */\n  .fki-head {\n    display: flex;\n    align-items: flex-end;\n    justify-content: space-between;\n    gap: 24px 60px;\n    margin-bottom: 44px;\n  }\n  .fki-eyebrow {\n    display: inline-block;\n    padding: 6px 14px;\n    margin-bottom: 16px;\n    border-radius: 999px;\n    background: var(--fki-accent-soft);\n    color: var(--fki-accent);\n    font-size: 13px;\n    font-weight: 700;\n    letter-spacing: .12em;\n    text-transform: uppercase;\n  }\n  .fki-head h2 {\n    margin: 0;\n    font-family: var(--font-heading-family, inherit);\n    font-size: clamp(34px, 4.6vw, 58px);\n    font-weight: 800;\n    line-height: 1.05;\n    letter-spacing: -.02em;\n    color: var(--fki-ink);\n  }\n  .fki-head h2 span { color: var(--fki-accent); }\n  .fki-head > p {\n    margin: 0;\n    max-width: 380px;\n    font-size: 17px;\n    line-height: 1.6;\n    color: var(--fki-muted);\n  }\n\n  /* Karte */\n  .fki-card {\n    padding: 14px;\n    background: #fff;\n    border: 1px solid rgba(31,29,27,.06);\n    border-radius: 28px;\n    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 30px 60px -30px rgba(90,62,30,.3);\n  }\n\n  /* Tabs */\n  .fki-tabs {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 6px;\n    padding: 6px;\n    background: var(--fki-cream);\n    border-radius: 20px;\n  }\n  .fki-tab {\n    appearance: none;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    gap: 10px;\n    padding: 16px 18px;\n    border: 0;\n    border-radius: 15px;\n    background: transparent;\n    color: var(--fki-muted);\n    font: inherit;\n    font-size: 16px;\n    font-weight: 700;\n    cursor: pointer;\n    transition: background .25s ease, color .25s ease, box-shadow .25s ease;\n  }\n  .fki-tab svg { width: 20px; height: 20px; }\n  .fki-tab:hover { color: var(--fki-ink); background: rgba(255,255,255,.6); }\n  .fki-tab[aria-selected=\"true\"] {\n    background: var(--fki-accent);\n    color: #fff;\n    box-shadow: 0 12px 24px -12px rgba(200,66,59,.7);\n  }\n  .fki-tab:focus-visible { outline: 2px solid var(--fki-ink); outline-offset: 2px; }\n\n  /* Panels */\n  .fki-panel { padding: 44px 34px 30px; }\n  .fki.is-js .fki-panel[hidden] { display: none; }\n  .fki.is-js .fki-panel:not([hidden]) { animation: fki-in .4s ease; }\n  .fki-panel-title {\n    margin: 0 0 28px;\n    font-family: inherit;\n    font-size: 22px;\n    font-weight: 700;\n    color: var(--fki-ink);\n  }\n\n  /* Schritte (Anwendung) */\n  .fki-steps {\n    list-style: none;\n    margin: 0;\n    padding: 0;\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 20px;\n    counter-reset: none;\n  }\n  .fki-step {\n    position: relative;\n    padding: 26px 24px 24px;\n    border-radius: 20px;\n    background: var(--fki-cream);\n  }\n  .fki-step:not(:last-child)::after {\n    content: \"\";\n    position: absolute;\n    top: 50px; right: -20px;\n    width: 20px;\n    border-top: 2px dashed rgba(200,66,59,.4);\n  }\n  .fki-step-num {\n    display: inline-grid;\n    place-items: center;\n    width: 48px; height: 48px;\n    margin-bottom: 18px;\n    border-radius: 50%;\n    background: var(--fki-accent);\n    color: #fff;\n    font-size: 17px;\n    font-weight: 800;\n    box-shadow: 0 0 0 6px #fff, 0 10px 20px -8px rgba(200,66,59,.6);\n  }\n  .fki-step h4, .fki-feature h4 {\n    margin: 0 0 6px;\n    font-family: inherit;\n    font-size: 19px;\n    font-weight: 700;\n    line-height: 1.3;\n    color: var(--fki-ink);\n  }\n  .fki-step p, .fki-feature p {\n    margin: 0;\n    font-size: 15px;\n    line-height: 1.6;\n    color: var(--fki-muted);\n  }\n\n  /* Features (Details / Infos) */\n  .fki-features {\n    list-style: none;\n    margin: 0;\n    padding: 0;\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 20px;\n  }\n  .fki-feature {\n    padding: 26px 24px 24px;\n    border: 1px solid rgba(31,29,27,.08);\n    border-radius: 20px;\n    transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease;\n  }\n  .fki-feature:hover {\n    border-color: rgba(200,66,59,.3);\n    transform: translateY(-4px);\n    box-shadow: 0 18px 34px -20px rgba(90,62,30,.35);\n  }\n  .fki-icon {\n    display: grid;\n    place-items: center;\n    width: 48px; height: 48px;\n    margin-bottom: 18px;\n    border-radius: 14px;\n    background: var(--fki-accent-soft);\n    color: var(--fki-accent);\n  }\n  .fki-icon svg { width: 23px; height: 23px; }\n\n  /* Hinweis */\n  .fki-note {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    margin: 0 20px 14px;\n    padding: 14px 18px;\n    border-radius: 14px;\n    background: var(--fki-cream);\n    font-size: 14px;\n    line-height: 1.45;\n    color: var(--fki-muted);\n  }\n  .fki-note svg { flex: 0 0 18px; width: 18px; height: 18px; color: var(--fki-accent); }\n\n  @keyframes fki-in {\n    from { opacity: 0; transform: translateY(8px); }\n    to   { opacity: 1; transform: none; }\n  }\n\n  /* Tablet */\n  @media (max-width: 900px) {\n    .fki { padding: 80px 20px; }\n    .fki-head { flex-direction: column; align-items: flex-start; }\n    .fki-steps, .fki-features { grid-template-columns: 1fr; gap: 12px; }\n    .fki-step:not(:last-child)::after { display: none; }\n    .fki-step, .fki-feature {\n      display: grid;\n      grid-template-columns: auto 1fr;\n      column-gap: 18px;\n      align-items: start;\n    }\n    .fki-step-num, .fki-icon { grid-row: span 2; margin-bottom: 0; }\n    .fki-panel { padding: 32px 18px 22px; }\n  }\n\n  /* Smartphone */\n  @media (max-width: 600px) {\n    .fki { padding: 60px 14px 70px; }\n    .fki-head { margin-bottom: 28px; }\n    .fki-card { padding: 8px; border-radius: 22px; }\n    .fki-tabs { border-radius: 16px; gap: 4px; padding: 4px; }\n    .fki-tab {\n      flex-direction: column;\n      gap: 5px;\n      padding: 11px 6px;\n      font-size: 13px;\n      line-height: 1.2;\n      border-radius: 12px;\n    }\n    .fki-panel { padding: 26px 10px 18px; }\n    .fki-panel-title { font-size: 19px; margin-bottom: 18px; }\n    .fki-step, .fki-feature { padding: 18px 16px; column-gap: 14px; }\n    .fki-step-num { width: 40px; height: 40px; font-size: 15px; }\n    .fki-icon { width: 42px; height: 42px; border-radius: 12px; }\n    .fki-step h4, .fki-feature h4 { font-size: 17px; }\n    .fki-feature:hover { transform: none; }\n    .fki-note { margin: 0 6px 8px; align-items: flex-start; }\n  }\n\n  @media (prefers-reduced-motion: reduce) {\n    .fki-panel { animation: none !important; }\n    .fki-tab, .fki-feature { transition: none; }\n  }\n</style>\n\n<script>\n  (function () {\n    var root = document.getElementById('fki');\n    if (!root) return;\n    var tabs = Array.prototype.slice.call(root.querySelectorAll('.fki-tab'));\n    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });\n    root.classList.add('is-js');\n\n    function select(i, focus) {\n      tabs.forEach(function (t, j) {\n        var on = i === j;\n        t.setAttribute('aria-selected', on);\n        t.tabIndex = on ? 0 : -1;\n        panels[j].hidden = !on;\n      });\n      if (focus) tabs[i].focus();\n    }\n\n    tabs.forEach(function (tab, i) {\n      tab.addEventListener('click', function () { select(i); });\n      tab.addEventListener('keydown', function (e) {\n        var n = tabs.length;\n        if (e.key === 'ArrowRight') { e.preventDefault(); select((i + 1) % n, true); }\n        if (e.key === 'ArrowLeft')  { e.preventDefault(); select((i - 1 + n) % n, true); }\n        if (e.key === 'Home')       { e.preventDefault(); select(0, true); }\n        if (e.key === 'End')        { e.preventDefault(); select(n - 1, true); }\n      });\n    });\n\n    select(0);\n  })();\n</script>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "custom_liquid_yHC33i": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<!-- F-Komplex · \"Unterstützung für deinen aktiven Alltag\" (in Shopify z. B. als \"Benutzerdefiniertes Liquid\" einfügen) -->\n<section class=\"fka\">\n  <div class=\"fka-wrap\">\n\n    <header class=\"fka-head\">\n      <span class=\"fka-eyebrow\">Für jeden Tag</span>\n      <h2>Unterstützung für deinen <span>aktiven Alltag</span></h2>\n      <p>Basierend auf echten Erfahrungen und sorgfältig ausgewählten Inhaltsstoffen.</p>\n    </header>\n\n    <div class=\"fka-grid\">\n\n      <!-- Produktbild mit Highlights -->\n      <div class=\"fka-media\">\n        <div class=\"fka-visual\">\n          <span class=\"fka-disc\"></span>\n          <span class=\"fka-ring\"></span>\n          <span class=\"fka-floor\"></span>\n          <img\n            class=\"fka-img\"\n            src=\"https://cdn.shopify.com/s/files/1/0955/5384/7676/files/Box.png?v=1781690444\"\n            alt=\"F-Komplex Verpackung\"\n            loading=\"lazy\">\n        </div>\n\n        <ul class=\"fka-chips\">\n          <li class=\"fka-chip fka-chip--1\">\n            <span class=\"fka-chip-icon\">\n              <img src=\"https://cdn.shopify.com/s/files/1/0955/5384/7676/files/Vector3.svg?v=1779968878\" alt=\"\" width=\"20\" height=\"20\">\n            </span>\n            Wohlbefinden im Alltag\n          </li>\n          <li class=\"fka-chip fka-chip--2\">\n            <span class=\"fka-chip-icon\">\n              <img src=\"https://cdn.shopify.com/s/files/1/0955/5384/7676/files/Vector2.svg?v=1779968867\" alt=\"\" width=\"20\" height=\"20\">\n            </span>\n            Energie den ganzen Tag\n          </li>\n          <li class=\"fka-chip fka-chip--3 fka-chip--dark\">\n            <span class=\"fka-chip-icon\">\n              <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>\n            </span>\n            Sicher und geprüft\n          </li>\n        </ul>\n      </div>\n\n      <!-- Vorteile -->\n      <ol class=\"fka-list\">\n        <li class=\"fka-item\">\n          <span class=\"fka-icon\">\n            <img src=\"https://cdn.shopify.com/s/files/1/0955/5384/7676/files/fork_spoon_100dp_FFFFFF_FILL0_wght400_GRAD0_opsz48.svg?v=1792056033\" alt=\"\" width=\"26\" height=\"26\">\n          </span>\n          <div class=\"fka-text\">\n            <h3>Unterstützt dein Sättigungsgefühl</h3>\n            <p>Hilft dir dabei, bewusster mit deinem Essverhalten umzugehen.</p>\n          </div>\n        </li>\n        <li class=\"fka-item\">\n          <span class=\"fka-icon\">\n            <img src=\"https://cdn.shopify.com/s/files/1/0955/5384/7676/files/water_drop_100dp_FFFFFF_FILL0_wght400_GRAD0_opsz48.svg?v=1792056033\" alt=\"\" width=\"26\" height=\"26\">\n          </span>\n          <div class=\"fka-text\">\n            <h3>Unterstützt einen ausgeglichenen Stoffwechsel</h3>\n            <p>Die Inhaltsstoffe sind auf eine sinnvolle Ergänzung deiner täglichen Ernährung abgestimmt.</p>\n          </div>\n        </li>\n        <li class=\"fka-item\">\n          <span class=\"fka-icon\">\n            <img src=\"https://cdn.shopify.com/s/files/1/0955/5384/7676/files/local_fire_department_100dp_FFFFFF_FILL0_wght400_GRAD0_opsz48.svg?v=1792056033\" alt=\"\" width=\"26\" height=\"26\">\n          </span>\n          <div class=\"fka-text\">\n            <h3>Fördert deine tägliche Leistungsfähigkeit</h3>\n            <p>Unterstützt dich dabei, aktiv und fokussiert durch den Tag zu gehen.</p>\n          </div>\n        </li>\n        <li class=\"fka-item\">\n          <span class=\"fka-icon\">\n            <img src=\"https://cdn.shopify.com/s/files/1/0955/5384/7676/files/trending_up_100dp_FFFFFF_FILL0_wght400_GRAD0_opsz48.svg?v=1792056033\" alt=\"\" width=\"26\" height=\"26\">\n          </span>\n          <div class=\"fka-text\">\n            <h3>Hilft bei einer bewussten Routine</h3>\n            <p>Ideal für alle, die Struktur und Balance in ihren Alltag bringen möchten.</p>\n          </div>\n        </li>\n      </ol>\n\n    </div>\n  </div>\n</section>\n\n<style>\n  .fka {\n    --fka-accent: #c8423b;\n    --fka-accent-soft: #fbeceb;\n    --fka-ink: #1f1d1b;\n    --fka-muted: #6b645c;\n    --fka-cream: #f8f3ec;\n    --fka-sand: #ecdfca;\n    position: relative;\n    overflow: hidden;\n    padding: 110px 20px;\n    background:\n      radial-gradient(40% 55% at 25% 60%, rgba(236,223,202,.55) 0%, rgba(236,223,202,0) 70%),\n      linear-gradient(180deg, #ffffff 0%, var(--fka-cream) 100%);\n    color: var(--fka-ink);\n    font-family: var(--font-body-family, \"Source Sans 3\", \"Source Sans Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);\n  }\n  .fka *, .fka *::before, .fka *::after { box-sizing: border-box; }\n  .fka-wrap { max-width: 1200px; margin: 0 auto; }\n\n  /* Kopfbereich */\n  .fka-head { text-align: center; max-width: 780px; margin: 0 auto 64px; }\n  .fka-eyebrow {\n    display: inline-block;\n    padding: 6px 14px;\n    margin-bottom: 18px;\n    border-radius: 999px;\n    background: var(--fka-accent-soft);\n    color: var(--fka-accent);\n    font-size: 13px;\n    font-weight: 700;\n    letter-spacing: .12em;\n    text-transform: uppercase;\n  }\n  .fka-head h2 {\n    margin: 0 0 18px;\n    font-family: var(--font-heading-family, inherit);\n    font-size: clamp(32px, 4.6vw, 54px);\n    font-weight: 800;\n    line-height: 1.08;\n    letter-spacing: -.02em;\n    color: var(--fka-ink);\n  }\n  .fka-head h2 span { color: var(--fka-accent); }\n  .fka-head p {\n    margin: 0 auto;\n    max-width: 560px;\n    font-size: clamp(16px, 1.4vw, 18px);\n    line-height: 1.6;\n    color: var(--fka-muted);\n  }\n\n  /* Raster */\n  .fka-grid {\n    display: grid;\n    grid-template-columns: 1fr 1.05fr;\n    align-items: center;\n    gap: 72px;\n  }\n\n  /* Bildbereich */\n  .fka-media { position: relative; }\n  .fka-visual {\n    position: relative;\n    aspect-ratio: 1 / 1;\n    border-radius: 32px;\n    overflow: hidden;\n    background: linear-gradient(160deg, #fffaf4 0%, var(--fka-cream) 55%, var(--fka-sand) 100%);\n    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 30px 60px -30px rgba(90,62,30,.35);\n  }\n  .fka-disc {\n    position: absolute; inset: 12%;\n    border-radius: 50%;\n    background: radial-gradient(circle at 50% 45%, #ffffff 0%, rgba(255,255,255,.6) 45%, rgba(255,255,255,0) 72%);\n  }\n  .fka-ring {\n    position: absolute; inset: 7%;\n    border-radius: 50%;\n    border: 1.5px dashed rgba(200,66,59,.25);\n    animation: fka-spin 90s linear infinite;\n  }\n  .fka-floor {\n    position: absolute; left: 25%; bottom: 10%;\n    width: 50%; height: 28px;\n    border-radius: 50%;\n    background: radial-gradient(closest-side, rgba(70,45,15,.22), rgba(70,45,15,0));\n    animation: fka-shadow 7s ease-in-out infinite;\n  }\n  /* Bild fest im Rahmen – kann auf keinem Gerät den Text überdecken */\n  .fka-img {\n    position: absolute;\n    top: 10%; left: 10%;\n    width: 80%; height: 80%;\n    max-width: none;\n    object-fit: contain;\n    object-position: center;\n    mix-blend-mode: multiply; /* blendet einen evtl. weißen Bildhintergrund aus */\n    filter: drop-shadow(0 26px 30px rgba(90,60,20,.18));\n    animation: fka-float 7s ease-in-out infinite;\n  }\n\n  /* Highlight-Chips (Desktop: schwebend am Bildrand) */\n  .fka-chips { list-style: none; margin: 0; padding: 0; }\n  .fka-chip {\n    position: absolute;\n    z-index: 2;\n    display: flex;\n    align-items: center;\n    gap: 12px;\n    padding: 10px 18px 10px 10px;\n    background: rgba(255,255,255,.96);\n    border: 1px solid rgba(31,29,27,.06);\n    border-radius: 999px;\n    box-shadow: 0 16px 36px -16px rgba(90,62,30,.4);\n    font-size: 15px;\n    font-weight: 700;\n    line-height: 1.2;\n    color: var(--fka-accent);\n    white-space: nowrap;\n    animation: fka-float 7s ease-in-out infinite;\n  }\n  .fka-chip--1 { top: 9%;    left: -28px;  animation-delay: -1s; }\n  .fka-chip--2 { top: 44%;   right: -28px; animation-delay: -3s; }\n  .fka-chip--3 { bottom: 9%; left: -16px;  animation-delay: -5s; }\n  .fka-chip-icon {\n    flex: 0 0 38px; height: 38px;\n    display: grid; place-items: center;\n    border-radius: 50%;\n    background: var(--fka-ink);\n  }\n  .fka-chip-icon img { width: 20px; height: 20px; display: block; }\n  .fka-chip-icon svg {\n    width: 20px; height: 20px;\n    fill: none; stroke: var(--fka-ink);\n    stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;\n  }\n  .fka-chip--dark { background: var(--fka-ink); color: #fff; border-color: transparent; }\n  .fka-chip--dark .fka-chip-icon { background: #fff; }\n\n  /* Vorteilsliste mit Verbindungslinie */\n  .fka-list {\n    position: relative;\n    list-style: none;\n    margin: 0;\n    padding: 0;\n    display: flex;\n    flex-direction: column;\n    gap: 16px;\n  }\n  .fka-list::before {\n    content: \"\";\n    position: absolute;\n    left: 51px; top: 40px; bottom: 40px;\n    border-left: 2px dotted rgba(200,66,59,.35);\n  }\n  .fka-item {\n    position: relative;\n    display: flex;\n    align-items: flex-start;\n    gap: 22px;\n    padding: 24px 26px;\n    background: rgba(255,255,255,.92);\n    border: 1px solid rgba(31,29,27,.06);\n    border-radius: 22px;\n    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 14px 34px -20px rgba(90,62,30,.3);\n    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;\n  }\n  .fka-item:hover {\n    transform: translateX(6px);\n    border-color: rgba(200,66,59,.25);\n    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 20px 40px -20px rgba(90,62,30,.38);\n  }\n  .fka-icon {\n    position: relative;\n    flex: 0 0 52px; height: 52px;\n    display: grid; place-items: center;\n    border-radius: 50%;\n    background: var(--fka-accent);\n    box-shadow: 0 0 0 6px var(--fka-accent-soft), 0 10px 20px -8px rgba(200,66,59,.6);\n  }\n  .fka-icon img { width: 26px; height: 26px; display: block; }\n  .fka-text h3 {\n    margin: 2px 0 6px;\n    font-family: inherit;\n    font-size: 19px;\n    font-weight: 700;\n    line-height: 1.3;\n    color: var(--fka-ink);\n  }\n  .fka-text p {\n    margin: 0;\n    font-size: 15.5px;\n    line-height: 1.55;\n    color: var(--fka-muted);\n  }\n\n  @keyframes fka-float {\n    0%, 100% { transform: translateY(0); }\n    50%      { transform: translateY(-10px); }\n  }\n  @keyframes fka-shadow {\n    0%, 100% { transform: scale(1);   opacity: 1; }\n    50%      { transform: scale(.88); opacity: .7; }\n  }\n  @keyframes fka-spin { to { transform: rotate(360deg); } }\n\n  /* Tablet */\n  @media (max-width: 960px) {\n    .fka { padding: 80px 20px; }\n    .fka-head { margin-bottom: 44px; }\n    .fka-grid { grid-template-columns: 1fr; gap: 40px; }\n    .fka-media { width: 100%; max-width: 460px; margin: 0 auto; }\n    .fka-chip--1 { left: -12px; }\n    .fka-chip--2 { right: -12px; }\n    .fka-chip--3 { left: -4px; }\n  }\n\n  /* Smartphone: Chips unter das Bild statt darüber */\n  @media (max-width: 600px) {\n    .fka { padding: 60px 16px 70px; }\n    .fka-head { margin-bottom: 32px; }\n    .fka-grid { gap: 28px; }\n    .fka-media { max-width: 360px; }\n    .fka-visual { border-radius: 26px; }\n    .fka-chips {\n      display: flex;\n      flex-wrap: wrap;\n      justify-content: center;\n      gap: 8px;\n      margin-top: 16px;\n    }\n    .fka-chip {\n      position: static;\n      animation: none;\n      padding: 6px 14px 6px 6px;\n      gap: 8px;\n      font-size: 13.5px;\n      box-shadow: 0 8px 20px -12px rgba(90,62,30,.4);\n    }\n    .fka-chip-icon { flex-basis: 28px; height: 28px; }\n    .fka-chip-icon img, .fka-chip-icon svg { width: 16px; height: 16px; }\n    .fka-list { gap: 12px; }\n    .fka-list::before { left: 41px; }\n    .fka-item { padding: 18px; gap: 16px; }\n    .fka-item:hover { transform: none; }\n    .fka-icon { flex-basis: 46px; height: 46px; box-shadow: 0 0 0 5px var(--fka-accent-soft); }\n    .fka-icon img { width: 23px; height: 23px; }\n    .fka-text h3 { font-size: 17px; }\n    .fka-text p { font-size: 15px; }\n  }\n\n  @media (prefers-reduced-motion: reduce) {\n    .fka-img, .fka-floor, .fka-ring, .fka-chip { animation: none; }\n    .fka-item { transition: none; }\n  }\n</style>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "positive_things_section_U7X6Lh": {
+      "type": "positive-things-section",
+      "blocks": {
+        "benefit_card_pWdzGi": {
+          "type": "benefit_card",
+          "settings": {
+            "title": "Unterstützt dein Sättigungsgefühl",
+            "text": "Hilft dir dabei, bewusster mit deinem Essverhalten umzugehen.",
+            "title_size_desktop": 0,
+            "title_size_mobile": 18,
+            "text_size_desktop": 0,
+            "text_size_mobile": 14
+          }
+        },
+        "benefit_card_mD7aH6": {
+          "type": "benefit_card",
+          "settings": {
+            "title": "Unterstützt einen ausgeglichenen Stoffwechsel",
+            "text": "Die Inhaltsstoffe sind auf eine sinnvolle Ergänzung deiner täglichen Ernährung abgestimmt.",
+            "title_size_desktop": 0,
+            "title_size_mobile": 0,
+            "text_size_desktop": 0,
+            "text_size_mobile": 0
+          }
+        },
+        "benefit_card_TgztPP": {
+          "type": "benefit_card",
+          "settings": {
+            "title": "Fördert deine tägliche Leistungsfähigkeit",
+            "text": "Unterstützt dich dabei, aktiv und fokussiert durch den Tag zu gehen.",
+            "title_size_desktop": 0,
+            "title_size_mobile": 0,
+            "text_size_desktop": 0,
+            "text_size_mobile": 0
+          }
+        },
+        "benefit_card_iNT9hk": {
+          "type": "benefit_card",
+          "settings": {
+            "title": "Hilft bei einer bewussten Routine",
+            "text": "Ideal für alle, die Struktur und Balance in ihren Alltag bringen möchten.",
+            "title_size_desktop": 0,
+            "title_size_mobile": 0,
+            "text_size_desktop": 0,
+            "text_size_mobile": 0
+          }
+        }
+      },
+      "block_order": [
+        "benefit_card_pWdzGi",
+        "benefit_card_mD7aH6",
+        "benefit_card_TgztPP",
+        "benefit_card_iNT9hk"
+      ],
+      "disabled": true,
+      "name": "Positive things",
+      "settings": {
+        "heading_prefix": "Unterstützung für deinen",
+        "heading_accent": "aktiven Alltag",
+        "description": "Basierend auf echten Erfahrungen und sorgfältig ausgewählten Inhaltsstoffen.",
+        "left_image": "shopify://shop_images/Box.png",
+        "right_image": "shopify://shop_images/Box_2.png",
+        "highlight_top_title": "Wohlbefinden im Alltag",
+        "highlight_bottom_title": "Energie den ganzen Tag",
+        "highlight_dark_title": "Sicher und geprüft",
+        "show_purchase_row": true,
+        "product": "",
+        "enable_add_to_cart": true,
+        "show_quantity": true,
+        "add_to_cart_label": "In den Warenkorb",
+        "accent_color": "#dd3333",
+        "background_color": "#ffffff",
+        "pink_box_background": "#ffeaea",
+        "dark_box_background": "#222222",
+        "dark_box_text_color": "#ffffff",
+        "benefit_card_background": "#f8f8f8",
+        "highlight_title_color": "#dd3333",
+        "heading_color": "#1a1a1a",
+        "heading_size_desktop": 56,
+        "heading_size_mobile": 30,
+        "heading_font_weight": "600",
+        "heading_font_style": "normal",
+        "heading_line_height": 150,
+        "heading_letter_spacing": 0,
+        "heading_text_transform": "none",
+        "description_color": "#4d4d4d",
+        "description_size_desktop": 18,
+        "description_size_mobile": 16,
+        "description_font_weight": "400",
+        "description_font_style": "normal",
+        "description_line_height": 150,
+        "description_letter_spacing": 0,
+        "description_text_transform": "none",
+        "highlight_title_size_desktop": 20,
+        "highlight_title_size_mobile": 16,
+        "highlight_title_font_weight": "700",
+        "highlight_title_font_style": "normal",
+        "highlight_title_line_height": 140,
+        "highlight_title_letter_spacing": 0,
+        "highlight_title_text_transform": "none",
+        "benefit_title_color": "#222222",
+        "benefit_title_size_desktop": 24,
+        "benefit_title_size_mobile": 20,
+        "benefit_title_font_weight": "700",
+        "benefit_title_font_style": "normal",
+        "benefit_title_line_height": 140,
+        "benefit_title_letter_spacing": 0,
+        "benefit_title_text_transform": "none",
+        "benefit_text_color": "#222222",
+        "benefit_text_size_desktop": 18,
+        "benefit_text_size_mobile": 16,
+        "benefit_text_font_weight": "600",
+        "benefit_text_font_style": "normal",
+        "benefit_text_line_height": 140,
+        "benefit_text_letter_spacing": 0,
+        "benefit_text_text_transform": "none",
+        "padding_top": 40,
+        "padding_bottom": 80
+      }
+    },
+    "1782910670adf99ae7": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_pcNez3": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_pcNez3"
+      ],
+      "settings": {
+        "include_margins": true,
+        "anchor_id": "product-reviews"
+      }
+    },
+    "reviews_section_QiYepe": {
+      "type": "reviews-section",
+      "blocks": {
+        "review_dJnm9c": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/Pill1_3_82f204e4-e3f3-4880-860e-70c65b4ba521.png",
+            "reviewer_name": "Julia M.",
+            "initials": "JM",
+            "show_verified": true,
+            "rating": 4,
+            "review_text": "Sehr hochwertig verarbeitet und angenehm in der täglichen Anwendung. Die Kapseln lassen sich gut einnehmen und das Produkt macht insgesamt einen sehr durchdachten Eindruck.",
+            "date_text": "Vor 2 Tagen"
+          }
+        },
+        "review_RMKJQE": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/Pill1_3_82f204e4-e3f3-4880-860e-70c65b4ba521.png",
+            "reviewer_name": "Sophie K.",
+            "initials": "SK",
+            "show_verified": true,
+            "rating": 4,
+            "review_text": "Ich lege viel Wert auf Qualität und eine klare Zusammensetzung. Genau das hat mich hier überzeugt. Die Anwendung ist unkompliziert und passt gut in meinen Alltag.",
+            "date_text": "Vor 5 Tagen"
+          }
+        },
+        "review_LqrQhR": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/Pill1_3_82f204e4-e3f3-4880-860e-70c65b4ba521.png",
+            "reviewer_name": "Anna L.",
+            "initials": "AL",
+            "show_verified": true,
+            "rating": 4,
+            "review_text": "Besonders positiv finde ich die einfache Integration in meine Routine. Verpackung, Qualität und Gesamteindruck wirken sehr hochwertig und stimmig.",
+            "date_text": "Vor 1 Woche"
+          }
+        }
+      },
+      "block_order": [
+        "review_dJnm9c",
+        "review_RMKJQE",
+        "review_LqrQhR"
+      ],
+      "disabled": true,
+      "name": "Reviews section",
+      "settings": {
+        "heading_prefix": "Wir prüfen die Echtheit der",
+        "heading_accent": "Bewertungen",
+        "description": "Durch den Abgleich der Bewertungsdaten mit unseren Bestellinformationen stellen wir sicher, dass die Rezensionen von echten Kunden stammen.",
+        "verified_label": "Verifizierter Inhaber",
+        "button_label": "Mehr Bewertungen ansehen",
+        "button_link": "",
+        "heading_color": "#222222",
+        "heading_size_desktop": 56,
+        "heading_size_mobile": 32,
+        "heading_font_weight": "600",
+        "heading_font_style": "normal",
+        "heading_line_height": 150,
+        "heading_letter_spacing": 0,
+        "heading_text_transform": "none",
+        "description_color": "#4d4d4d",
+        "description_size_desktop": 18,
+        "description_size_mobile": 16,
+        "description_font_weight": "400",
+        "description_font_style": "normal",
+        "description_line_height": 150,
+        "description_letter_spacing": 0,
+        "description_text_transform": "none",
+        "name_color": "#1a1a1a",
+        "name_size_desktop": 22,
+        "name_size_mobile": 18,
+        "name_font_weight": "600",
+        "name_font_style": "normal",
+        "name_line_height": 150,
+        "name_letter_spacing": 0,
+        "name_text_transform": "none",
+        "verified_color": "#4d4d4d",
+        "verified_size_desktop": 16,
+        "verified_size_mobile": 14,
+        "verified_font_weight": "400",
+        "verified_font_style": "normal",
+        "verified_line_height": 150,
+        "verified_letter_spacing": 0,
+        "verified_text_transform": "none",
+        "review_text_color": "#4d4d4d",
+        "review_text_size_desktop": 18,
+        "review_text_size_mobile": 16,
+        "review_text_font_weight": "400",
+        "review_text_font_style": "normal",
+        "review_text_line_height": 150,
+        "review_text_letter_spacing": 0,
+        "review_text_text_transform": "none",
+        "date_color": "#aaaaaa",
+        "date_size_desktop": 16,
+        "date_size_mobile": 14,
+        "date_font_weight": "400",
+        "date_font_style": "normal",
+        "date_line_height": 150,
+        "date_letter_spacing": 0,
+        "date_text_transform": "none",
+        "button_background_color": "#222222",
+        "button_text_color": "#ffffff",
+        "button_text_size_desktop": 18,
+        "button_text_size_mobile": 16,
+        "button_font_weight": "500",
+        "button_font_style": "normal",
+        "button_line_height": 150,
+        "button_letter_spacing": 0,
+        "button_text_transform": "none",
+        "accent_color": "#dd3333",
+        "background_color": "#f7f7f7",
+        "card_background_color": "#ffffff",
+        "card_border_color": "#777777",
+        "avatar_background_color": "#e4e5e5",
+        "star_color": "#f5a623",
+        "star_empty_color": "#d9d9d9",
+        "nav_border_color": "#cacaca",
+        "nav_next_background_color": "#dd3333",
+        "nav_next_icon_color": "#ffffff",
+        "padding_top": 80,
+        "padding_bottom": 120
+      }
+    },
+    "ticker_section_DmMdYc": {
+      "type": "ticker-section",
+      "blocks": {
+        "ticker_item_3CTXFL": {
+          "type": "ticker_item",
+          "settings": {
+            "text": "NEU: KLARNA – KAUF AUF RECHNUNG",
+            "text_bold": "Bis zu -36% Rabatt",
+            "text_regular": "",
+            "text_bold_suffix": "",
+            "icon_image": "shopify://shop_images/mingcute_star-fill.svg",
+            "icon": "klarna",
+            "background_color": "",
+            "text_color": "",
+            "text_size_desktop": 0,
+            "text_size_mobile": 0,
+            "text_font_weight": "inherit",
+            "text_font_style": "inherit",
+            "text_line_height": 0,
+            "text_letter_spacing": 0,
+            "text_text_transform": "inherit"
+          }
+        },
+        "ticker_item_tm8eLY": {
+          "type": "ticker_item",
+          "settings": {
+            "text": "20 % RABATT MIT DEM CODE GETFIT20",
+            "text_bold": "1–2 Tage Express-Versand",
+            "text_regular": "",
+            "text_bold_suffix": "",
+            "icon_image": "shopify://shop_images/icon-park-solid_lightning.svg",
+            "icon": "fire",
+            "background_color": "#dd3333",
+            "text_color": "",
+            "text_size_desktop": 0,
+            "text_size_mobile": 0,
+            "text_font_weight": "inherit",
+            "text_font_style": "inherit",
+            "text_line_height": 0,
+            "text_letter_spacing": 0,
+            "text_text_transform": "inherit"
+          }
+        },
+        "ticker_item_D6dfkV": {
+          "type": "ticker_item",
+          "settings": {
+            "text": "20 % RABATT MIT DEM CODE GETFIT20",
+            "text_bold": "30 Tage Geld-zurück Garantie",
+            "text_regular": "",
+            "text_bold_suffix": "",
+            "icon_image": "shopify://shop_images/mdi_shield-check.svg",
+            "icon": "none",
+            "background_color": "",
+            "text_color": "",
+            "text_size_desktop": 0,
+            "text_size_mobile": 0,
+            "text_font_weight": "inherit",
+            "text_font_style": "inherit",
+            "text_line_height": 0,
+            "text_letter_spacing": 0,
+            "text_text_transform": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "ticker_item_3CTXFL",
+        "ticker_item_tm8eLY",
+        "ticker_item_D6dfkV"
+      ],
+      "name": "Ticker",
+      "settings": {
+        "show_on_mobile": true,
+        "show_on_desktop": true,
+        "ticker_speed": 40,
+        "ticker_background_color": "#dd3333",
+        "ticker_pill_background_color": "#f9f9f9",
+        "ticker_text_color": "#ffffff",
+        "ticker_text_size_desktop": 21,
+        "ticker_text_size_mobile": 14,
+        "ticker_font_weight": "400",
+        "ticker_font_style": "normal",
+        "ticker_line_height": 100,
+        "ticker_letter_spacing": 0,
+        "ticker_text_transform": "uppercase",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "custom_liquid_CD4NxL": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<!-- F-Komplex · \"Warum F-Komplex?\"-Abschnitt (in Shopify z. B. als \"Benutzerdefiniertes Liquid\" einfügen) -->\n<section class=\"fkw\">\n  <div class=\"fkw-wrap\">\n\n    <!-- Produktbild -->\n    <div class=\"fkw-visual\">\n      <span class=\"fkw-disc\"></span>\n      <span class=\"fkw-ring\"></span>\n      <span class=\"fkw-floor\"></span>\n      <img\n        class=\"fkw-bottle\"\n        src=\"https://cdn.shopify.com/s/files/1/0955/5384/7676/files/Freigestellte-Produktflasche-auf-transparentem-Hintergrund.png?v=1792053104\"\n        alt=\"F-Komplex Dose mit 90 Kapseln\"\n        loading=\"lazy\">\n\n      <div class=\"fkw-badge fkw-badge--top\">\n        <span class=\"fkw-badge-icon\" aria-hidden=\"true\">\n          <svg viewBox=\"0 0 24 24\"><rect x=\"8\" y=\"2.5\" width=\"8\" height=\"19\" rx=\"4\"/><path d=\"M8 12h8\"/></svg>\n        </span>\n        <span><strong>90 Kapseln</strong><small>pro Dose</small></span>\n      </div>\n      <div class=\"fkw-badge fkw-badge--bottom\">\n        <span class=\"fkw-badge-icon\" aria-hidden=\"true\">\n          <svg viewBox=\"0 0 24 24\"><path d=\"M20 6 9 17l-5-5\"/></svg>\n        </span>\n        <span><strong>Transparente</strong><small>Zusammensetzung</small></span>\n      </div>\n    </div>\n\n    <!-- Inhalt -->\n    <div class=\"fkw-content\">\n      <span class=\"fkw-eyebrow\">Qualität, die man sieht</span>\n      <h2>Warum <span>F-Komplex?</span></h2>\n      <p class=\"fkw-lead\">Nicht alle Nahrungsergänzungsmittel sind gleich. F-Komplex steht für Qualität, Transparenz und durchdachte Zusammensetzung.</p>\n\n      <ul class=\"fkw-chips\" aria-label=\"Inhaltsstoffe\">\n        <li>Pflanzenextrakte</li>\n        <li>Koffein</li>\n        <li>L-Carnitin</li>\n        <li>Chrom</li>\n      </ul>\n\n      <ol class=\"fkw-grid\">\n        <li class=\"fkw-card\">\n          <span class=\"fkw-num\">01</span>\n          <h3>Hochwertige Inhaltsstoffe</h3>\n          <p>Nur sorgfältig ausgewählte Komponenten.</p>\n        </li>\n        <li class=\"fkw-card\">\n          <span class=\"fkw-num\">02</span>\n          <h3>Wissenschaftlich inspiriert</h3>\n          <p>Formuliert nach modernen Erkenntnissen.</p>\n        </li>\n        <li class=\"fkw-card\">\n          <span class=\"fkw-num\">03</span>\n          <h3>Rein &amp; klar</h3>\n          <p>Ohne unnötige Füllstoffe.</p>\n        </li>\n        <li class=\"fkw-card\">\n          <span class=\"fkw-num\">04</span>\n          <h3>Alltagstauglich</h3>\n          <p>Einfach in jede Routine integrierbar.</p>\n        </li>\n      </ol>\n    </div>\n\n  </div>\n</section>\n\n<style>\n  .fkw {\n    --fkw-accent: #c8423b;\n    --fkw-accent-soft: #fbeceb;\n    --fkw-ink: #1f1d1b;\n    --fkw-muted: #6b645c;\n    --fkw-cream: #f8f3ec;\n    --fkw-sand: #ecdfca;\n    position: relative;\n    overflow: hidden;\n    padding: 110px 20px;\n    background:\n      radial-gradient(45% 60% at 22% 55%, rgba(236,223,202,.6) 0%, rgba(236,223,202,0) 70%),\n      linear-gradient(180deg, var(--fkw-cream) 0%, #ffffff 100%);\n    color: var(--fkw-ink);\n    font-family: var(--font-body-family, \"Source Sans 3\", \"Source Sans Pro\", system-ui, -apple-system, \"Segoe UI\", sans-serif);\n  }\n  .fkw *, .fkw *::before, .fkw *::after { box-sizing: border-box; }\n  .fkw-wrap {\n    max-width: 1200px;\n    margin: 0 auto;\n    display: grid;\n    grid-template-columns: minmax(300px, 0.9fr) 1.1fr;\n    align-items: center;\n    gap: 72px;\n  }\n\n  /* Produktbild */\n  .fkw-visual {\n    position: relative;\n    aspect-ratio: 1 / 1.1;\n    display: grid;\n    place-items: center;\n  }\n  .fkw-disc {\n    position: absolute; inset: 8% 4%;\n    border-radius: 50%;\n    background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f6eee2 48%, var(--fkw-sand) 70%, rgba(236,223,202,0) 73%);\n  }\n  .fkw-ring {\n    position: absolute; inset: 2% -2%;\n    border-radius: 50%;\n    border: 1.5px dashed rgba(200,66,59,.25);\n    animation: fkw-spin 90s linear infinite;\n  }\n  .fkw-floor {\n    position: absolute; bottom: 7%;\n    width: 52%; height: 30px;\n    border-radius: 50%;\n    background: radial-gradient(closest-side, rgba(70,45,15,.22), rgba(70,45,15,0));\n    animation: fkw-shadow 7s ease-in-out infinite;\n  }\n  /* Dose absolut im Visual fixiert – so bleibt sie auch in Safari/iOS\n     innerhalb der Fläche und kann den Text darunter nicht überdecken */\n  .fkw-bottle {\n    position: absolute;\n    top: 7%; left: 7%;\n    width: 86%;\n    height: 86%;\n    max-width: none;\n    object-fit: contain;\n    object-position: center;\n    filter: drop-shadow(0 30px 34px rgba(90,60,20,.2));\n    animation: fkw-float 7s ease-in-out infinite;\n  }\n\n  /* Schwebende Badges */\n  .fkw-badge {\n    position: absolute;\n    display: flex;\n    align-items: center;\n    gap: 12px;\n    padding: 12px 16px 12px 12px;\n    background: rgba(255,255,255,.95);\n    border: 1px solid rgba(31,29,27,.06);\n    border-radius: 16px;\n    box-shadow: 0 16px 36px -16px rgba(90,62,30,.35);\n    backdrop-filter: blur(6px);\n    animation: fkw-float 7s ease-in-out infinite;\n    z-index: 2;\n  }\n  .fkw-content { position: relative; z-index: 3; }\n  .fkw-badge--top   { top: 16%; right: -2%; animation-delay: -2s; }\n  .fkw-badge--bottom { bottom: 18%; left: -4%; animation-delay: -4.5s; }\n  .fkw-badge strong { display: block; font-size: 15px; font-weight: 700; line-height: 1.2; }\n  .fkw-badge small  { display: block; font-size: 13px; color: var(--fkw-muted); line-height: 1.3; }\n  .fkw-badge-icon {\n    flex: 0 0 38px; height: 38px;\n    display: grid; place-items: center;\n    border-radius: 11px;\n    background: var(--fkw-accent-soft);\n    color: var(--fkw-accent);\n  }\n  .fkw-badge-icon svg, .fkw-card svg {\n    width: 20px; height: 20px;\n    fill: none; stroke: currentColor;\n    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;\n  }\n\n  /* Inhalt */\n  .fkw-eyebrow {\n    display: inline-block;\n    padding: 6px 14px;\n    margin-bottom: 18px;\n    border-radius: 999px;\n    background: var(--fkw-accent-soft);\n    color: var(--fkw-accent);\n    font-size: 13px;\n    font-weight: 700;\n    letter-spacing: .12em;\n    text-transform: uppercase;\n  }\n  .fkw-content h2 {\n    margin: 0 0 20px;\n    font-family: var(--font-heading-family, inherit);\n    font-size: clamp(34px, 4.6vw, 56px);\n    font-weight: 800;\n    line-height: 1.05;\n    letter-spacing: -.02em;\n    color: var(--fkw-ink);\n  }\n  .fkw-content h2 span { color: var(--fkw-accent); }\n  .fkw-lead {\n    margin: 0 0 24px;\n    max-width: 560px;\n    font-size: clamp(16px, 1.4vw, 18px);\n    line-height: 1.65;\n    color: var(--fkw-muted);\n  }\n\n  .fkw-chips {\n    list-style: none;\n    margin: 0 0 40px;\n    padding: 0;\n    display: flex;\n    flex-wrap: wrap;\n    gap: 8px;\n  }\n  .fkw-chips li {\n    padding: 7px 14px;\n    border-radius: 999px;\n    background: #fff;\n    border: 1px solid rgba(31,29,27,.1);\n    font-size: 14px;\n    font-weight: 600;\n    color: var(--fkw-ink);\n  }\n\n  .fkw-grid {\n    list-style: none;\n    margin: 0;\n    padding: 0;\n    display: grid;\n    grid-template-columns: 1fr 1fr;\n    gap: 18px;\n  }\n  .fkw-card {\n    position: relative;\n    overflow: hidden;\n    padding: 24px 24px 22px;\n    background: rgba(255,255,255,.92);\n    border: 1px solid rgba(31,29,27,.06);\n    border-radius: 20px;\n    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 14px 34px -18px rgba(90,62,30,.28);\n    transition: transform .3s ease, box-shadow .3s ease;\n  }\n  .fkw-card::before {\n    content: \"\";\n    position: absolute; left: 0; top: 24px; bottom: 24px;\n    width: 3px; border-radius: 0 3px 3px 0;\n    background: var(--fkw-accent);\n    transform: scaleY(0);\n    transform-origin: top;\n    transition: transform .35s ease;\n  }\n  .fkw-card:hover {\n    transform: translateY(-4px);\n    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 22px 40px -18px rgba(90,62,30,.35);\n  }\n  .fkw-card:hover::before { transform: scaleY(1); }\n  .fkw-num {\n    display: block;\n    margin-bottom: 12px;\n    font-size: 40px;\n    font-weight: 800;\n    line-height: 1;\n    letter-spacing: -.03em;\n    color: transparent;\n    -webkit-text-stroke: 1.5px var(--fkw-accent);\n    transition: color .3s ease;\n  }\n  .fkw-card:hover .fkw-num { color: var(--fkw-accent); }\n  .fkw-card h3 {\n    margin: 0 0 6px;\n    font-family: inherit;\n    font-size: 18px;\n    font-weight: 700;\n    line-height: 1.3;\n    color: var(--fkw-ink);\n  }\n  .fkw-card p {\n    margin: 0;\n    font-size: 15px;\n    line-height: 1.5;\n    color: var(--fkw-muted);\n  }\n\n  @keyframes fkw-float {\n    0%, 100% { transform: translateY(0); }\n    50%      { transform: translateY(-12px); }\n  }\n  @keyframes fkw-shadow {\n    0%, 100% { transform: scale(1);   opacity: 1; }\n    50%      { transform: scale(.88); opacity: .7; }\n  }\n  @keyframes fkw-spin { to { transform: rotate(360deg); } }\n\n  /* Tablet */\n  @media (max-width: 960px) {\n    .fkw { padding: 80px 20px; }\n    .fkw-wrap { grid-template-columns: 1fr; gap: 40px; }\n    .fkw-visual { max-width: 420px; width: 100%; margin: 0 auto; }\n    .fkw-content { text-align: center; }\n    .fkw-lead { margin-left: auto; margin-right: auto; }\n    .fkw-chips { justify-content: center; }\n    .fkw-card { text-align: left; }\n  }\n\n  /* Smartphone */\n  @media (max-width: 560px) {\n    .fkw { padding: 60px 16px 70px; }\n    .fkw-wrap { gap: 32px; }\n    .fkw-visual { max-width: 300px; }\n    .fkw-bottle { top: 10%; left: 10%; width: 80%; height: 80%; }\n    .fkw-badge { padding: 9px 12px 9px 9px; gap: 9px; }\n    .fkw-badge-icon { flex-basis: 32px; height: 32px; }\n    .fkw-badge strong { font-size: 13px; }\n    .fkw-badge small { font-size: 12px; }\n    /* Badges an die Ränder schieben, damit sie das Etikett nicht verdecken */\n    .fkw-badge--top { top: 4%; right: -4%; }\n    .fkw-badge--bottom { bottom: 4%; left: -4%; }\n    .fkw-grid { grid-template-columns: 1fr; gap: 12px; }\n    .fkw-card { padding: 20px; display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: start; }\n    .fkw-num { grid-row: span 2; font-size: 34px; margin: 2px 0 0; }\n    .fkw-card::before { display: none; }\n  }\n\n  @media (prefers-reduced-motion: reduce) {\n    .fkw-bottle, .fkw-floor, .fkw-ring, .fkw-badge { animation: none; }\n    .fkw-card, .fkw-card::before, .fkw-num { transition: none; }\n  }\n</style>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "faq_section_X7UVQh": {
+      "type": "faq-section",
+      "blocks": {
+        "faq_item_JWU8pT": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Wie nehme ich F-Komplex ein?",
+            "answer": "Nimm täglich 2 Kapseln mit ausreichend Wasser ein, idealerweise zu einer Mahlzeit. So lässt sich das Produkt einfach und unkompliziert in deine Routine integrieren."
+          }
+        },
+        "faq_item_HVBN8D": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Ist das Produkt für den täglichen Gebrauch geeignet?",
+            "answer": "Ja, F-Komplex ist für die regelmäßige Einnahme konzipiert und kann problemlos in den Alltag integriert werden."
+          }
+        },
+        "faq_item_FNRiRj": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Für wen ist F-Komplex geeignet?",
+            "answer": "Das Produkt richtet sich an Erwachsene mit einem aktiven und bewussten Lebensstil, die Wert auf Qualität und einfache Anwendung legen."
+          }
+        },
+        "faq_item_nDpPKM": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Wann sollte ich die Kapseln einnehmen?",
+            "answer": "Die Einnahme kann flexibel erfolgen. Viele bevorzugen die Einnahme zu einer Mahlzeit, um sie fest in ihre Routine zu integrieren."
+          }
+        },
+        "faq_item_dee37b": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Gibt es bekannte Nebenwirkungen?",
+            "answer": "Bei Einhaltung der empfohlenen Verzehrmenge sind keine Nebenwirkungen bekannt. Bei Unsicherheiten empfiehlt es sich, Rücksprache mit einem Arzt zu halten."
+          }
+        },
+        "faq_item_KVEQMb": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Kann ich F-Komplex langfristig einnehmen?",
+            "answer": "Ja, das Produkt ist für eine langfristige Anwendung im Rahmen einer ausgewogenen Lebensweise geeignet."
+          }
+        },
+        "faq_item_D9Atze": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Ist das Produkt für Männer und Frauen geeignet?",
+            "answer": "Ja, F-Komplex wurde für Erwachsene entwickelt und ist sowohl für Männer als auch für Frauen geeignet."
+          }
+        },
+        "faq_item_XRF36t": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Wie wird das Produkt gelagert?",
+            "answer": "Bitte kühl, trocken und außerhalb der Reichweite von Kindern lagern, um die Qualität zu erhalten."
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_JWU8pT",
+        "faq_item_HVBN8D",
+        "faq_item_FNRiRj",
+        "faq_item_nDpPKM",
+        "faq_item_dee37b",
+        "faq_item_KVEQMb",
+        "faq_item_D9Atze",
+        "faq_item_XRF36t"
+      ],
+      "name": "FAQ-section",
+      "settings": {
+        "heading_prefix": "Häufig gestellte",
+        "heading_accent": "Fragen",
+        "heading_color": "#222222",
+        "heading_size_desktop": 56,
+        "heading_size_mobile": 32,
+        "heading_font_weight": "600",
+        "heading_font_style": "normal",
+        "heading_line_height": 150,
+        "heading_letter_spacing": 0,
+        "heading_text_transform": "none",
+        "show_search": true,
+        "filter_label": "NACH BEGRIFF FILTERN",
+        "search_placeholder": "Suchbegriff eingeben",
+        "clear_button_label": "Löschen",
+        "no_results_text": "Keine passenden Fragen gefunden.",
+        "open_first_item": true,
+        "filter_label_color": "#222222",
+        "filter_label_size_desktop": 18,
+        "filter_label_size_mobile": 14,
+        "filter_label_font_weight": "500",
+        "filter_label_font_style": "normal",
+        "filter_label_letter_spacing": 0,
+        "filter_label_text_transform": "uppercase",
+        "input_text_color": "#222222",
+        "input_placeholder_color": "#222222",
+        "input_size_desktop": 18,
+        "input_size_mobile": 16,
+        "input_font_weight": "400",
+        "input_font_style": "normal",
+        "clear_button_background_color": "#222222",
+        "clear_button_text_color": "#ffffff",
+        "clear_button_size_desktop": 16,
+        "clear_button_size_mobile": 14,
+        "clear_button_font_weight": "700",
+        "clear_button_font_style": "normal",
+        "clear_button_letter_spacing": 0,
+        "clear_button_text_transform": "uppercase",
+        "question_color": "#222222",
+        "question_size_desktop": 18,
+        "question_size_mobile": 16,
+        "question_font_weight": "700",
+        "question_font_style": "normal",
+        "question_letter_spacing": 0,
+        "question_text_transform": "none",
+        "answer_color": "#222222",
+        "answer_size_desktop": 18,
+        "answer_size_mobile": 16,
+        "answer_font_weight": "400",
+        "answer_font_style": "normal",
+        "answer_letter_spacing": 0,
+        "answer_text_transform": "none",
+        "accent_color": "#dd3333",
+        "background_color": "#f7f7f7",
+        "search_outer_background_color": "#ffffff",
+        "search_outer_border_color": "#fefefe",
+        "search_inner_background_color": "#f6f6f6",
+        "question_background_color": "#ffffff",
+        "question_border_color": "#dd3333",
+        "answer_background_color": "#ffeeee",
+        "padding_top": 100,
+        "padding_bottom": 100
+      }
+    },
+    "contact_map_section_QHnQVU": {
+      "type": "contact-map-section",
+      "name": "Contact-map-section",
+      "settings": {
+        "show_on_mobile": true,
+        "show_on_desktop": false,
+        "heading": "Kontakt",
+        "name_label": "name",
+        "name_placeholder": "Sabina K.",
+        "phone_label": "TELEFON",
+        "phone_placeholder": "+1 123-456-7890",
+        "email_label": "E-MAIL-ADRESSE",
+        "email_placeholder": "email@yourdomain.com",
+        "message_label": "NACHRICHT",
+        "message_placeholder": "Deine Nachricht hier eingeben…",
+        "consent_text": "Mit dem Absenden stimme ich zu, Benachrichtigungen per SMS, E-Mail sowie gelegentliche Marketinginformationen zu erhalten. Die Häufigkeit kann variieren. Du kannst dich jederzeit abmelden. Es können Gebühren für Nachrichten und Daten anfallen.",
+        "consent_text_secondary": "Ich stimme zu, gelegentlich Marketingkommunikation zu erhalten.",
+        "button_label": "Kontakt aufnehmen",
+        "show_button_icon": true,
+        "badge_primary": "Abonnieren",
+        "badge_secondary": "Newsletter",
+        "card_text": "Bleibe immer auf dem neuesten Stand und erhalte exklusive Updates, Angebote und Neuigkeiten direkt in dein Postfach.",
+        "show_newsletter": true,
+        "newsletter_placeholder": "E-Mail-Adresse eingeben…",
+        "newsletter_button_label": "Subscribe",
+        "card_image": "shopify://shop_images/Img_1.png",
+        "show_default_image": true,
+        "heading_color": "#222222",
+        "heading_size_desktop": 56,
+        "heading_size_mobile": 32,
+        "heading_font_weight": "600",
+        "heading_font_style": "normal",
+        "heading_line_height": 150,
+        "heading_letter_spacing": -4,
+        "heading_text_transform": "none",
+        "label_color": "#5c5c5c",
+        "input_color": "#222222",
+        "input_border_color": "#5c5c5c",
+        "label_size_desktop": 16,
+        "label_size_mobile": 14,
+        "label_font_weight": "400",
+        "label_font_style": "normal",
+        "label_line_height": 150,
+        "label_letter_spacing": 0,
+        "label_text_transform": "uppercase",
+        "input_size_desktop": 18,
+        "input_size_mobile": 16,
+        "input_font_weight": "400",
+        "input_font_style": "normal",
+        "input_line_height": 150,
+        "input_letter_spacing": 0,
+        "input_text_transform": "none",
+        "consent_color": "#5c5c5c",
+        "consent_size_desktop": 14,
+        "consent_size_mobile": 13,
+        "consent_font_weight": "400",
+        "consent_font_style": "normal",
+        "consent_line_height": 140,
+        "consent_letter_spacing": 0,
+        "button_background_color": "#dd3333",
+        "button_text_color": "#ffffff",
+        "button_text_size_desktop": 18,
+        "button_text_size_mobile": 16,
+        "button_font_weight": "500",
+        "button_font_style": "normal",
+        "button_line_height": 150,
+        "button_letter_spacing": 0,
+        "button_text_transform": "none",
+        "card_background_color": "#222222",
+        "card_text_color": "#ffffff",
+        "badge_filled_background_color": "#ffffff",
+        "badge_filled_text_color": "#222222",
+        "badge_outline_color": "#ffffff",
+        "badge_size_desktop": 16,
+        "badge_size_mobile": 14,
+        "badge_font_weight": "700",
+        "badge_font_style": "normal",
+        "card_text_size_desktop": 26,
+        "card_text_size_mobile": 20,
+        "card_text_font_weight": "400",
+        "card_text_font_style": "normal",
+        "card_text_line_height": 140,
+        "card_text_letter_spacing": 0,
+        "newsletter_input_background_color": "#ffffff33",
+        "newsletter_button_background_color": "#ffffff",
+        "newsletter_button_icon_color": "#222222",
+        "newsletter_input_size_desktop": 16,
+        "newsletter_input_size_mobile": 15,
+        "newsletter_input_font_weight": "400",
+        "accent_color": "#dd3333",
+        "background_color": "#ffffff",
+        "padding_top": 120,
+        "padding_bottom": 120
+      }
+    },
+    "getfit_sticky_add_to_cart_rWVhPn": {
+      "type": "getfit-sticky-add-to-cart",
+      "name": "GetFit Sticky Add to Cart",
+      "settings": {
+        "show_image": true,
+        "rating_text": "★★★★★ 1562 Bewertungen",
+        "show_compare_price": true,
+        "button_text": "In den Warenkorb",
+        "shipping_text": "Kostenloser Versand",
+        "always_visible": false,
+        "reveal_offset": 600,
+        "background_desktop": "#ffffff",
+        "background_mobile": "",
+        "mobile_button_background": "#dd3333",
+        "desktop_title_color": "#000000",
+        "desktop_price_color": "#000000",
+        "desktop_button_background": "#dd3333",
+        "desktop_button_text_color": "#ffffff",
+        "mobile_label_color": "#ffffff",
+        "mobile_icon_color": "#ffffff",
+        "mobile_price_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "ticker_section_4AjqED",
+    "main",
+    "related-products",
+    "detail_ingredient_section_DgcmQE",
+    "custom_liquid_DeVqNU",
+    "custom_liquid_yHC33i",
+    "positive_things_section_U7X6Lh",
+    "1782910670adf99ae7",
+    "reviews_section_QiYepe",
+    "ticker_section_DmMdYc",
+    "custom_liquid_CD4NxL",
+    "faq_section_X7UVQh",
+    "contact_map_section_QHnQVU",
+    "getfit_sticky_add_to_cart_rWVhPn"
+  ]
+}

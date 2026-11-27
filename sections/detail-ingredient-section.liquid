@@ -1,0 +1,588 @@
+{{ 'section-detail-ingredient-section.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign row_blocks = section.blocks | where: 'type', 'info_row'
+  assign has_left_rows = false
+  assign has_right_rows = false
+
+  for block in row_blocks
+    if block.settings.column == 'left'
+      assign has_left_rows = true
+    endif
+
+    if block.settings.column == 'right'
+      assign has_right_rows = true
+    endif
+  endfor
+-%}
+
+{%- style -%}
+  #DetailIngredientSection-{{ section.id }} {
+    --detail-ingredient-background: {{ section.settings.background_color }};
+    --detail-ingredient-box-background: {{ section.settings.box_background_color }};
+    --detail-ingredient-box-border: {{ section.settings.box_border_color }};
+    --detail-ingredient-row-border: {{ section.settings.row_border_color }};
+    --detail-ingredient-heading-color: {{ section.settings.heading_color }};
+    --detail-ingredient-label-color: {{ section.settings.label_color }};
+    --detail-ingredient-value-color: {{ section.settings.value_color }};
+
+    --detail-ingredient-heading-size-desktop: {{ section.settings.heading_size_desktop }}px;
+    --detail-ingredient-heading-size-mobile: {{ section.settings.heading_size_mobile }}px;
+    --detail-ingredient-heading-weight: {{ section.settings.heading_font_weight }};
+    --detail-ingredient-heading-style: {{ section.settings.heading_font_style }};
+    --detail-ingredient-heading-line-height: {{ section.settings.heading_line_height | divided_by: 100.0 }};
+    --detail-ingredient-heading-letter-spacing: {{ section.settings.heading_letter_spacing | divided_by: 100.0 }}em;
+    --detail-ingredient-heading-transform: {{ section.settings.heading_text_transform }};
+
+    --detail-ingredient-label-size-desktop: {{ section.settings.label_size_desktop }}px;
+    --detail-ingredient-label-size-mobile: {{ section.settings.label_size_mobile }}px;
+    --detail-ingredient-label-weight: {{ section.settings.label_font_weight }};
+    --detail-ingredient-label-style: {{ section.settings.label_font_style }};
+    --detail-ingredient-label-line-height: {{ section.settings.label_line_height | divided_by: 100.0 }};
+    --detail-ingredient-label-letter-spacing: {{ section.settings.label_letter_spacing | divided_by: 100.0 }}em;
+    --detail-ingredient-label-transform: {{ section.settings.label_text_transform }};
+
+    --detail-ingredient-value-size-desktop: {{ section.settings.value_size_desktop }}px;
+    --detail-ingredient-value-size-mobile: {{ section.settings.value_size_mobile }}px;
+    --detail-ingredient-value-weight: {{ section.settings.value_font_weight }};
+    --detail-ingredient-value-style: {{ section.settings.value_font_style }};
+    --detail-ingredient-value-line-height: {{ section.settings.value_line_height | divided_by: 100.0 }};
+    --detail-ingredient-value-letter-spacing: {{ section.settings.value_letter_spacing | divided_by: 100.0 }}em;
+    --detail-ingredient-value-transform: {{ section.settings.value_text_transform }};
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  id="DetailIngredientSection-{{ section.id }}"
+  class="detail-ingredient-section section-{{ section.id }}-padding{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+>
+  <div class="detail-ingredient-section__inner page-width">
+    <div class="detail-ingredient-section__card">
+      {%- unless section.settings.heading == blank -%}
+        <header class="detail-ingredient-section__header">
+          <h2 class="detail-ingredient-section__heading detail-ingredient-section__preserve-breaks">
+            {{- section.settings.heading | escape -}}
+          </h2>
+        </header>
+      {%- endunless -%}
+
+      {%- if row_blocks.size > 0 -%}
+        <div class="detail-ingredient-section__table">
+          {%- if has_left_rows -%}
+            <div class="detail-ingredient-section__column detail-ingredient-section__column--left">
+            {%- for block in row_blocks -%}
+              {%- if block.settings.column == 'left' -%}
+                <div class="detail-ingredient-section__row" {{ block.shopify_attributes }}>
+                  {%- unless block.settings.label == blank -%}
+                    <div class="detail-ingredient-section__label-wrap">
+                      <p class="detail-ingredient-section__label detail-ingredient-section__preserve-breaks">
+                        {{- block.settings.label | escape -}}
+                      </p>
+                    </div>
+                  {%- endunless -%}
+                  {%- unless block.settings.value == blank -%}
+                    <div class="detail-ingredient-section__value-wrap">
+                      <p class="detail-ingredient-section__value detail-ingredient-section__preserve-breaks">
+                        {{- block.settings.value | escape -}}
+                      </p>
+                    </div>
+                  {%- endunless -%}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          {%- if has_right_rows -%}
+            <div class="detail-ingredient-section__column detail-ingredient-section__column--right">
+            {%- for block in row_blocks -%}
+              {%- if block.settings.column == 'right' -%}
+                {%- assign value_lines = block.settings.value | split: '
+' | size -%}
+                <div
+                  class="detail-ingredient-section__row{% if value_lines > 1 %} detail-ingredient-section__row--multiline{% endif %}"
+                  {{ block.shopify_attributes }}
+                >
+                  {%- unless block.settings.label == blank -%}
+                    <div class="detail-ingredient-section__label-wrap">
+                      <p class="detail-ingredient-section__label detail-ingredient-section__preserve-breaks">
+                        {{- block.settings.label | escape -}}
+                      </p>
+                    </div>
+                  {%- endunless -%}
+                  {%- unless block.settings.value == blank -%}
+                    <div class="detail-ingredient-section__value-wrap">
+                      <p class="detail-ingredient-section__value detail-ingredient-section__preserve-breaks">
+                        {{- block.settings.value | escape -}}
+                      </p>
+                    </div>
+                  {%- endunless -%}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Detail ingredient section",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 16,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Alles, was du über F-Komplex wissen solltest",
+      "info": "Press Enter to start a new line."
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#555555"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "min": 16,
+      "max": 36,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading size (desktop)",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading size (mobile)",
+      "default": 18
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Heading font weight",
+      "options": [
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra-bold" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_style",
+      "label": "Heading font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "heading_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Heading line height",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Heading letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "heading_text_transform",
+      "label": "Heading text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Label style"
+    },
+    {
+      "type": "color",
+      "id": "label_color",
+      "label": "Label color",
+      "default": "#4a4a4a"
+    },
+    {
+      "type": "range",
+      "id": "label_size_desktop",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Label size (desktop)",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "label_size_mobile",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Label size (mobile)",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "label_font_weight",
+      "label": "Label font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "label_font_style",
+      "label": "Label font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "label_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Label line height",
+      "default": 190
+    },
+    {
+      "type": "range",
+      "id": "label_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Label letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "label_text_transform",
+      "label": "Label text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "header",
+      "content": "Value style"
+    },
+    {
+      "type": "color",
+      "id": "value_color",
+      "label": "Value color",
+      "default": "#666666"
+    },
+    {
+      "type": "range",
+      "id": "value_size_desktop",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Value size (desktop)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "value_size_mobile",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Value size (mobile)",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "value_font_weight",
+      "label": "Value font weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" }
+      ],
+      "default": "300"
+    },
+    {
+      "type": "select",
+      "id": "value_font_style",
+      "label": "Value font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "value_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Value line height",
+      "default": 170
+    },
+    {
+      "type": "range",
+      "id": "value_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Value letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "value_text_transform",
+      "label": "Value text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "box_background_color",
+      "label": "Card background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "box_border_color",
+      "label": "Card border color",
+      "default": "#e4e4e4"
+    },
+    {
+      "type": "color",
+      "id": "row_border_color",
+      "label": "Row divider color",
+      "default": "#ececec"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 72
+    }
+  ],
+  "blocks": [
+    {
+      "type": "info_row",
+      "name": "Info row",
+      "settings": [
+        {
+          "type": "select",
+          "id": "column",
+          "label": "Column",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Label"
+        },
+        {
+          "type": "textarea",
+          "id": "value",
+          "label": "Value",
+          "default": "Value",
+          "info": "Press Enter to start a new line."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Detail ingredient section",
+      "category": "Custom",
+      "settings": {
+        "heading": "Alles, was du über F-Komplex wissen solltest",
+        "heading_color": "#555555",
+        "heading_size_desktop": 20,
+        "heading_size_mobile": 18,
+        "heading_font_weight": "700",
+        "heading_line_height": 150,
+        "label_color": "#4a4a4a",
+        "label_size_desktop": 16,
+        "label_size_mobile": 14,
+        "label_font_weight": "400",
+        "label_line_height": 190,
+        "label_text_transform": "uppercase",
+        "value_color": "#666666",
+        "value_size_desktop": 18,
+        "value_size_mobile": 16,
+        "value_font_weight": "300",
+        "value_line_height": 170,
+        "background_color": "#ffffff",
+        "box_background_color": "#ffffff",
+        "box_border_color": "#e4e4e4",
+        "row_border_color": "#ececec",
+        "padding_top": 72,
+        "padding_bottom": 72
+      },
+      "blocks": [
+        {
+          "type": "info_row",
+          "settings": {
+            "column": "left",
+            "label": "GEWICHT",
+            "value": "0.110 kg"
+          }
+        },
+        {
+          "type": "info_row",
+          "settings": {
+            "column": "left",
+            "label": "GRÖSSE",
+            "value": "11 × 6 × 6 cm"
+          }
+        },
+        {
+          "type": "info_row",
+          "settings": {
+            "column": "left",
+            "label": "PRODUKTINHALT",
+            "value": "90 capsules"
+          }
+        },
+        {
+          "type": "info_row",
+          "settings": {
+            "column": "left",
+            "label": "INHALTSSTOFFE PRO KAPSEL",
+            "value": "L-Carnitin-Tartrat: 98,0 mg\nGrüntee-Extrakt: 83,3 mg\nGuarana-Extrakt: 50,0 mg\nGarcinia-Cambogia-Extrakt: 42,0 mg\nCitrus-Aurantium-Extrakt: 37,2 mg\nPfefferextrakt: 1,8 mg\nKoffein: 45,0 mg"
+          }
+        },
+        {
+          "type": "info_row",
+          "settings": {
+            "column": "right",
+            "label": "TAGESDOSIS",
+            "value": "1071.3 mg"
+          }
+        },
+        {
+          "type": "info_row",
+          "settings": {
+            "column": "right",
+            "label": "EMPFOHLENE EINNAHME",
+            "value": "2 – 3 capsules daily with sufficient liquid"
+          }
+        },
+        {
+          "type": "info_row",
+          "settings": {
+            "column": "right",
+            "label": "PRODUKTGEWICHT",
+            "value": "39.3 g"
+          }
+        },
+        {
+          "type": "info_row",
+          "settings": {
+            "column": "right",
+            "label": "WICHTIGE HINWEISE",
+            "value": "Nicht geeignet für Kinder sowie schwangere oder stillende Frauen. Enthält Koffein (135 mg pro 3 Kapseln). Die empfohlene tägliche Verzehrmenge darf nicht überschritten werden. Kein Ersatz für eine ausgewogene und abwechslungsreiche Ernährung. Außerhalb der Reichweite von Kindern aufbewahren."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

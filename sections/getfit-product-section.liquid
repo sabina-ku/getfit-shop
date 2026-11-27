@@ -1,0 +1,944 @@
+{{ 'section-getfit-product-section.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'getfit-product-section.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign product_form_id = 'getfit-product-form-' | append: section.id
+  assign spec_blocks = section.blocks | where: 'type', 'spec_attribute'
+  assign description_blocks = section.blocks | where: 'type', 'description_block'
+  assign accordion_blocks = section.blocks | where: 'type', 'detail_accordion'
+  assign bundle_blocks = section.blocks | where: 'type', 'quantity_offer'
+  assign press_blocks = section.blocks | where: 'type', 'press_logo'
+  assign payment_icon_blocks = section.blocks | where: 'type', 'payment_icon'
+
+  assign compare_at_price = variant.compare_at_price
+  assign price = variant.price
+  assign discount_percent = 0
+  if compare_at_price > price
+    assign discount_amount = compare_at_price | minus: price
+    assign discount_percent = discount_amount | times: 100.0 | divided_by: compare_at_price | round
+  endif
+  assign unit_label = section.settings.unit_label
+  if unit_label == blank
+    assign unit_label = product.metafields.custom.unit_label.value | default: ''
+  endif
+
+  assign default_bundle_index = 0
+  assign default_bundle_quantity = 1
+  for bundle_block in bundle_blocks
+    if bundle_block.settings.is_default
+      assign default_bundle_index = forloop.index0
+      assign default_bundle_quantity = bundle_block.settings.quantity
+      break
+    endif
+  endfor
+
+  assign bundle_product_image = blank
+  for bundle_block in bundle_blocks
+    if bundle_block.settings.product_image != blank
+      assign bundle_product_image = bundle_block.settings.product_image
+      break
+    endif
+  endfor
+
+  assign check_against_inventory = true
+  assign quantity_rule_soldout = false
+  if variant != null
+    if variant.inventory_management != 'shopify' or variant.inventory_policy == 'continue'
+      assign check_against_inventory = false
+    endif
+    if variant.quantity_rule.min > variant.inventory_quantity and check_against_inventory
+      assign quantity_rule_soldout = true
+    endif
+  endif
+  assign product_available = true
+  if variant == null or variant.available == false or quantity_rule_soldout
+    assign product_available = false
+  endif
+
+  assign stock_status = blank
+  if section.settings.show_stock_status and variant != null and variant.inventory_management == 'shopify'
+    if variant.inventory_quantity > 0
+      if variant.inventory_quantity <= section.settings.inventory_threshold
+        assign stock_status = 'low'
+      else
+        assign stock_status = 'in_stock'
+      endif
+    elsif variant.inventory_policy == 'continue'
+      assign stock_status = 'in_stock'
+    else
+      assign stock_status = 'out_of_stock'
+    endif
+  endif
+-%}
+
+{%- style -%}
+  #GetfitProductSection-{{ section.id }} {
+    --getfit-product-accent: {{ section.settings.accent_color }};
+    --getfit-product-text: {{ section.settings.text_color }};
+    --getfit-product-muted: {{ section.settings.muted_text_color }};
+    --getfit-product-border: {{ section.settings.border_color }};
+    --getfit-product-surface: {{ section.settings.surface_color }};
+    --getfit-product-highlight-surface: {{ section.settings.highlight_surface_color }};
+    --getfit-product-neutral-surface: {{ section.settings.neutral_surface_color }};
+    --getfit-product-answer-surface: {{ section.settings.accordion_answer_background_color }};
+    --getfit-product-shipping-surface: {{ section.settings.shipping_background_color }};
+    --getfit-product-toggle-bg: {{ section.settings.accordion_toggle_background_color }};
+    --getfit-product-toggle-color: {{ section.settings.accordion_toggle_text_color }};
+  }
+
+  #GetfitZoomModal-{{ section.id }} {
+    --getfit-product-accent: {{ section.settings.accent_color }};
+    --getfit-product-text: {{ section.settings.text_color }};
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<getfit-product-section
+  id="GetfitProductSection-{{ section.id }}"
+  class="getfit-product-section section-{{ section.id }}-padding{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+  data-section-id="{{ section.id }}"
+  data-default-bundle-index="{{ default_bundle_index }}"
+>
+  <div class="getfit-product-section__inner page-width">
+    <div class="getfit-product-section__layout">
+      {%- render 'getfit-product-mobile-intro', section: section, product: product, stock_status: stock_status -%}
+
+      <div class="getfit-product-section__media-column">
+        {%- render 'getfit-product-title-price',
+          product: product,
+          section: section,
+          price: price,
+          compare_at_price: compare_at_price,
+          unit_label: unit_label,
+          modifier_class: 'getfit-product-section__title-price--mobile'
+        -%}
+
+        {%- if product.media.size > 0 -%}
+          <div class="getfit-product-section__gallery" data-product-gallery>
+            <div class="getfit-product-section__gallery-main">
+              {%- assign featured_media = product.selected_or_first_available_variant.featured_media | default: product.media.first -%}
+              <div
+                class="getfit-product-section__gallery-main-media{% if section.settings.enable_zoom %} getfit-product-section__gallery-main-media--zoomable{% endif %}"
+                data-gallery-main
+                {% if section.settings.enable_zoom %}
+                  data-gallery-zoom-trigger
+                  role="button"
+                  tabindex="0"
+                  aria-label="{{ 'products.product.media.open_media' | t: index: 1 }}"
+                {% endif %}
+              >
+                {%- if featured_media.media_type == 'image' -%}
+                  {{
+                    featured_media
+                    | image_url: width: 1400
+                    | image_tag:
+                      class: 'getfit-product-section__gallery-main-image',
+                      widths: '400, 600, 800, 1000, 1200, 1400',
+                      sizes: '(min-width: 990px) 50vw, 100vw',
+                      loading: 'eager',
+                      alt: featured_media.alt | escape
+                  }}
+                {%- else -%}
+                  {{ featured_media | media_tag: class: 'getfit-product-section__gallery-main-image' }}
+                {%- endif -%}
+              </div>
+
+              <div class="getfit-product-section__gallery-overlay getfit-product-section__gallery-overlay--start">
+                {%- if compare_at_price > price -%}
+                  <span class="getfit-product-section__discount-badge" data-discount-badge>
+                    {{- discount_percent }} % {{ section.settings.discount_badge_label | escape -}}
+                  </span>
+                {%- endif -%}
+              </div>
+
+              {%- if product.media.size > 1 -%}
+                <button
+                  type="button"
+                  class="getfit-product-section__gallery-nav getfit-product-section__gallery-nav--prev getfit-product-section__gallery-nav--main"
+                  data-gallery-prev
+                  aria-label="{{ 'general.slider.previous_slide' | t }}"
+                >
+                  {{ 'reviews-arrow-left.svg' | inline_asset_content }}
+                </button>
+                <button
+                  type="button"
+                  class="getfit-product-section__gallery-nav getfit-product-section__gallery-nav--next getfit-product-section__gallery-nav--main"
+                  data-gallery-next
+                  aria-label="{{ 'general.slider.next_slide' | t }}"
+                >
+                  {{ 'reviews-arrow-right.svg' | inline_asset_content }}
+                </button>
+              {%- endif -%}
+            </div>
+
+            {%- if product.media.size > 1 -%}
+              <div class="getfit-product-section__gallery-thumbs-wrap">
+                <div class="getfit-product-section__gallery-thumbs" data-gallery-thumbs>
+                  {%- for media in product.media limit: 8 -%}
+                    <button
+                      type="button"
+                      class="getfit-product-section__gallery-thumb{% if forloop.first %} is-active{% endif %}"
+                      data-gallery-thumb
+                      data-media-id="{{ media.id }}"
+                      data-media-index="{{ forloop.index0 }}"
+                      aria-label="{{ 'products.product.media.load_image' | t: index: forloop.index }}"
+                      {% if media.media_type == 'image' %}
+                        data-image-src="{{ media | image_url: width: 1400 }}"
+                        data-image-srcset="{{ media | image_url: width: 400 }} 400w, {{ media | image_url: width: 600 }} 600w, {{ media | image_url: width: 800 }} 800w, {{ media | image_url: width: 1000 }} 1000w, {{ media | image_url: width: 1200 }} 1200w, {{ media | image_url: width: 1400 }} 1400w"
+                        data-image-zoom-src="{{ media | image_url: width: 2400 }}"
+                        data-image-alt="{{ media.alt | escape }}"
+                      {% else %}
+                        data-image-src="{{ media.preview_image | image_url: width: 1400 }}"
+                        data-image-srcset="{{ media.preview_image | image_url: width: 400 }} 400w, {{ media.preview_image | image_url: width: 600 }} 600w, {{ media.preview_image | image_url: width: 800 }} 800w, {{ media.preview_image | image_url: width: 1000 }} 1000w, {{ media.preview_image | image_url: width: 1200 }} 1200w, {{ media.preview_image | image_url: width: 1400 }} 1400w"
+                        data-image-zoom-src="{{ media.preview_image | image_url: width: 2400 }}"
+                        data-image-alt="{{ media.alt | default: product.title | escape }}"
+                      {% endif %}
+                    >
+                      {%- if media.media_type == 'image' -%}
+                        {{
+                          media
+                          | image_url: width: 280
+                          | image_tag:
+                            class: 'getfit-product-section__gallery-thumb-image',
+                            widths: '140, 200, 280',
+                            sizes: '140px',
+                            loading: 'lazy',
+                            alt: media.alt | escape
+                        }}
+                      {%- else -%}
+                        {{ media.preview_image | image_url: width: 280 | image_tag: class: 'getfit-product-section__gallery-thumb-image', loading: 'lazy', alt: media.alt | escape }}
+                      {%- endif -%}
+                    </button>
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+{% render 'getfit-gallery-carousel' %}
+
+        <div class="getfit-product-section__details">
+          {%- if spec_blocks.size > 0 -%}
+            <div class="getfit-product-section__specs">
+              <div class="getfit-product-section__specs-values">
+                {%- for block in spec_blocks -%}
+                  <span
+                    class="getfit-product-section__specs-value{% if block.settings.is_highlighted %} getfit-product-section__specs-value--highlight{% endif %}"
+                    {{ block.shopify_attributes }}
+                  >
+                    {{- block.settings.value | escape -}}
+                  </span>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endif -%}
+
+          {%- if description_blocks.size > 0 or section.settings.show_description_heading -%}
+            <div class="getfit-product-section__description-card">
+              {%- unless section.settings.description_heading == blank -%}
+                <h2 class="getfit-product-section__description-heading">
+                  {{- section.settings.description_heading | escape -}}
+                </h2>
+              {%- endunless -%}
+
+              <div class="getfit-product-section__description-content">
+                {%- if description_blocks.size > 0 -%}
+                  {%- for block in description_blocks -%}
+                    <div class="getfit-product-section__description-block" {{ block.shopify_attributes }}>
+                      {%- if block.settings.heading != blank -%}
+                        <p class="getfit-product-section__description-block-heading">
+                          {{- block.settings.heading | escape -}}
+                        </p>
+                      {%- endif -%}
+                      {%- unless block.settings.text == blank -%}
+                        <div class="getfit-product-section__description-block-text rte">
+                          {{- block.settings.text -}}
+                        </div>
+                      {%- endunless -%}
+                    </div>
+                  {%- endfor -%}
+                {%- elsif product.description != blank -%}
+                  <div class="getfit-product-section__description-block-text rte">
+                    {{- product.description -}}
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+
+          {%- if accordion_blocks.size > 0 -%}
+            <div class="getfit-product-section__accordions">
+              {%- for block in accordion_blocks -%}
+                <details
+                  class="getfit-product-section__accordion"
+                  {% if section.settings.open_first_accordion and forloop.first %}
+                    open
+                  {% endif %}
+                  {{ block.shopify_attributes }}
+                >
+                  <summary class="getfit-product-section__accordion-trigger">
+                    {%- unless block.settings.question == blank -%}
+                      <span class="getfit-product-section__accordion-question">
+                        {{- block.settings.question | escape -}}
+                      </span>
+                    {%- endunless -%}
+                    <span class="getfit-product-section__accordion-toggle" aria-hidden="true">
+                      <span class="getfit-product-section__accordion-toggle-icon getfit-product-section__accordion-toggle-icon--plus">+</span>
+                      <span class="getfit-product-section__accordion-toggle-icon getfit-product-section__accordion-toggle-icon--minus">-</span>
+                    </span>
+                  </summary>
+                  {%- unless block.settings.answer == blank -%}
+                    <div class="getfit-product-section__accordion-panel">
+                      <p class="getfit-product-section__accordion-answer">
+                        {{- block.settings.answer | escape -}}
+                      </p>
+                    </div>
+                  {%- endunless -%}
+                </details>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="getfit-product-section__purchase-column">
+        {%- if section.settings.show_press_section -%}
+          <div class="getfit-product-section__press getfit-product-section__purchase-block getfit-product-section__purchase-block--press">
+            <div class="getfit-product-section__press-header">
+              <p class="getfit-product-section__press-label">{{ section.settings.press_heading | escape }}</p>
+            </div>
+            <div class="getfit-product-section__press-logos">
+              {%- for block in press_blocks -%}
+                {%- if block.settings.logo != blank -%}
+                  {%- liquid
+                    assign press_logo_alt = block.settings.alt_text
+                    if press_logo_alt == blank
+                      assign press_logo_alt = block.settings.logo.alt | default: section.settings.press_heading
+                    endif
+                    assign press_logo_width = block.settings.image_width | default: 115
+                    assign press_logo_sizes = press_logo_width | append: 'px'
+                  -%}
+                  <div
+                    class="getfit-product-section__press-logo"
+                    style="--press-logo-width: {{ press_logo_width }}px;"
+                    {{ block.shopify_attributes }}
+                  >
+                    {{
+                      block.settings.logo
+                      | image_url: width: 600
+                      | image_tag:
+                        class: 'getfit-product-section__press-logo-image',
+                        widths: '115, 180, 240, 300, 600',
+                        sizes: press_logo_sizes,
+                        loading: 'lazy',
+                        alt: press_logo_alt
+                    }}
+                  </div>
+                {%- else -%}
+                  <div class="getfit-product-section__press-logo getfit-product-section__press-logo--placeholder" {{ block.shopify_attributes }}>
+                    <span class="getfit-product-section__press-logo-placeholder">{{ 'image' | placeholder_svg_tag }}</span>
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.show_breadcrumb -%}
+          <nav class="getfit-product-section__breadcrumb getfit-product-section__breadcrumb--desktop" aria-label="Breadcrumb">
+            <a href="{{ routes.root_url }}">{{ section.settings.breadcrumb_home_label | escape }}</a>
+            <span aria-hidden="true">/</span>
+            <a href="{{ routes.all_products_collection_url }}">{{ section.settings.breadcrumb_shop_label | escape }}</a>
+            <span aria-hidden="true">/</span>
+            <span class="getfit-product-section__breadcrumb-current">{{ product.title | escape }}</span>
+          </nav>
+        {%- endif -%}
+
+        {%- render 'getfit-product-rating', section: section, layout: 'inline', modifier_class: 'getfit-product-section__rating--desktop' -%}
+
+        {%- render 'getfit-product-stock-badge', section: section, stock_status: stock_status, modifier_class: 'getfit-product-section__stock-badge--desktop', include_id: true -%}
+
+        {%- render 'getfit-product-title-price',
+          product: product,
+          section: section,
+          price: price,
+          compare_at_price: compare_at_price,
+          unit_label: unit_label,
+          modifier_class: 'getfit-product-section__title-price--desktop'
+        -%}
+
+        <product-form class="getfit-product-section__form product-form getfit-product-section__purchase-block getfit-product-section__purchase-block--form" data-section-id="{{ section.id }}" data-hide-errors="false">
+          <div class="product-form__error-message-wrapper" role="alert" hidden>
+            <span class="svg-wrapper">{{ 'icon-error.svg' | inline_asset_content }}</span>
+            <span class="product-form__error-message"></span>
+          </div>
+
+          {%- form 'product', product, id: product_form_id, class: 'getfit-product-section__purchase-form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+            <input
+              type="hidden"
+              name="id"
+              value="{{ variant.id }}"
+              class="product-variant-id"
+              {% unless product_available %}disabled{% endunless %}
+            >
+
+            <div class="getfit-product-section__purchase-row">
+              <quantity-input class="getfit-product-section__quantity quantity" data-quantity-input>
+                <button class="getfit-product-section__quantity-button quantity__button" name="minus" type="button">
+                  <span class="visually-hidden">
+                    {{- 'products.product.quantity.decrease' | t: product: product.title | escape -}}
+                  </span>
+                  <span class="getfit-product-section__quantity-minus" aria-hidden="true"></span>
+                </button>
+                <input
+                  class="quantity__input getfit-product-section__quantity-input"
+                  type="number"
+                  name="quantity"
+                  value="{{ default_bundle_quantity }}"
+                  min="1"
+                  data-min="1"
+                  step="1"
+                  data-bundle-quantity-input
+                  data-quantity-display
+                  aria-label="{{ 'products.product.quantity.input_label' | t: product: product.title | escape }}"
+                >
+                <button class="getfit-product-section__quantity-button quantity__button" name="plus" type="button">
+                  <span class="visually-hidden">
+                    {{- 'products.product.quantity.increase' | t: product: product.title | escape -}}
+                  </span>
+                  <span class="getfit-product-section__quantity-plus" aria-hidden="true">+</span>
+                </button>
+              </quantity-input>
+
+              <button
+                type="button"
+                name="add"
+                data-add-to-cart
+                class="getfit-product-section__add-to-cart product-form__submit"
+                {% unless product_available %}data-sold-out="true" aria-disabled="true"{% endunless %}
+              >
+                <span class="getfit-product-section__add-to-cart-icon svg-wrapper">{{ 'icon-cart-bag.svg' | inline_asset_content }}</span>
+                <span class="getfit-product-section__add-to-cart-label">{{ section.settings.add_to_cart_label | escape }}</span>
+                {%- render 'loading-spinner' -%}
+              </button>
+            </div>
+          {%- endform -%}
+        </product-form>
+
+        {%- unless section.settings.usage_note == blank -%}
+          <div class="getfit-product-section__usage-note getfit-product-section__purchase-block getfit-product-section__purchase-block--usage rte">
+            {{- section.settings.usage_note -}}
+          </div>
+        {%- endunless -%}
+
+        {%- if section.settings.show_shipping_banner -%}
+          {%- render 'getfit-delivery-box', modifier_class: 'getfit-product-section__purchase-block getfit-product-section__purchase-block--shipping' -%}
+        {%- endif -%}
+
+        {%- if bundle_blocks.size > 0 -%}
+          <div class="getfit-product-section__bundles getfit-product-section__purchase-block getfit-product-section__purchase-block--bundles">
+            {%- unless section.settings.bundle_heading == blank -%}
+              <h2 class="getfit-product-section__bundle-heading">{{ section.settings.bundle_heading | escape }}</h2>
+            {%- endunless -%}
+
+            <div class="getfit-product-section__bundle-list" data-bundle-list>
+              {%- for block in bundle_blocks -%}
+                <label
+                  class="getfit-product-section__bundle-option{% if block.settings.is_default %} is-selected{% endif %}{% if block.settings.is_recommended %} is-recommended{% endif %}{% unless block.settings.discount_percent == blank %} getfit-product-section__bundle-option--with-discount{% endunless %}"
+                  data-bundle-option
+                  data-quantity="{{ block.settings.quantity }}"
+                  data-price-label="{{ block.settings.price_label | escape }}"
+                  {{ block.shopify_attributes }}
+                >
+                  <input
+                    type="radio"
+                    name="bundle-option-{{ section.id }}"
+                    value="{{ block.settings.quantity }}"
+                    class="getfit-product-section__bundle-input visually-hidden"
+                    {% if block.settings.is_default %}checked{% endif %}
+                  >
+                  {%- if block.settings.is_recommended and block.settings.recommended_label != blank -%}
+                    <span class="getfit-product-section__bundle-recommended-badge">
+                      {{- block.settings.recommended_label | escape -}}
+                    </span>
+                  {%- endif -%}
+                  <span class="getfit-product-section__bundle-radio" aria-hidden="true"></span>
+                  <span class="getfit-product-section__bundle-content">
+                    <span class="getfit-product-section__bundle-title">{{ block.settings.title | escape }}</span>
+                    <span class="getfit-product-section__bundle-pricing">
+                      <span class="getfit-product-section__bundle-prefix">{{ block.settings.price_prefix | escape }}</span>
+                      <span class="getfit-product-section__bundle-price">{{ block.settings.price_label | escape }}</span>
+                      {%- unless block.settings.compare_price_label == blank -%}
+                        <span class="getfit-product-section__bundle-compare-price">{{ block.settings.compare_price_label | escape }}</span>
+                      {%- endunless -%}
+                    </span>
+                  </span>
+                  {%- liquid
+                    assign block_image = block.settings.product_image
+                    if block_image == blank
+                      assign block_image = bundle_product_image
+                    endif
+                    assign bundle_quantity = block.settings.quantity | default: 1
+                  -%}
+                  {%- if block_image != blank -%}
+                    <span class="getfit-product-section__bundle-visual">
+                      <span class="getfit-product-section__bundle-images getfit-product-section__bundle-images--{{ bundle_quantity }}">
+                        {%- for i in (1..bundle_quantity) -%}
+                          {{
+                            block_image
+                            | image_url: width: 200
+                            | image_tag:
+                              class: 'getfit-product-section__bundle-image',
+                              widths: '80, 120, 160, 200',
+                              sizes: '80px',
+                              loading: 'lazy',
+                              alt: block.settings.title | escape
+                          }}
+                        {%- endfor -%}
+                      </span>
+                    </span>
+                  {%- endif -%}
+                  {%- unless block.settings.discount_percent == blank -%}
+                    <span
+                      class="getfit-product-section__bundle-discount getfit-product-section__bundle-discount--{{ block.settings.discount_style }}"
+                    >
+                      <span class="getfit-product-section__bundle-discount-value">{{ block.settings.discount_percent | escape }}</span>
+                      <span class="getfit-product-section__bundle-discount-label">{{ block.settings.discount_label | escape }}</span>
+                    </span>
+                  {%- endunless -%}
+                </label>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+
+        <div class="getfit-product-section__checkout getfit-product-section__purchase-block getfit-product-section__purchase-block--checkout">
+          {%- unless section.settings.guarantee_text == blank -%}
+            <div class="getfit-product-section__guarantee">
+              <span class="getfit-product-section__guarantee-icon svg-wrapper">{{ 'getfit-product-guarantee.svg' | inline_asset_content }}</span>
+              <span class="getfit-product-section__guarantee-text">{{ section.settings.guarantee_text | escape }}</span>
+            </div>
+          {%- endunless -%}
+
+          <button
+            type="button"
+            class="getfit-product-section__buy-now"
+            data-buy-now
+            {% unless product_available %}data-sold-out="true" aria-disabled="true"{% endunless %}
+          >
+            <span class="getfit-product-section__buy-now-content">
+              <span class="getfit-product-section__buy-now-label" data-buy-now-label>
+                {{ section.settings.buy_now_label | escape }}
+                <span data-buy-now-price>{{ price | money }}</span>
+              </span>
+              <span class="getfit-product-section__buy-now-arrow svg-wrapper">{{ 'getfit-product-buy-arrow.svg' | inline_asset_content }}</span>
+            </span>
+          </button>
+
+          <div class="getfit-product-section__payment-icons">
+            <div class="getfit-product-section__payment-icons-row">
+              {%- if payment_icon_blocks.size > 0 -%}
+                {%- comment -%} Payment icon blocks: add one block per icon in the theme editor {%- endcomment -%}
+                <style>
+                  .getfit-product-section__payment-icon-blocks {
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 0.6rem;
+                    width: 100%;
+                  }
+                  .getfit-product-section__payment-icon-block {
+                    flex: 0 0 auto;
+                    width: var(--payment-icon-width, 44px);
+                    line-height: 0;
+                  }
+                  .getfit-product-section__payment-icon-block img {
+                    display: block;
+                    width: 100%;
+                    height: auto;
+                  }
+                </style>
+                <div class="getfit-product-section__payment-icon-blocks">
+                  {%- for block in payment_icon_blocks -%}
+                    {%- if block.settings.image != blank -%}
+                      <div
+                        class="getfit-product-section__payment-icon-block"
+                        style="--payment-icon-width: {{ block.settings.image_width | default: 44 }}px;"
+                        {{ block.shopify_attributes }}
+                      >
+                        {{
+                          block.settings.image
+                          | image_url: width: 240
+                          | image_tag:
+                            widths: '60, 90, 120, 180, 240',
+                            sizes: '60px',
+                            loading: 'lazy',
+                            alt: block.settings.alt_text | default: block.settings.image.alt | default: 'Payment method'
+                        }}
+                      </div>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+                                        {%- elsif section.settings.payment_icons_image != blank -%}
+                {%- assign payment_image_width = section.settings.payment_icons_image_width | default: 300 -%}
+                {%- assign payment_image_width_mobile = section.settings.payment_icons_image_width_mobile | default: 220 -%}
+                <style>
+                  #GetfitProductSection-{{ section.id }} .getfit-product-section__payment-icons-image--custom {
+                    display: block !important;
+                    margin-inline: auto !important;
+                    height: auto !important;
+                    max-width: 100% !important;
+                    width: {{ payment_image_width }}px !important;
+                  }
+                  @media screen and (max-width: 749px) {
+                    #GetfitProductSection-{{ section.id }} .getfit-product-section__payment-icons-image--custom {
+                      width: {{ payment_image_width_mobile }}px !important;
+                    }
+                  }
+                </style>
+                {{
+                  section.settings.payment_icons_image
+                  | image_url: width: 1200
+                  | image_tag:
+                    class: 'getfit-product-section__payment-icons-image getfit-product-section__payment-icons-image--custom',
+                    widths: '320, 480, 640, 820, 1200',
+                    sizes: '(min-width: 750px) 480px, 90vw',
+                    loading: 'lazy',
+                    alt: 'Payment methods'
+                }}
+              {%- else -%}
+                {%- render 'getfit-payment-icons' -%}
+              {%- endif -%}
+            </div>
+
+            {%- if section.settings.show_shipping_partners -%}
+              <div class="getfit-product-section__payment-icons-row">
+                {%- if section.settings.shipping_partners_image != blank -%}
+                  {{
+                    section.settings.shipping_partners_image
+                    | image_url: width: 820
+                    | image_tag:
+                      class: 'getfit-product-section__payment-icons-image',
+                      widths: '320, 480, 640, 820',
+                      sizes: '(min-width: 750px) 411px, 90vw',
+                      loading: 'lazy',
+                      alt: section.settings.shipping_partners_alt | escape
+                  }}
+                {%- else -%}
+                  <img
+                    class="getfit-product-section__payment-icons-image"
+                    src="{{ 'getfit-product-shipping-partners.png' | asset_url }}"
+                    alt="{{ section.settings.shipping_partners_alt | escape }}"
+                    width="411"
+                    height="38"
+                    loading="lazy"
+                  >
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% render 'getfit-accordions-right' %}
+
+  {%- if section.settings.enable_zoom and product.media.size > 0 -%}
+    <dialog
+      id="GetfitZoomModal-{{ section.id }}"
+      class="getfit-product-section__zoom-modal"
+      data-gallery-zoom-modal
+      data-section-id="{{ section.id }}"
+      aria-label="{{ 'products.modal.label' | t }}"
+    >
+      <button
+        type="button"
+        class="getfit-product-section__zoom-modal-close"
+        data-gallery-zoom-close
+        aria-label="{{ 'accessibility.close' | t }}"
+      >
+        <span class="svg-wrapper">{{ 'icon-close.svg' | inline_asset_content }}</span>
+      </button>
+
+      <button
+        type="button"
+        class="getfit-product-section__zoom-modal-nav getfit-product-section__zoom-modal-nav--prev"
+        data-gallery-zoom-prev
+        aria-label="{{ 'general.slider.previous_slide' | t }}"
+      >
+        {{ 'reviews-arrow-left.svg' | inline_asset_content }}
+      </button>
+
+      <div class="getfit-product-section__zoom-modal-stage">
+        <img
+          class="getfit-product-section__zoom-modal-image"
+          data-gallery-zoom-image
+          alt=""
+          width="2400"
+          height="2400"
+        >
+      </div>
+
+      <button
+        type="button"
+        class="getfit-product-section__zoom-modal-nav getfit-product-section__zoom-modal-nav--next"
+        data-gallery-zoom-next
+        aria-label="{{ 'general.slider.next_slide' | t }}"
+      >
+        {{ 'reviews-arrow-right.svg' | inline_asset_content }}
+      </button>
+    </dialog>
+  {%- endif -%}
+</getfit-product-section>
+
+<style>
+  /* Slide 3: hide the top "In den Warenkorb" button (the red buy button below stays) */
+  .getfit-product-section__purchase-row {
+    display: none !important;
+  }
+
+  /* Slide 3: smaller breadcrumbs with a little space below */
+  .getfit-product-section__breadcrumb {
+    font-size: 1.1rem !important;
+    letter-spacing: 0.02em !important;
+    margin-top: 0 !important;
+    margin-bottom: 1.2rem !important;
+  }
+  @media screen and (max-width: 749px) {
+    .getfit-product-section__breadcrumb {
+      font-size: 1rem !important;
+      margin-bottom: 1rem !important;
+    }
+  }
+
+    .getfit-product-section__breadcrumb {
+    display: none !important;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "GetFit product page",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    { "type": "header", "content": "Gallery" },
+    { "type": "text", "id": "discount_badge_label", "label": "Discount badge label", "default": "RABATT", "info": "Shown after the automatically calculated discount percentage." },
+    { "type": "checkbox", "id": "enable_zoom", "label": "Enable image lightbox", "default": true, "info": "Click the main product image to open the full-size lightbox." },
+    { "type": "checkbox", "id": "show_gallery_actions", "label": "Show gallery actions", "default": true },
+    { "type": "text", "id": "likes_count", "label": "Likes count", "default": "50" },
+    { "type": "header", "content": "Description card" },
+    { "type": "checkbox", "id": "show_description_heading", "label": "Show description card", "default": true },
+    { "type": "text", "id": "description_heading", "label": "Description heading", "default": "Beschreibung" },
+    { "type": "checkbox", "id": "open_first_accordion", "label": "Open first accordion by default", "default": true },
+    { "type": "header", "content": "Purchase header" },
+    { "type": "checkbox", "id": "show_breadcrumb", "label": "Show breadcrumb", "default": true },
+    { "type": "text", "id": "breadcrumb_home_label", "label": "Breadcrumb home label", "default": "STARTSEITE" },
+    { "type": "text", "id": "breadcrumb_shop_label", "label": "Breadcrumb shop label", "default": "SHOP" },
+    { "type": "checkbox", "id": "show_rating", "label": "Show rating summary", "default": true },
+    { "type": "text", "id": "rating_value", "label": "Rating value", "default": "4.7" },
+    { "type": "text", "id": "review_count", "label": "Review count", "default": "1562" },
+    { "type": "text", "id": "review_count_label", "label": "Review count label", "default": "BEWERTUNGEN" },
+    { "type": "text", "id": "reviews_anchor", "label": "Reviews anchor link", "default": "#product-reviews", "info": "Where the rating summary scrolls to when clicked." },
+    { "type": "header", "content": "Stock status" },
+    { "type": "checkbox", "id": "show_stock_status", "label": "Show stock status badge", "default": true },
+    {
+      "type": "range",
+      "id": "inventory_threshold",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "label": "Low stock threshold",
+      "default": 10,
+      "info": "Shows the low stock badge when inventory is at or below this amount."
+    },
+    { "type": "text", "id": "stock_badge_low_text", "label": "Low stock label", "default": "Lagerbestand: niedrig" },
+    { "type": "text", "id": "stock_badge_in_stock_text", "label": "In stock label", "default": "Lagerbestand: auf Lager" },
+    { "type": "text", "id": "stock_badge_out_of_stock_text", "label": "Out of stock label", "default": "Lagerbestand: nicht vorrätig" },
+    { "type": "text", "id": "unit_label", "label": "Unit label", "default": "90 Kapseln", "info": "Shown after the price." },
+    { "type": "text", "id": "unit_price_compare", "label": "Price per kg: old (struck through)", "default": "1.500€" },
+    { "type": "text", "id": "unit_price_current", "label": "Price per kg: current", "default": "999€", "info": "Leave empty to hide the price per kg line." },
+    { "type": "text", "id": "unit_price_unit", "label": "Price per kg: unit", "default": "kg" },
+    { "type": "text", "id": "add_to_cart_label", "label": "Add to cart label", "default": "In den Warenkorb" },
+    { "type": "richtext", "id": "usage_note", "label": "Usage note", "default": "<p>Eine Packung reicht für einen Monat.<br>Wir empfehlen eine Anwendung über <strong>3 Monate.</strong></p>" },
+    { "type": "header", "content": "Press mentions" },
+    { "type": "checkbox", "id": "show_press_section", "label": "Show press section", "default": true },
+    { "type": "text", "id": "press_heading", "label": "Press heading", "default": "BEKANNT AUS", "info": "Add one or more Press image blocks below to show logos under this heading." },
+    { "type": "header", "content": "Shipping" },
+    { "type": "checkbox", "id": "show_shipping_banner", "label": "Show shipping banner", "default": true },
+    { "type": "paragraph", "content": "Shipping banner text is generated automatically from the delivery date (cutoff 12:30)." },
+    { "type": "header", "content": "Bundles" },
+    { "type": "text", "id": "bundle_heading", "label": "Bundle heading", "default": "Sonderaktion – Mehr kaufen & sparen" },
+    { "type": "text", "id": "guarantee_text", "label": "Guarantee text", "default": "30 Tage risikofrei testen oder Geld zurück." },
+    { "type": "text", "id": "buy_now_label", "label": "Buy now label prefix", "default": "JETZT KAUFEN |" },
+       { "type": "image_picker", "id": "payment_icons_image", "label": "Payment icons image", "info": "Optional. Replaces the automatic payment icons when set." },
+           { "type": "range", "id": "payment_icons_image_width", "min": 100, "max": 600, "step": 10, "unit": "px", "label": "Payment icons image width", "default": 300, "info": "Drag to make the payment icons image bigger or smaller." },
+               { "type": "range", "id": "payment_icons_image_width_mobile", "min": 100, "max": 400, "step": 10, "unit": "px", "label": "Payment icons image width (mobile)", "default": 220, "info": "Width on phones (screens narrower than 750px)." },
+    { "type": "checkbox", "id": "show_shipping_partners", "label": "Show shipping partners", "default": false },
+    { "type": "image_picker", "id": "shipping_partners_image", "label": "Shipping partners image", "info": "Optional. Uses the default DHL partners image when empty." },
+    { "type": "text", "id": "shipping_partners_alt", "label": "Shipping partners image alt text", "default": "DHL" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#dd3333" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#222222" },
+    { "type": "color", "id": "muted_text_color", "label": "Muted text color", "default": "#555555" },
+    { "type": "color", "id": "border_color", "label": "Border color", "default": "#e4e4e4" },
+    { "type": "color", "id": "surface_color", "label": "Surface color", "default": "#ffffff" },
+    { "type": "color", "id": "highlight_surface_color", "label": "Highlighted spec surface", "default": "#ffe4e4" },
+    { "type": "color", "id": "neutral_surface_color", "label": "Neutral spec surface", "default": "#f2f2f2" },
+    { "type": "color", "id": "accordion_answer_background_color", "label": "Accordion answer background", "default": "#ffeeee" },
+    { "type": "color", "id": "accordion_toggle_background_color", "label": "Accordion toggle background", "default": "#222222" },
+    { "type": "color", "id": "accordion_toggle_text_color", "label": "Accordion toggle text color", "default": "#ffffff" },
+    { "type": "color", "id": "shipping_background_color", "label": "Shipping banner background", "default": "#dafac2" },
+    { "type": "header", "content": "Section padding" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Top padding", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Bottom padding", "default": 36 }
+  ],
+  "blocks": [
+    {
+      "type": "spec_attribute",
+      "name": "Spec attribute",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "value", "label": "Value", "default": "39.3 g" },
+        { "type": "checkbox", "id": "is_highlighted", "label": "Highlighted background", "default": false }
+      ]
+    },
+    {
+      "type": "description_block",
+      "name": "Description block",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "richtext", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "detail_accordion",
+      "name": "Detail accordion",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Accordion question" },
+        { "type": "textarea", "id": "answer", "label": "Answer", "default": "Accordion answer" }
+      ]
+    },
+    {
+      "type": "press_logo",
+      "name": "Press image",
+      "limit": 8,
+      "settings": [
+        { "type": "image_picker", "id": "logo", "label": "Image" },
+        { "type": "text", "id": "alt_text", "label": "Image alt text", "info": "Optional. Used for accessibility if the image has no alt text." },
+        { "type": "range", "id": "image_width", "min": 60, "max": 320, "step": 5, "unit": "px", "label": "Max image width", "default": 115 }
+      ]
+    },
+    {
+      "type": "payment_icon",
+      "name": "Payment icon",
+      "limit": 16,
+      "settings": [
+        { "type": "paragraph", "content": "One block per payment icon, shown under the buy button. If you add any, they replace the automatic icons." },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "alt_text", "label": "Image alt text", "default": "Payment method" },
+        { "type": "range", "id": "image_width", "min": 24, "max": 120, "step": 2, "unit": "px", "label": "Width", "default": 44 }
+      ]
+    },
+    {
+      "type": "quantity_offer",
+      "name": "Quantity offer",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "1 Stück (90 Kapseln)" },
+        { "type": "text", "id": "price_prefix", "label": "Price prefix", "default": "für" },
+        { "type": "text", "id": "price_label", "label": "Price label", "default": "39€" },
+        { "type": "text", "id": "compare_price_label", "label": "Compare price label" },
+        { "type": "range", "id": "quantity", "min": 1, "max": 20, "step": 1, "label": "Quantity", "default": 1 },
+        { "type": "text", "id": "discount_percent", "label": "Discount percent" },
+        { "type": "text", "id": "discount_label", "label": "Discount label", "default": "SPAREN" },
+        { "type": "select", "id": "discount_style", "label": "Discount badge style", "options": [
+          { "value": "dark", "label": "Dark" },
+          { "value": "gray", "label": "Gray" },
+          { "value": "pink", "label": "Pink" }
+        ], "default": "dark" },
+        { "type": "checkbox", "id": "is_recommended", "label": "Recommended offer", "default": false },
+        { "type": "text", "id": "recommended_label", "label": "Recommended label", "default": "EMPFOHLEN" },
+        { "type": "checkbox", "id": "is_default", "label": "Default selected offer", "default": false },
+        { "type": "image_picker", "id": "product_image", "label": "Bundle product image" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GetFit product page",
+      "blocks": [
+        { "type": "spec_attribute", "settings": { "value": "39.3 g", "is_highlighted": true } },
+        { "type": "spec_attribute", "settings": { "value": "90 Kapseln" } },
+        { "type": "spec_attribute", "settings": { "value": "Nahrungsergänzungsmittel" } },
+        {
+          "type": "description_block",
+          "settings": {
+            "text": "<p><strong>JETZT NEU: 30 Tage risikofrei testen.</strong><br>Nicht zufrieden mit dem Produkt? Wir erstatten dir dein Geld.<br><br>F-Komplex von GetFit Fitness ist ein Nahrungsergänzungsmittel mit L-Carnitin und pflanzlichen Extrakten. Die ausgewählten Inhaltsstoffe wurden sorgfältig kombiniert und unterstützen dich optimal in deinem Alltag.</p>"
+          }
+        },
+        {
+          "type": "description_block",
+          "settings": {
+            "heading": "Inhaltsstoffe:",
+            "text": "<p>• L-Carnitin<br>• Grüntee-Extrakt<br>• Guarana-Extrakt</p>"
+          }
+        },
+        {
+          "type": "description_block",
+          "settings": {
+            "heading": "Verzehrempfehlung:",
+            "text": "<p>Täglich drei Kapseln mit ausreichend Flüssigkeit einnehmen.</p>"
+          }
+        },
+        {
+          "type": "detail_accordion",
+          "settings": {
+            "question": "Vielseitige Vorteile für dein Wohlbefinden",
+            "answer": "F-Komplex unterstützt dich dabei, deinen Alltag aktiv und ausgeglichen zu gestalten. Die sorgfältig ausgewählten Inhaltsstoffe sind darauf abgestimmt, deine tägliche Routine sinnvoll zu ergänzen und dein allgemeines Wohlbefinden zu fördern."
+          }
+        },
+        {
+          "type": "detail_accordion",
+          "settings": {
+            "question": "Wie wird es angewendet?",
+            "answer": "Die Einnahme ist unkompliziert: Täglich 2–3 Kapseln mit ausreichend Wasser einnehmen, idealerweise zu einer Mahlzeit. So lässt sich F-Komplex einfach und ohne zusätzlichen Aufwand in deinen Alltag integrieren."
+          }
+        },
+        {
+          "type": "detail_accordion",
+          "settings": {
+            "question": "Weitere Informationen zum Produkt",
+            "answer": "F-Komplex wurde für Erwachsene entwickelt, die Wert auf Qualität, einfache Anwendung und eine durchdachte Rezeptur legen. Die praktische Kapselform ermöglicht eine flexible Nutzung – egal ob zu Hause, im Büro oder unterwegs."
+          }
+        },
+        { "type": "quantity_offer", "settings": { "title": "1 Stück (90 Kapseln)", "price_label": "39€", "quantity": 1 } },
+        { "type": "quantity_offer", "settings": { "title": "2 Stück (180 Kapseln)", "price_label": "69€", "compare_price_label": "78€", "quantity": 2, "discount_percent": "-15%", "discount_label": "SPAREN", "discount_style": "dark" } },
+        { "type": "quantity_offer", "settings": { "title": "3 Stück (270 Kapseln)", "price_label": "90€", "compare_price_label": "117€", "quantity": 3, "discount_percent": "-20%", "discount_label": "SPAREN", "discount_style": "gray", "is_recommended": true, "is_default": true } },
+        { "type": "quantity_offer", "settings": { "title": "Ab 4 Stück", "price_label": "25€ pro Stück!", "quantity": 4, "discount_percent": "-36%", "discount_label": "SPAREN", "discount_style": "pink" } },
+        { "type": "press_logo", "settings": { "alt_text": "WELT", "image_width": 115 } }
+      ]
+    }
+  ]
+}
+{% endschema %}

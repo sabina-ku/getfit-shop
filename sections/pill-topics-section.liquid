@@ -1,0 +1,524 @@
+{{ 'section-pill-topics-section.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #PillTopicsSection-{{ section.id }} {
+    --pill-topics-accent: {{ section.settings.accent_color }};
+    --pill-topics-heading-color: {{ section.settings.heading_color }};
+    --pill-topics-heading-size-desktop: {{ section.settings.heading_size_desktop }}px;
+    --pill-topics-heading-size-mobile: {{ section.settings.heading_size_mobile }}px;
+    --pill-topics-heading-weight: {{ section.settings.heading_font_weight }};
+    --pill-topics-heading-line-height: {{ section.settings.heading_line_height | divided_by: 100.0 }};
+    --pill-topics-heading-letter-spacing: {{ section.settings.heading_letter_spacing | divided_by: 100.0 }}em;
+    --pill-topics-heading-transform: {{ section.settings.heading_text_transform }};
+
+    --pill-topics-description-color: {{ section.settings.description_color }};
+    --pill-topics-description-size-desktop: {{ section.settings.description_size_desktop }}px;
+    --pill-topics-description-size-mobile: {{ section.settings.description_size_mobile }}px;
+    --pill-topics-description-weight: {{ section.settings.description_font_weight }};
+    --pill-topics-description-line-height: {{ section.settings.description_line_height | divided_by: 100.0 }};
+    --pill-topics-description-letter-spacing: {{ section.settings.description_letter_spacing | divided_by: 100.0 }}em;
+    --pill-topics-description-transform: {{ section.settings.description_text_transform }};
+
+    --pill-topics-topic-color: {{ section.settings.topic_color }};
+    --pill-topics-topic-size-desktop: {{ section.settings.topic_size_desktop }}px;
+    --pill-topics-topic-size-mobile: {{ section.settings.topic_size_mobile }}px;
+    --pill-topics-topic-weight: {{ section.settings.topic_font_weight }};
+    --pill-topics-topic-line-height: {{ section.settings.topic_line_height | divided_by: 100.0 }};
+    --pill-topics-topic-letter-spacing: {{ section.settings.topic_letter_spacing | divided_by: 100.0 }}em;
+    --pill-topics-topic-transform: {{ section.settings.topic_text_transform }};
+    --pill-topics-circle-color: {{ section.settings.circle_color }};
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div
+  id="PillTopicsSection-{{ section.id }}"
+  class="pill-topics-section section-{{ section.id }}-padding{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+>
+  <div class="pill-topics-section__inner page-width">
+    {%- unless section.settings.heading == blank and section.settings.description == blank -%}
+      <header class="pill-topics-section__header">
+        {%- unless section.settings.heading == blank -%}
+          <h2 class="pill-topics-section__heading pill-topics-section__preserve-breaks">
+            {{- section.settings.heading | escape -}}
+          </h2>
+        {%- endunless -%}
+
+        {%- unless section.settings.description == blank -%}
+          <p class="pill-topics-section__description pill-topics-section__preserve-breaks">
+            {{- section.settings.description | escape -}}
+          </p>
+        {%- endunless -%}
+      </header>
+    {%- endunless -%}
+
+    <div class="pill-topics-section__visual">
+      <div class="pill-topics-section__diagram">
+        <div class="pill-topics-section__center">
+          <div class="pill-topics-section__circle" aria-hidden="true">
+            {{ 'pill-topics-circle.svg' | inline_asset_content }}
+          </div>
+
+          <div class="pill-topics-section__pill">
+            {%- if section.settings.pill_image != blank -%}
+              {%- assign pill_alt = section.settings.pill_image.alt | default: section.settings.heading | escape -%}
+              {{
+                section.settings.pill_image
+                | image_url: width: 600
+                | image_tag:
+                  class: 'pill-topics-section__pill-image',
+                  widths: '200, 300, 400, 600',
+                  sizes: '(min-width: 990px) 360px, 74vw',
+                  loading: 'lazy',
+                  alt: pill_alt
+              }}
+            {%- else -%}
+              <img
+                class="pill-topics-section__pill-image"
+                src="{{ 'pill-topics-pill.png' | asset_url }}"
+                alt="{{ section.settings.heading | escape }}"
+                width="297"
+                height="528"
+                loading="lazy"
+              >
+            {%- endif -%}
+          </div>
+        </div>
+
+        {%- assign topic_row = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'topic' and block.settings.position == 'left' -%}
+            {%- assign topic_row = topic_row | plus: 1 -%}
+            {%- case topic_row -%}
+              {%- when 1 -%}
+                {%- assign line_top = '13.636%' -%}
+                {%- assign text_top = '11.742%' -%}
+              {%- when 2 -%}
+                {%- assign line_top = '47.348%' -%}
+                {%- assign text_top = '42.045%' -%}
+              {%- when 3 -%}
+                {%- assign line_top = '81.061%' -%}
+                {%- assign text_top = '75.758%' -%}
+            {%- endcase -%}
+            <div
+              class="pill-topics-section__topic pill-topics-section__topic--left"
+              style="--pill-topics-line-top: {{ line_top }}; --pill-topics-text-top: {{ text_top }};"
+              {{ block.shopify_attributes }}
+            >
+              <p class="pill-topics-section__topic-text pill-topics-section__preserve-breaks">
+                {{- block.settings.title | escape -}}
+              </p>
+              <div class="pill-topics-section__connector" aria-hidden="true">
+                {{ 'pill-topics-line-left.svg' | inline_asset_content }}
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- assign topic_row = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'topic' and block.settings.position == 'right' -%}
+            {%- assign topic_row = topic_row | plus: 1 -%}
+            {%- case topic_row -%}
+              {%- when 1 -%}
+                {%- assign line_top = '13.636%' -%}
+                {%- assign text_top = '8.712%' -%}
+              {%- when 2 -%}
+                {%- assign line_top = '47.348%' -%}
+                {%- assign text_top = '42.045%' -%}
+              {%- when 3 -%}
+                {%- assign line_top = '81.061%' -%}
+                {%- assign text_top = '75.758%' -%}
+            {%- endcase -%}
+            <div
+              class="pill-topics-section__topic pill-topics-section__topic--right"
+              style="--pill-topics-line-top: {{ line_top }}; --pill-topics-text-top: {{ text_top }};"
+              {{ block.shopify_attributes }}
+            >
+              <p class="pill-topics-section__topic-text pill-topics-section__preserve-breaks">
+                {{- block.settings.title | escape -}}
+              </p>
+              <div class="pill-topics-section__connector pill-topics-section__connector--right" aria-hidden="true">
+                {{ 'pill-topics-line-left.svg' | inline_asset_content }}
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Pill topics section",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Deine tägliche Unterstützung\n– einfach & effektiv"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "F-Komplex vereint ausgewählte Inhaltsstoffe in einer praktischen Kapselform, die sich mühelos in deinen Alltag integrieren lässt. Jede Kapsel wurde entwickelt, um dich in deinem täglichen Rhythmus optimal zu begleiten."
+    },
+    {
+      "type": "image_picker",
+      "id": "pill_image",
+      "label": "Pill image",
+      "info": "Optional. Uses the default pill image when empty."
+    },
+    {
+      "type": "header",
+      "content": "Heading style"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#222222"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "min": 24,
+      "max": 72,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading size (desktop)",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 20,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading size (mobile)",
+      "default": 32
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Heading font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "range",
+      "id": "heading_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Heading line height",
+      "default": 120
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Heading letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "heading_text_transform",
+      "label": "Heading text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Description style"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description color",
+      "default": "#4d4d4d"
+    },
+    {
+      "type": "range",
+      "id": "description_size_desktop",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Description size (desktop)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "description_size_mobile",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Description size (mobile)",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "description_font_weight",
+      "label": "Description font weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "range",
+      "id": "description_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Description line height",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "description_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Description letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "description_text_transform",
+      "label": "Description text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Topics style"
+    },
+    {
+      "type": "color",
+      "id": "topic_color",
+      "label": "Topic text color",
+      "default": "#222222"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Connector color",
+      "default": "#dd3333"
+    },
+    {
+      "type": "color",
+      "id": "circle_color",
+      "label": "Circle background color",
+      "default": "#efeeee"
+    },
+    {
+      "type": "range",
+      "id": "topic_size_desktop",
+      "min": 14,
+      "max": 36,
+      "step": 1,
+      "unit": "px",
+      "label": "Topic size (desktop)",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "topic_size_mobile",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Topic size (mobile)",
+      "default": 18
+    },
+    {
+      "type": "select",
+      "id": "topic_font_weight",
+      "label": "Topic font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "range",
+      "id": "topic_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Topic line height",
+      "default": 140
+    },
+    {
+      "type": "range",
+      "id": "topic_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Topic letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "topic_text_transform",
+      "label": "Topic text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 52
+    }
+  ],
+  "blocks": [
+    {
+      "type": "topic",
+      "name": "Topic",
+      "settings": [
+        {
+          "type": "select",
+          "id": "position",
+          "label": "Position",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "textarea",
+          "id": "title",
+          "label": "Title",
+          "default": "Topic title"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pill topics section",
+      "category": "Custom",
+      "blocks": [
+        {
+          "type": "topic",
+          "settings": {
+            "position": "left",
+            "title": "Unterstützt\ndeine tägliche\nLeistungsfähigkeit"
+          }
+        },
+        {
+          "type": "topic",
+          "settings": {
+            "position": "left",
+            "title": "Ideal für aktive\nLebensstile"
+          }
+        },
+        {
+          "type": "topic",
+          "settings": {
+            "position": "left",
+            "title": "Einfach\neinzunehmen"
+          }
+        },
+        {
+          "type": "topic",
+          "settings": {
+            "position": "right",
+            "title": "Hochwertige\nRezeptur"
+          }
+        },
+        {
+          "type": "topic",
+          "settings": {
+            "position": "right",
+            "title": "Für Männer und\nFrauen geeignet"
+          }
+        },
+        {
+          "type": "topic",
+          "settings": {
+            "position": "right",
+            "title": "Perfekt für\ndeine Routine"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

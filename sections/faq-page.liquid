@@ -1,0 +1,701 @@
+{{ 'section-faq-page.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'faq-page.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign left_count = section.blocks.size | plus: 1 | divided_by: 2
+  assign content_heading_tag = 'h1'
+  if section.settings.show_hero and section.settings.hero_heading != blank
+    assign content_heading_tag = 'h2'
+  endif
+-%}
+
+{%- style -%}
+  #FaqPage-{{ section.id }} {
+    --faq-page-accent: {{ section.settings.accent_color }};
+    --faq-page-background: {{ section.settings.background_color }};
+    --faq-page-heading-color: {{ section.settings.heading_color }};
+    --faq-page-text-color: {{ section.settings.text_color }};
+    --faq-page-faq-border: {{ section.settings.faq_border_color }};
+    --faq-page-faq-question-color: {{ section.settings.faq_question_color }};
+    --faq-page-toggle-bg: {{ section.settings.faq_toggle_background_color }};
+    --faq-page-left-count: {{ left_count }};
+    --faq-page-hero-heading-color: {{ section.settings.hero_heading_color }};
+    --faq-page-hero-breadcrumb-color: {{ section.settings.hero_breadcrumb_color }};
+
+    --faq-page-hero-heading-size-desktop: {{ section.settings.hero_heading_size_desktop }}px;
+    --faq-page-hero-heading-size-mobile: {{ section.settings.hero_heading_size_mobile }}px;
+    --faq-page-hero-heading-weight: {{ section.settings.hero_heading_font_weight }};
+    --faq-page-hero-heading-style: {{ section.settings.hero_heading_font_style }};
+    --faq-page-hero-heading-line-height: {{ section.settings.hero_heading_line_height | divided_by: 100.0 }};
+    --faq-page-hero-heading-letter-spacing: {{ section.settings.hero_heading_letter_spacing | divided_by: 100.0 }}em;
+    --faq-page-hero-heading-transform: {{ section.settings.hero_heading_text_transform }};
+    --faq-page-hero-breadcrumb-size-desktop: {{ section.settings.hero_breadcrumb_size_desktop }}px;
+    --faq-page-hero-breadcrumb-size-mobile: {{ section.settings.hero_breadcrumb_size_mobile }}px;
+
+    --faq-page-heading-size-desktop: {{ section.settings.heading_size_desktop }}px;
+    --faq-page-heading-size-mobile: {{ section.settings.heading_size_mobile }}px;
+    --faq-page-heading-weight: {{ section.settings.heading_font_weight }};
+    --faq-page-text-size-desktop: {{ section.settings.text_size_desktop }}px;
+    --faq-page-text-size-mobile: {{ section.settings.text_size_mobile }}px;
+    --faq-page-question-size-desktop: {{ section.settings.faq_question_size_desktop }}px;
+    --faq-page-question-size-mobile: {{ section.settings.faq_question_size_mobile }}px;
+    --faq-page-answer-size-desktop: {{ section.settings.faq_answer_size_desktop }}px;
+    --faq-page-answer-size-mobile: {{ section.settings.faq_answer_size_mobile }}px;
+  }
+
+  .section-{{ section.id }}-hero-padding {
+    padding-top: {{ section.settings.hero_padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.hero_padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-hero-padding {
+      padding-top: {{ section.settings.hero_padding_top }}px;
+      padding-bottom: {{ section.settings.hero_padding_bottom }}px;
+    }
+
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<faq-page
+  id="FaqPage-{{ section.id }}"
+  class="faq-page{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+>
+  {%- if section.settings.show_hero -%}
+    <div class="faq-page__hero section-{{ section.id }}-hero-padding">
+      <div class="faq-page__hero-background" aria-hidden="true">
+        {%- if section.settings.hero_background_image != blank -%}
+          {{
+            section.settings.hero_background_image
+            | image_url: width: 2400
+            | image_tag:
+              class: 'faq-page__hero-background-image',
+              loading: 'eager',
+              fetchpriority: 'high',
+              widths: '750, 1100, 1500, 2000, 2400',
+              sizes: '100vw',
+              alt: ''
+          }}
+        {%- elsif section.settings.show_default_hero_image -%}
+          <img
+            class="faq-page__hero-background-image"
+            src="{{ 'contact-hero-default.jpg' | asset_url }}"
+            alt=""
+            loading="eager"
+            fetchpriority="high"
+            width="1920"
+            height="1080"
+          >
+        {%- endif -%}
+        <div class="faq-page__hero-background-overlay"></div>
+      </div>
+
+      <div class="faq-page__hero-inner page-width">
+        <div class="faq-page__hero-content">
+          {%- unless section.settings.hero_heading == blank -%}
+            <h1 class="faq-page__hero-heading">
+              {{- section.settings.hero_heading | escape -}}
+            </h1>
+          {%- endunless -%}
+
+          {%- if section.settings.show_breadcrumb -%}
+            <nav aria-label="Breadcrumb">
+              <ol class="faq-page__breadcrumb">
+                <li>
+                  <a href="{{ routes.root_url }}">{{ section.settings.breadcrumb_home_label | escape }}</a>
+                </li>
+                <li class="faq-page__breadcrumb-separator" aria-hidden="true">
+                  <svg viewBox="0 0 4 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0.5 0.5L3.5 12.5" stroke="currentColor" stroke-width="1"/>
+                  </svg>
+                </li>
+                <li>
+                  <span class="faq-page__breadcrumb-current" aria-current="page">
+                    {{- section.settings.breadcrumb_current_label | escape -}}
+                  </span>
+                </li>
+              </ol>
+            </nav>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="faq-page__content section-{{ section.id }}-padding">
+    <div class="faq-page__inner page-width">
+      <div class="faq-page__stack">
+        <header class="faq-page__header">
+          {%- unless section.settings.heading == blank -%}
+            <{{ content_heading_tag }} class="faq-page__heading">
+              {{- section.settings.heading | escape -}}
+            </{{ content_heading_tag }}>
+          {%- endunless -%}
+
+          {%- unless section.settings.intro == blank and section.settings.intro_link_label == blank and section.settings.intro_suffix == blank -%}
+            <p class="faq-page__intro faq-page__preserve-breaks">
+              {%- unless section.settings.intro == blank -%}
+                {{- section.settings.intro | escape -}}
+              {%- endunless -%}
+              {%- unless section.settings.intro_link_label == blank -%}
+                {%- if section.settings.intro_link_url != blank -%}
+                  <a href="{{ section.settings.intro_link_url }}">{{ section.settings.intro_link_label | escape }}</a>
+                {%- else -%}
+                  {{ section.settings.intro_link_label | escape }}
+                {%- endif -%}
+              {%- endunless -%}
+              {%- unless section.settings.intro_suffix == blank -%}
+                {{- section.settings.intro_suffix | escape -}}
+              {%- endunless -%}
+            </p>
+          {%- endunless -%}
+        </header>
+
+        {%- if section.blocks.size > 0 -%}
+          <div class="faq-page__grid">
+            {%- for block in section.blocks -%}
+              <details
+                class="faq-page__item"
+                {% if section.settings.open_first_item and forloop.first %}
+                  open
+                {% endif %}
+                {{ block.shopify_attributes }}
+              >
+                <summary class="faq-page__question">
+                  {%- unless block.settings.question == blank -%}
+                    <p class="faq-page__question-text faq-page__preserve-breaks">
+                      {{- block.settings.question | escape -}}
+                    </p>
+                  {%- endunless -%}
+                  <span class="faq-page__toggle faq-page__toggle--plus" aria-hidden="true">
+                    <span class="svg-wrapper">{{ 'icon-faq-plus.svg' | inline_asset_content }}</span>
+                  </span>
+                </summary>
+
+                {%- unless block.settings.answer == blank -%}
+                  <div class="faq-page__answer">
+                    <p class="faq-page__answer-text faq-page__preserve-breaks">
+                      {{- block.settings.answer | escape -}}
+                    </p>
+                    <button
+                      type="button"
+                      class="faq-page__toggle faq-page__toggle--minus"
+                      data-faq-close
+                      aria-label="{{ 'accessibility.close' | t }}"
+                    ></button>
+                  </div>
+                {%- endunless -%}
+              </details>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</faq-page>
+
+{% schema %}
+{
+  "name": "faq-page",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_hero",
+      "label": "Show hero banner",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "hero_heading",
+      "label": "Hero heading",
+      "default": "FAQ"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "label": "Show breadcrumb",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_home_label",
+      "label": "Breadcrumb home label",
+      "default": "STARTSEITE"
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_current_label",
+      "label": "Breadcrumb current page label",
+      "default": "FAQ"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_background_image",
+      "label": "Hero background image"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_default_hero_image",
+      "label": "Show default image when no image is selected",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "hero_heading_color",
+      "label": "Hero heading color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "hero_breadcrumb_color",
+      "label": "Hero breadcrumb color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "hero_heading_size_desktop",
+      "min": 28,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "label": "Hero heading size (desktop)",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "hero_heading_size_mobile",
+      "min": 24,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Hero heading size (mobile)",
+      "default": 32
+    },
+    {
+      "type": "select",
+      "id": "hero_heading_font_weight",
+      "label": "Hero heading font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "select",
+      "id": "hero_heading_font_style",
+      "label": "Hero heading font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "hero_heading_line_height",
+      "min": 100,
+      "max": 150,
+      "step": 5,
+      "label": "Hero heading line height",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "hero_heading_letter_spacing",
+      "min": -10,
+      "max": 10,
+      "step": 1,
+      "unit": "em",
+      "label": "Hero heading letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "hero_heading_text_transform",
+      "label": "Hero heading text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "range",
+      "id": "hero_breadcrumb_size_desktop",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Hero breadcrumb size (desktop)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "hero_breadcrumb_size_mobile",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Hero breadcrumb size (mobile)",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "hero_padding_top",
+      "min": 40,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Hero top padding",
+      "default": 148
+    },
+    {
+      "type": "range",
+      "id": "hero_padding_bottom",
+      "min": 40,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Hero bottom padding",
+      "default": 148
+    },
+    {
+      "type": "header",
+      "content": "Content heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Kundenservice"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro (before link)",
+      "default": "Bitte lies dir die folgenden häufig gestellten Fragen durch, bevor du uns kontaktierst. Zum detaillierten FAQ-Bereich gelangst du "
+    },
+    {
+      "type": "text",
+      "id": "intro_link_label",
+      "label": "Intro link label",
+      "default": "hier"
+    },
+    {
+      "type": "url",
+      "id": "intro_link_url",
+      "label": "Intro link"
+    },
+    {
+      "type": "text",
+      "id": "intro_suffix",
+      "label": "Intro (after link)",
+      "default": "."
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first_item",
+      "label": "Open first FAQ item by default",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Content heading style"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#222222"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "min": 24,
+      "max": 56,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size (desktop)",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 20,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size (mobile)",
+      "default": 28
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Heading font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "header",
+      "content": "Intro style"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Intro text color",
+      "default": "#4d4d4d"
+    },
+    {
+      "type": "range",
+      "id": "text_size_desktop",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Intro text size (desktop)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "text_size_mobile",
+      "min": 14,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Intro text size (mobile)",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "FAQ item style"
+    },
+    {
+      "type": "color",
+      "id": "faq_question_color",
+      "label": "Question and answer color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "faq_border_color",
+      "label": "FAQ border color",
+      "default": "#c2bfbf"
+    },
+    {
+      "type": "color",
+      "id": "faq_toggle_background_color",
+      "label": "Close button background",
+      "default": "#e5e4e4"
+    },
+    {
+      "type": "range",
+      "id": "faq_question_size_desktop",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Question size (desktop)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "faq_question_size_mobile",
+      "min": 14,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Question size (mobile)",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "faq_answer_size_desktop",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Answer size (desktop)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "faq_answer_size_mobile",
+      "min": 14,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Answer size (mobile)",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#dd3333",
+      "info": "Used for the close button icon."
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Content background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Content padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 92
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 92
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ item",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "question",
+          "label": "Question",
+          "default": "Question",
+          "info": "Press Enter to start a new line."
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer",
+          "default": "Answer",
+          "info": "Press Enter to start a new line."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "faq-page",
+      "category": "Custom",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Wie lange dauert der Versand?",
+            "answer": "Die Lieferung erfolgt in der Regel innerhalb von 1–3 Werktagen. Du erhältst eine Versandbestätigung mit Tracking-Link, sobald deine Bestellung versendet wurde."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Wie nehme ich das Produkt richtig ein?",
+            "answer": "Wir empfehlen die tägliche Einnahme von 2–3 Kapseln mit ausreichend Wasser, idealerweise zu einer Mahlzeit."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Ist das Produkt für den täglichen Gebrauch geeignet?",
+            "answer": "Ja, das Produkt ist für die regelmäßige Anwendung konzipiert und lässt sich problemlos in deine tägliche Routine integrieren."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Kann ich meine Bestellung ändern oder stornieren?",
+            "answer": "Änderungen oder Stornierungen sind nur möglich, solange die Bestellung noch nicht versendet wurde. Kontaktiere dazu bitte schnellstmöglich unseren Support."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Welche Zahlungsmethoden werden akzeptiert?",
+            "answer": "Wir akzeptieren gängige Zahlungsmethoden wie Kreditkarte, PayPal und Klarna."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Wie funktioniert die Geld-zurück-Garantie?",
+            "answer": "Du kannst das Produkt bis zu 30 Tage risikofrei testen. Solltest du nicht zufrieden sein, kontaktiere unseren Support für eine Rückerstattung."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Ist das Produkt für Männer und Frauen geeignet?",
+            "answer": "Ja, das Produkt ist für Erwachsene geeignet und kann sowohl von Männern als auch von Frauen verwendet werden."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Wie wird das Produkt gelagert?",
+            "answer": "Bitte kühl, trocken und außerhalb der Reichweite von Kindern lagern."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Wie kann ich den Kundenservice kontaktieren?",
+            "answer": "Du kannst uns jederzeit über das Kontaktformular oder per E-Mail erreichen. Unser Support-Team antwortet in der Regel innerhalb von 24 Stunden."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Wie lange habe ich Zeit für eine Rückgabe?",
+            "answer": "Du kannst das Produkt innerhalb von 30 Tagen testen. Solltest du nicht zufrieden sein, hast du die Möglichkeit, eine Rückerstattung zu beantragen."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

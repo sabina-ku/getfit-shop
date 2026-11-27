@@ -1,0 +1,94 @@
+{%- comment -%}
+  Renders a scrolling ticker bar.
+
+  Accepts:
+  - section: {Object} Section object with ticker settings and blocks
+  - modifier_class: {String} Optional extra class names
+{%- endcomment -%}
+
+{%- liquid
+  assign ticker_blocks = section.blocks | where: 'type', 'ticker_item'
+-%}
+
+{%- if ticker_blocks.size > 0 -%}
+  {%- capture ticker_section_style -%}
+    --ticker-speed: {{ section.settings.ticker_speed }}s;
+    --ticker-bg: {{ section.settings.ticker_background_color }};
+    --ticker-pill-bg: {{ section.settings.ticker_pill_background_color }};
+    --ticker-color: {{ section.settings.ticker_text_color }};
+    --ticker-size-desktop: {{ section.settings.ticker_text_size_desktop }}px;
+    --ticker-size-mobile: {{ section.settings.ticker_text_size_mobile }}px;
+    --ticker-weight: {{ section.settings.ticker_font_weight }};
+    --ticker-style: {{ section.settings.ticker_font_style }};
+    --ticker-line-height: {{ section.settings.ticker_line_height | divided_by: 100.0 }};
+    --ticker-letter-spacing: {{ section.settings.ticker_letter_spacing | divided_by: 100.0 }}em;
+    --ticker-transform: {{ section.settings.ticker_text_transform }};
+    background-color: {{ section.settings.ticker_background_color | default: '#dd3333' }};
+  {%- endcapture -%}
+  <ticker-section
+    class="ticker-section{% if modifier_class != blank %} {{ modifier_class }}{% endif %}"
+    data-speed="{{ section.settings.ticker_speed }}"
+    style="{{ ticker_section_style }}"
+  >
+    <div class="ticker-section__track">
+      <div class="ticker-section__set" data-ticker-set>
+        {%- for block in ticker_blocks -%}
+          {%- liquid
+            assign is_pill = false
+            if block.settings.icon == 'fire' or block.settings.background_color != blank
+              assign is_pill = true
+            endif
+          -%}
+          {%- capture ticker_item_style -%}
+            {%- if block.settings.background_color != blank -%}--ticker-block-bg: {{ block.settings.background_color }}; background-color: {{ block.settings.background_color }};{%- endif -%}
+            {%- if block.settings.text_color != blank -%}--ticker-block-color: {{ block.settings.text_color }};{%- endif -%}
+            {%- if block.settings.text_size_desktop > 0 -%}--ticker-block-size-desktop: {{ block.settings.text_size_desktop }}px;{%- endif -%}
+            {%- if block.settings.text_size_mobile > 0 -%}--ticker-block-size-mobile: {{ block.settings.text_size_mobile }}px;{%- endif -%}
+            {%- if block.settings.text_font_weight != 'inherit' -%}--ticker-block-weight: {{ block.settings.text_font_weight }};{%- endif -%}
+            {%- if block.settings.text_font_style != 'inherit' -%}--ticker-block-style: {{ block.settings.text_font_style }};{%- endif -%}
+            {%- if block.settings.text_line_height > 0 -%}--ticker-block-line-height: {{ block.settings.text_line_height | divided_by: 100.0 }};{%- endif -%}
+            {%- if block.settings.text_letter_spacing != 0 -%}--ticker-block-letter-spacing: {{ block.settings.text_letter_spacing | divided_by: 100.0 }}em;{%- endif -%}
+            {%- if block.settings.text_text_transform != 'inherit' -%}--ticker-block-transform: {{ block.settings.text_text_transform }};{%- endif -%}
+          {%- endcapture -%}
+          <div
+            class="ticker-section__item{% if is_pill %} ticker-section__item--pill{% endif %}"
+            {% if ticker_item_style != blank %}style="{{ ticker_item_style }}"{% endif %}
+            {{ block.shopify_attributes }}
+          >
+            {%- if block.settings.icon_image != blank -%}
+              <img
+                class="ticker-section__icon ticker-section__icon--image"
+                src="{{ block.settings.icon_image | image_url: width: 80 }}"
+                alt=""
+                width="{{ block.settings.icon_image.width }}"
+                height="{{ block.settings.icon_image.height }}"
+                loading="lazy"
+              >
+            {%- else -%}
+              {%- case block.settings.icon -%}
+                {%- when 'fire' -%}
+                  <img
+                    class="ticker-section__icon ticker-section__icon--fire"
+                    src="{{ 'icon-fire-ticker.svg' | asset_url }}"
+                    alt=""
+                    width="20"
+                    height="20"
+                    loading="lazy"
+                  >
+                {%- when 'klarna' -%}
+                  <span class="svg-wrapper ticker-section__icon ticker-section__icon--klarna">{{ 'icon-klarna.svg' | inline_asset_content }}</span>
+              {%- endcase -%}
+            {%- endif -%}
+            <span class="ticker-section__text">
+              {%- if block.settings.text_bold != blank -%}
+                <strong>{{ block.settings.text_bold | escape }}</strong>{%- if block.settings.text_regular != blank %} {{ block.settings.text_regular | escape }}{%- endif -%}{%- if block.settings.text_bold_suffix != blank %} <strong>{{ block.settings.text_bold_suffix | escape }}</strong>{%- endif -%}
+              {%- else -%}
+                <span class="ticker-section__preserve-breaks">{{- block.settings.text | escape -}}</span>
+              {%- endif -%}
+            </span>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </ticker-section>
+{%- endif -%}

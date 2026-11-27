@@ -1,0 +1,620 @@
+{{ 'section-footer.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  if section.settings.logo != blank
+    assign footer_logo = section.settings.logo
+  elsif settings.logo != blank
+    assign footer_logo = settings.logo
+  endif
+
+  assign payment_icons = 'apple_pay,visa,discover,mastercard,secure' | split: ','
+-%}
+
+{%- liquid
+  assign menu_item_color = section.settings.menu_item_color | default: '#b1b1b1'
+  assign menu_item_hover_color = section.settings.menu_item_hover_color | default: '#ffffff'
+  assign menu_item_font_weight = section.settings.menu_item_font_weight | default: 400
+-%}
+
+{%- style -%}
+  #FooterGetFit-{{ section.id }} {
+    --footer-bg: {{ section.settings.background_color }};
+    --footer-bar-bg: {{ section.settings.bottom_bar_color }};
+    --footer-border: {{ section.settings.border_color }};
+    --footer-heading: {{ section.settings.heading_color }};
+    --footer-text: {{ section.settings.text_color }};
+    --footer-logo-width: {{ section.settings.logo_width }}px;
+    --footer-logo-height: {{ section.settings.logo_height }}px;
+  }
+
+  #FooterGetFit-{{ section.id }} .footer-getfit__menu-links .footer-getfit__menu-link {
+    color: {{ menu_item_color }};
+    font-family: var(--font-body-family);
+    font-style: normal;
+    font-weight: {{ menu_item_font_weight }};
+  }
+
+  #FooterGetFit-{{ section.id }} .footer-getfit__menu-links .footer-getfit__menu-link--current {
+    color: {{ menu_item_color }};
+    font-weight: {{ menu_item_font_weight }};
+  }
+
+  #FooterGetFit-{{ section.id }} .footer-getfit__menu-links .footer-getfit__menu-link:hover,
+  #FooterGetFit-{{ section.id }} .footer-getfit__menu-links .footer-getfit__menu-link:focus-visible {
+    color: {{ menu_item_hover_color }};
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<footer
+  id="FooterGetFit-{{ section.id }}"
+  class="footer-getfit section-{{ section.id }}-padding{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+>
+  <div class="footer-getfit__main page-width">
+    <div class="footer-getfit__brand">
+      <div class="footer-getfit__brand-top">
+        {%- if footer_logo != blank -%}
+          <a href="{{ routes.root_url }}" class="footer-getfit__logo-link">
+            <div class="footer-getfit__logo">
+              {%- liquid
+                assign logo_alt = footer_logo.alt | default: shop.name | escape
+                assign retina_width = section.settings.logo_width | times: 2
+                assign max_width = section.settings.logo_width | times: 3
+              -%}
+              {% capture logo_widths %}{{ section.settings.logo_width }}, {{ retina_width }}, {{ max_width }}{% endcapture %}
+              {{
+                footer_logo
+                | image_url: width: max_width
+                | image_tag:
+                  widths: logo_widths,
+                  width: section.settings.logo_width,
+                  height: section.settings.logo_height,
+                  alt: logo_alt,
+                  loading: 'lazy',
+                  class: 'footer-getfit__logo-image'
+              }}
+            </div>
+          </a>
+        {%- endif -%}
+
+        {%- unless section.settings.description == blank -%}
+          <div class="footer-getfit__description rte">
+            {{ section.settings.description }}
+          </div>
+        {%- endunless -%}
+      </div>
+
+      {%- if section.settings.show_payment -%}
+        <div class="footer-getfit__payments">
+          {%- unless section.settings.payment_heading == blank -%}
+            <p class="footer-getfit__payments-heading">{{ section.settings.payment_heading | escape }}</p>
+                    {%- endunless -%}
+
+                 {%- if section.settings.payment_image != blank -%}
+            {%- liquid
+              assign pay_img = section.settings.payment_image
+              assign pay_alt = pay_img.alt | default: 'Zahlungsarten'
+              assign pay_w = section.settings.payment_image_width
+            -%}
+            <div class="footer-getfit__payment-single">
+              <img
+                src="{{ pay_img | image_url: width: 900 }}"
+                srcset="{{ pay_img | image_url: width: 300 }} 300w, {{ pay_img | image_url: width: 600 }} 600w, {{ pay_img | image_url: width: 900 }} 900w"
+                sizes="{{ pay_w }}px"
+                alt="{{ pay_alt | escape }}"
+                width="{{ pay_img.width }}"
+                height="{{ pay_img.height }}"
+                loading="lazy"
+                style="width:100%;max-width:{{ pay_w }}px;height:auto;display:block;"
+              >
+            </div>
+          {%- else -%}
+          <ul class="footer-getfit__payment-list list-unstyled" role="list">
+            {%- for icon_key in payment_icons -%}
+              {%- liquid
+                assign setting_key = 'payment_' | append: icon_key
+                assign payment_image = section.settings[setting_key]
+                assign fallback_asset = 'footer-payment-' | append: icon_key | replace: '_', '-' | append: '.svg'
+                assign icon_modifier = icon_key | replace: '_', '-'
+                assign icon_alt = icon_key | replace: '_', ' ' | capitalize
+              -%}
+
+              <li class="footer-getfit__payment-item footer-getfit__payment-item--{{ icon_modifier }}">
+                {%- if icon_key == 'secure' -%}
+                  {%- if payment_image != blank -%}
+                    <div class="footer-getfit__payment-card footer-getfit__payment-card--secure">
+                      {{
+                        payment_image
+                        | image_url: width: 130
+                        | image_tag:
+                          loading: 'lazy',
+                          widths: '65, 130',
+                          width: 65,
+                          height: 32,
+                          class: 'footer-getfit__payment-secure-image',
+                          alt: payment_image.alt | default: 'Secure payment' | escape
+                      }}
+                    </div>
+                  {%- else -%}
+                    <div class="footer-getfit__payment-card footer-getfit__payment-card--secure">
+                      <div class="footer-getfit__payment-secure" aria-hidden="true">
+                        <img
+                          src="{{ 'footer-payment-lock.svg' | asset_url }}"
+                          alt=""
+                          width="11"
+                          height="11"
+                          loading="lazy"
+                          class="footer-getfit__payment-secure-lock"
+                        >
+                        <span class="footer-getfit__payment-secure-top">Secure</span>
+                        <span class="footer-getfit__payment-secure-bottom">Payment</span>
+                      </div>
+                    </div>
+                  {%- endif -%}
+                {%- else -%}
+                  <div class="footer-getfit__payment-card">
+                    <div class="footer-getfit__payment-logo">
+                      {%- if payment_image != blank -%}
+                        {{
+                          payment_image
+                          | image_url: width: 90
+                          | image_tag:
+                            loading: 'lazy',
+                            widths: '45, 90',
+                            class: 'footer-getfit__payment-logo-image',
+                            alt: payment_image.alt | default: icon_alt | escape
+                        }}
+                      {%- else -%}
+                        <img
+                          src="{{ fallback_asset | asset_url }}"
+                          alt="{{ icon_alt | escape }}"
+                          width="45"
+                          height="32"
+                          loading="lazy"
+                          class="footer-getfit__payment-logo-image"
+                        >
+                      {%- endif -%}
+                    </div>
+                  </div>
+                {%- endif -%}
+              </li>
+                       {%- endfor -%}
+          </ul>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="footer-getfit__menus">
+      {%- if section.blocks.size > 0 -%}
+        <div class="footer-getfit__menu-columns">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'link_list' -%}
+              <div class="footer-getfit__menu-column" {{ block.shopify_attributes }}>
+                {%- unless block.settings.heading == blank -%}
+                  <p class="footer-getfit__menu-heading">{{ block.settings.heading | escape }}</p>
+                {%- endunless -%}
+
+                {%- if block.settings.menu != blank -%}
+                  <ul class="footer-getfit__menu-links list-unstyled" role="list">
+                    {%- for link in block.settings.menu.links -%}
+                      <li>
+                        <a
+                          href="{{ link.url }}"
+                          class="footer-getfit__menu-link{% if link.current %} footer-getfit__menu-link--current{% endif %}"
+                          {% if link.current %}
+                            aria-current="page"
+                          {% endif %}
+                        >
+                          {{ link.title | escape }}
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.show_social -%}
+        {%- liquid
+          assign footer_facebook_url = section.settings.social_facebook_url | default: settings.social_facebook_link
+          assign footer_instagram_url = section.settings.social_instagram_url | default: settings.social_instagram_link
+        -%}
+
+        <div class="footer-getfit__social">
+          {%- if footer_facebook_url != blank -%}
+            <a
+              href="{{ footer_facebook_url }}"
+              class="footer-getfit__social-link footer-getfit__social-link--facebook"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+          {%- else -%}
+            <span class="footer-getfit__social-link footer-getfit__social-link--facebook footer-getfit__social-link--static">
+          {%- endif -%}
+              <span class="footer-getfit__social-icon">
+                {%- if section.settings.social_facebook_icon != blank -%}
+                  {{
+                    section.settings.social_facebook_icon
+                    | image_url: width: 80
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '40, 80',
+                      width: 40,
+                      height: 40,
+                      class: 'footer-getfit__social-image',
+                      alt: 'Facebook'
+                  }}
+                {%- else -%}
+                  <img
+                    src="{{ 'footer-social-facebook.svg' | asset_url }}"
+                    alt=""
+                    width="40"
+                    height="40"
+                    loading="lazy"
+                    class="footer-getfit__social-image"
+                  >
+                {%- endif -%}
+              </span>
+              <span class="visually-hidden">{{ 'general.social.links.facebook' | t }}</span>
+          {%- if footer_facebook_url != blank -%}
+            </a>
+          {%- else -%}
+            </span>
+          {%- endif -%}
+
+          {%- if footer_instagram_url != blank -%}
+            <a
+              href="{{ footer_instagram_url }}"
+              class="footer-getfit__social-link footer-getfit__social-link--instagram"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+          {%- else -%}
+            <span class="footer-getfit__social-link footer-getfit__social-link--instagram footer-getfit__social-link--static">
+          {%- endif -%}
+              <span class="footer-getfit__social-icon">
+                {%- if section.settings.social_instagram_icon != blank -%}
+                  {{
+                    section.settings.social_instagram_icon
+                    | image_url: width: 80
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '40, 80',
+                      width: 40,
+                      height: 40,
+                      class: 'footer-getfit__social-image',
+                      alt: 'Instagram'
+                  }}
+                {%- else -%}
+                  <img
+                    src="{{ 'footer-social-instagram.svg' | asset_url }}"
+                    alt=""
+                    width="40"
+                    height="40"
+                    loading="lazy"
+                    class="footer-getfit__social-image"
+                  >
+                {%- endif -%}
+              </span>
+              <span class="visually-hidden">{{ 'general.social.links.instagram' | t }}</span>
+          {%- if footer_instagram_url != blank -%}
+            </a>
+          {%- else -%}
+            </span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="footer-getfit__bar">
+    <div class="footer-getfit__bar-inner page-width">
+      <p class="footer-getfit__copyright">
+        {%- if section.settings.copyright_text != blank -%}
+          {{ section.settings.copyright_text | escape }}
+        {%- else -%}
+          &copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}
+        {%- endif -%}
+      </p>
+
+      {%- unless section.settings.disclaimer_text == blank -%}
+        <p class="footer-getfit__disclaimer">{{ section.settings.disclaimer_text | escape }}</p>
+      {%- endunless -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "link_list",
+      "name": "Menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Menu"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "default": "footer"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "Brand"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 100,
+      "max": 300,
+      "step": 4,
+      "unit": "px",
+      "label": "Logo width",
+      "default": 208
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "min": 36,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Logo height",
+      "default": 72
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>F-Komplex steht für Qualität, moderne Rezepturen und eine einfache Integration in deinen Alltag. Entwickelt für Menschen mit einem aktiven und bewussten Lebensstil.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Payment methods"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment",
+      "label": "Show payment methods",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "payment_heading",
+      "label": "Payment heading",
+      "default": "Wir akzeptieren"
+    },
+
+    {
+      "type": "image_picker",
+      "id": "payment_image",
+      "label": "Payment icons image (replaces the single icons below)",
+      "info": "Upload one image with all payment icons. If set, the separate icons below are not shown."
+    },
+    {
+      "type": "range",
+      "id": "payment_image_width",
+      "min": 120,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "label": "Payment image width",
+      "default": 300
+    },
+
+    {
+      "type": "image_picker",
+      "id": "payment_apple_pay",
+      "label": "Apple Pay icon"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_visa",
+      "label": "Visa icon"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_discover",
+      "label": "Discover icon"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_mastercard",
+      "label": "Mastercard icon"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_secure",
+      "label": "Secure payment badge",
+      "info": "Upload a custom badge or leave empty to use the built-in Secure Payment badge."
+    },
+    {
+      "type": "header",
+      "content": "Social media"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Show social icons",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "social_facebook_url",
+      "label": "Facebook URL",
+      "info": "Leave empty to use Theme settings > Social media."
+    },
+    {
+      "type": "image_picker",
+      "id": "social_facebook_icon",
+      "label": "Facebook icon"
+    },
+    {
+      "type": "url",
+      "id": "social_instagram_url",
+      "label": "Instagram URL",
+      "info": "Leave empty to use Theme settings > Social media."
+    },
+    {
+      "type": "image_picker",
+      "id": "social_instagram_icon",
+      "label": "Instagram icon"
+    },
+    {
+      "type": "header",
+      "content": "Bottom bar"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright text",
+      "default": "©Copyright | 2026 | getfit-shop.com"
+    },
+    {
+      "type": "textarea",
+      "id": "disclaimer_text",
+      "label": "Disclaimer text",
+      "default": "Alle Preise verstehen sich inklusive gesetzlicher Mehrwertsteuer. Die durchgestrichenen Preise entsprechen dem vorherigen Preis in diesem Online-Shop."
+    },
+    {
+      "type": "header",
+      "content": "Menu"
+    },
+    {
+      "type": "color",
+      "id": "menu_item_color",
+      "label": "Menu item color",
+      "default": "#b1b1b1"
+    },
+    {
+      "type": "color",
+      "id": "menu_item_hover_color",
+      "label": "Menu item hover color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "select",
+      "id": "menu_item_font_weight",
+      "label": "Menu item font weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semibold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#222222"
+    },
+    {
+      "type": "color",
+      "id": "bottom_bar_color",
+      "label": "Bottom bar background",
+      "default": "#161616"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Headings",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Body text",
+      "default": "#808080"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 0
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "link_list",
+        "settings": {
+          "heading": "Mein Konto"
+        }
+      },
+      {
+        "type": "link_list",
+        "settings": {
+          "heading": "Kundenservice"
+        }
+      },
+      {
+        "type": "link_list",
+        "settings": {
+          "heading": "Navigation"
+        }
+      }
+    ]
+  }
+}
+{% endschema %}

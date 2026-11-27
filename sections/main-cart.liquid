@@ -1,0 +1,854 @@
+{{ 'section-main-cart.css' | asset_url | stylesheet_tag }}
+
+{%- unless settings.cart_type == 'drawer' -%}
+  <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
+{%- endunless -%}
+<script src="{{ 'main-cart.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign free_shipping_threshold_cents = section.settings.free_shipping_threshold | times: 100
+  assign vat_rate = section.settings.vat_rate | default: 19
+  assign vat_multiplier = 100 | plus: vat_rate
+  assign net_total = cart.total_price | times: 100 | divided_by: vat_multiplier
+  assign vat_amount = cart.total_price | minus: net_total
+
+  if cart.total_price >= free_shipping_threshold_cents or free_shipping_threshold_cents == 0
+    assign shipping_label = section.settings.free_shipping_label
+  else
+    assign shipping_label = section.settings.paid_shipping_label
+  endif
+
+  assign continue_shopping_url = section.settings.continue_shopping_url
+  if continue_shopping_url == blank
+    assign continue_shopping_url = routes.all_products_collection_url
+  endif
+
+  assign cart_all_in_stock = false
+  if cart != empty
+    assign cart_all_in_stock = true
+    for item in cart.items
+      unless item.variant.available
+        assign cart_all_in_stock = false
+        break
+      endunless
+    endfor
+  endif
+-%}
+
+{%- style -%}
+  #MainCart-{{ section.id }} {
+    --main-cart-accent: {{ section.settings.accent_color }};
+    --main-cart-text: {{ section.settings.text_color }};
+    --main-cart-muted: {{ section.settings.muted_text_color }};
+    --main-cart-border: {{ section.settings.border_color }};
+    --main-cart-surface: {{ section.settings.background_color }};
+    --main-cart-shipping-bg: {{ section.settings.shipping_banner_background }};
+    --main-cart-shipping-text: {{ section.settings.shipping_banner_text_color }};
+    --main-cart-stock-color: {{ section.settings.stock_status_color }};
+    --main-cart-paypal-bg: {{ section.settings.paypal_button_background }};
+    --main-cart-klarna-bg: {{ section.settings.klarna_button_background }};
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<main-cart
+  id="MainCart-{{ section.id }}"
+  class="main-cart section-{{ section.id }}-padding{% if cart == empty %} is-empty{% endif %}"
+  data-section-id="{{ section.id }}"
+  data-added-message-template="{{ section.settings.added_message_template | escape }}"
+  data-shipping-template="{{ section.settings.shipping_text_template | escape }}"
+  data-shipping-cutoff-hour="{{ section.settings.shipping_cutoff_hour }}"
+  data-shipping-cutoff-minute="{{ section.settings.shipping_cutoff_minute }}"
+>
+  <div class="main-cart__inner page-width">
+    <div class="main-cart__empty">
+      <h1 class="main-cart__empty-title">{{ section.settings.empty_heading | escape }}</h1>
+      {%- unless section.settings.empty_text == blank -%}
+        <p class="main-cart__empty-text">{{ section.settings.empty_text | escape }}</p>
+      {%- endunless -%}
+      <a href="{{ continue_shopping_url }}" class="main-cart__empty-button">
+        {{ section.settings.empty_button_label | escape }}
+      </a>
+    </div>
+
+    <div class="main-cart__layout">
+      <cart-items class="main-cart__items-panel{% if cart == empty %} is-empty{% endif %}">
+        <div class="main-cart__notices">
+          {%- if section.settings.show_stock_status and cart != empty and cart_all_in_stock -%}
+            <p class="main-cart__stock-status">{{ section.settings.stock_status_label | escape }}</p>
+          {%- endif -%}
+
+          {%- if section.settings.show_added_notice and cart != empty -%}
+            {%- assign added_product_title = cart.items.last.product.title -%}
+            {%- assign added_message = section.settings.added_message_template | replace: '[product]', added_product_title -%}
+            <div class="main-cart__added-notice" data-added-notice>
+              <span class="main-cart__added-notice-icon svg-wrapper" aria-hidden="true">
+                {{- 'icon-checkmark.svg' | inline_asset_content -}}
+              </span>
+              <p class="main-cart__added-notice-text" data-added-notice-text>{{ added_message | escape }}</p>
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.show_shipping_banner and cart != empty -%}
+            <div class="main-cart__shipping-banner">
+              <p class="main-cart__shipping-banner-text" data-shipping-banner-text>
+                {{ section.settings.shipping_text_template | escape }}
+              </p>
+            </div>
+          {%- endif -%}
+        </div>
+
+        <form action="{{ routes.cart_url }}" method="post" id="cart">
+          <div class="main-cart__table" id="main-cart-items" data-id="{{ section.id }}" data-getfit-cart="true">
+            <div class="js-items-contents">
+              {%- if cart != empty -%}
+                <div class="main-cart__table-head">
+                  <p class="main-cart__table-head-label">{{ section.settings.heading_product | escape }}</p>
+                  <div class="main-cart__table-head-labels" aria-hidden="true">
+                    <span>{{ section.settings.heading_price | escape }}</span>
+                    <span>{{ section.settings.heading_quantity | escape }}</span>
+                    <span>{{ section.settings.heading_subtotal | escape }}</span>
+                  </div>
+                </div>
+
+                <hr class="main-cart__divider" aria-hidden="true">
+
+                <div class="main-cart__items">
+                  {%- for item in cart.items -%}
+                    {%- liquid
+                      assign delivery_text = item.product.metafields.custom.delivery_time.value | default: section.settings.default_delivery_text
+                      assign unit_label = item.product.metafields.custom.unit_label.value | default: section.settings.default_unit_label
+                      assign can_update_quantity = item.instructions.can_update_quantity | default: true
+                      assign can_remove = item.instructions.can_remove | default: true
+                    -%}
+
+                    <article
+                      class="main-cart__item"
+                      id="CartItem-{{ item.index | plus: 1 }}"
+                      data-product-title="{{ item.product.title | escape }}"
+                    >
+                      <div class="main-cart__item-details">
+                        <cart-remove-button
+                          id="Remove-{{ item.index | plus: 1 }}"
+                          data-index="{{ item.index | plus: 1 }}"
+                          class="main-cart__remove"
+                          {% if can_remove == false %}
+                            hidden
+                          {% endif %}
+                        >
+                          <a
+                            href="{{ item.url_to_remove }}"
+                            aria-label="{{ 'sections.cart.remove_title' | t: title: item.title | escape }}"
+                          >
+                            <span class="svg-wrapper">{{ 'icon-cart-remove.svg' | inline_asset_content }}</span>
+                          </a>
+                        </cart-remove-button>
+
+                        <div class="main-cart__media">
+                          {%- if item.image -%}
+                            <div class="main-cart__media-inner">
+                              <a href="{{ item.url }}" class="main-cart__image-link" tabindex="-1" aria-hidden="true">
+                                {{
+                                  item.image
+                                  | image_url: width: 300
+                                  | image_tag:
+                                    class: 'main-cart__image',
+                                    loading: 'lazy',
+                                    widths: '92, 184, 300',
+                                    sizes: '9.2rem',
+                                    alt: item.image.alt | escape
+                                }}
+                              </a>
+                              <button
+                                type="button"
+                                class="main-cart__zoom"
+                                data-image-zoom="{{ item.image | image_url: width: 1600 }}"
+                                aria-label="{{ 'products.modal.label' | t | default: 'Open image' | escape }}"
+                              >
+                                <span class="svg-wrapper">{{ 'icon-cart-zoom.svg' | inline_asset_content }}</span>
+                              </button>
+                            </div>
+                          {%- endif -%}
+                        </div>
+
+                        <div class="main-cart__info">
+                          <h2 class="main-cart__title">
+                            <a href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                          </h2>
+
+                          {%- unless delivery_text == blank -%}
+                            <p class="main-cart__meta">{{ delivery_text | escape }}</p>
+                          {%- endunless -%}
+
+                          {%- unless unit_label == blank -%}
+                            <p class="main-cart__meta">
+                              {{ section.settings.product_contains_prefix | escape }} {{ unit_label | escape }}
+                            </p>
+                          {%- endunless -%}
+
+                          {%- if item.product.has_only_default_variant == false -%}
+                            {%- for option in item.options_with_values -%}
+                              <p class="main-cart__meta">{{ option.name }}: {{ option.value }}</p>
+                            {%- endfor -%}
+                          {%- endif -%}
+
+                          {%- for property in item.properties -%}
+                            {%- assign property_first_char = property.first | slice: 0 -%}
+                            {%- if property.last != blank and property_first_char != '_' -%}
+                              <p class="main-cart__meta">{{ property.first }}: {{ property.last }}</p>
+                            {%- endif -%}
+                          {%- endfor -%}
+
+                          {%- if item.selling_plan_allocation != null -%}
+                            <p class="main-cart__meta">{{ item.selling_plan_allocation.selling_plan.name }}</p>
+                          {%- endif -%}
+                        </div>
+                      </div>
+
+                      <div class="main-cart__pricing">
+                        <div class="main-cart__price-wrap">
+                          <span class="main-cart__price-label">{{ section.settings.heading_price | escape }}</span>
+                          {%- if item.original_price != item.final_price -%}
+                            <span class="main-cart__price">
+                              <s>{{ item.original_price | money }}</s>
+                              {{ item.final_price | money }}
+                            </span>
+                          {%- else -%}
+                            <span class="main-cart__price">{{ item.original_price | money }}</span>
+                          {%- endif -%}
+                        </div>
+
+                        <div class="main-cart__quantity-wrap">
+                          <span class="main-cart__price-label">{{ section.settings.heading_quantity | escape }}</span>
+                          <quantity-input class="quantity main-cart__quantity">
+                            <button
+                              class="main-cart__quantity-button"
+                              name="minus"
+                              type="button"
+                              {% if can_update_quantity == false %}
+                                disabled
+                              {% endif %}
+                            >
+                              <span class="visually-hidden">
+                                {{- 'products.product.quantity.decrease' | t: product: item.product.title | escape -}}
+                              </span>
+                              <span class="svg-wrapper">{{ 'icon-minus.svg' | inline_asset_content }}</span>
+                            </button>
+                            <input
+                              class="main-cart__quantity-input"
+                              data-quantity-variant-id="{{ item.variant.id }}"
+                              type="number"
+                              name="updates[]"
+                              value="{{ item.quantity }}"
+                              data-cart-quantity="{{ cart | item_count_for_variant: item.variant.id }}"
+                              min="0"
+                              data-min="{{ item.variant.quantity_rule.min }}"
+                              {% if item.variant.quantity_rule.max != null %}
+                                max="{{ item.variant.quantity_rule.max }}"
+                              {% endif %}
+                              step="{{ item.variant.quantity_rule.increment }}"
+                              aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}"
+                              id="Quantity-{{ item.index | plus: 1 }}"
+                              data-index="{{ item.index | plus: 1 }}"
+                              {% if can_update_quantity == false %}
+                                disabled
+                              {% endif %}
+                            >
+                            <button
+                              class="main-cart__quantity-button"
+                              name="plus"
+                              type="button"
+                              {% if can_update_quantity == false %}
+                                disabled
+                              {% endif %}
+                            >
+                              <span class="visually-hidden">
+                                {{- 'products.product.quantity.increase' | t: product: item.product.title | escape -}}
+                              </span>
+                              <span class="svg-wrapper">{{ 'icon-plus.svg' | inline_asset_content }}</span>
+                            </button>
+                          </quantity-input>
+                          {%- render 'loading-spinner' -%}
+                        </div>
+
+                        <div class="main-cart__line-total-wrap">
+                          <span class="main-cart__line-total-label">{{ section.settings.heading_subtotal | escape }}</span>
+                          {%- if item.original_line_price != item.final_line_price -%}
+                            <span class="main-cart__line-total">
+                              <s>{{ item.original_line_price | money }}</s>
+                              {{ item.final_line_price | money }}
+                            </span>
+                          {%- else -%}
+                            <span class="main-cart__line-total">{{ item.original_line_price | money }}</span>
+                          {%- endif -%}
+                        </div>
+                      </div>
+
+                      <p class="main-cart__item-error" id="Line-item-error-{{ item.index | plus: 1 }}" role="alert">
+                        <small class="cart-item__error-text"></small>
+                      </p>
+                    </article>
+                  {%- endfor -%}
+                </div>
+
+                <hr class="main-cart__divider" aria-hidden="true">
+              {%- endif -%}
+            </div>
+          </div>
+
+          <p class="visually-hidden" id="cart-live-region-text" aria-live="polite" role="status"></p>
+          <p
+            class="visually-hidden"
+            id="shopping-cart-line-item-status"
+            aria-live="polite"
+            aria-hidden="true"
+            role="status"
+          >
+            {{ 'accessibility.loading' | t }}
+          </p>
+        </form>
+
+        {%- if cart != empty -%}
+          <a href="{{ continue_shopping_url }}" class="main-cart__continue">
+            <span class="main-cart__continue-content">
+              <span class="main-cart__continue-icon svg-wrapper" aria-hidden="true">
+                {{- 'icon-arrow-left.svg' | inline_asset_content -}}
+              </span>
+              <span class="main-cart__continue-label">{{ section.settings.continue_shopping_label | escape }}</span>
+            </span>
+          </a>
+        {%- endif -%}
+
+        {%- unless section.settings.guarantee_text == blank -%}
+          <div class="main-cart__guarantee">
+            <span class="main-cart__guarantee-icon svg-wrapper" aria-hidden="true">
+              {{- 'getfit-product-guarantee.svg' | inline_asset_content -}}
+            </span>
+            <span class="main-cart__guarantee-text">{{ section.settings.guarantee_text | escape }}</span>
+          </div>
+        {%- endunless -%}
+      </cart-items>
+
+      <aside
+        class="main-cart__summary-panel"
+        id="main-cart-footer"
+        data-id="{{ section.id }}"
+      >
+        <div class="js-summary-contents">
+          <div class="main-cart__summary">
+            <h2 class="main-cart__summary-title">{{ section.settings.summary_heading | escape }}</h2>
+
+            <div class="main-cart__summary-body">
+              <hr class="main-cart__divider" aria-hidden="true">
+
+              <div class="main-cart__summary-row">
+                <p class="main-cart__summary-label">{{ section.settings.subtotal_label | escape }}</p>
+                <p class="main-cart__summary-value" data-cart-subtotal>{{ cart.items_subtotal_price | money }}</p>
+              </div>
+
+              <div class="main-cart__summary-row">
+                <p class="main-cart__summary-label">{{ section.settings.shipping_label | escape }}</p>
+                <div class="main-cart__shipping-value">
+                  <p class="main-cart__summary-value">{{ shipping_label | escape }}</p>
+                  {%- if section.settings.show_shipping_calculator_link -%}
+                    <button type="button" class="main-cart__shipping-link" data-shipping-toggle>
+                      {{ section.settings.shipping_calculator_label | escape }}
+                    </button>
+                    <p class="main-cart__shipping-note" data-shipping-note hidden>
+                      {{ section.settings.shipping_calculator_text | escape }}
+                    </p>
+                  {%- endif -%}
+                </div>
+              </div>
+
+              {%- if cart.cart_level_discount_applications.size > 0 -%}
+                <ul class="main-cart__discounts" role="list" aria-label="{{ 'customer.order.discount' | t }}">
+                  {%- for discount in cart.cart_level_discount_applications -%}
+                    <li class="main-cart__discount">
+                      <span class="svg-wrapper">{{ 'icon-discount.svg' | inline_asset_content }}</span>
+                      {{ discount.title | escape }} (-{{ discount.total_allocated_amount | money }})
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+
+              <hr class="main-cart__divider" aria-hidden="true">
+
+              <div class="main-cart__summary-row">
+                <p class="main-cart__summary-label">{{ section.settings.total_label | escape }}</p>
+                <p class="main-cart__summary-value" data-cart-total>{{ cart.total_price | money }}</p>
+              </div>
+
+              {%- if section.settings.show_vat_line -%}
+                <div class="main-cart__summary-row">
+                  <p class="main-cart__summary-label">{{ section.settings.vat_label | escape }}</p>
+                  <p class="main-cart__summary-value" data-cart-vat>{{ vat_amount | money }}</p>
+                </div>
+              {%- endif -%}
+
+              <div class="main-cart__ctas">
+                <button
+                  type="submit"
+                  id="checkout"
+                  class="main-cart__checkout"
+                  name="checkout"
+                  form="cart"
+                  {% if cart == empty %}
+                    disabled
+                  {% endif %}
+                >
+                  {{ section.settings.checkout_label | escape }}
+                  <span class="main-cart__checkout-arrow svg-wrapper" aria-hidden="true">
+                    {{- 'icon-arrow.svg' | inline_asset_content -}}
+                  </span>
+                </button>
+
+                {%- if section.settings.show_express_checkout -%}
+                  <div class="main-cart__express-checkout">
+                    {%- if additional_checkout_buttons -%}
+                      <div class="main-cart__paypal-proxy{% if cart == empty %} main-cart__paypal-proxy--disabled{% endif %}">
+                        <div class="main-cart__paypal-proxy-visual" aria-hidden="true">
+                          <div class="main-cart__express-button main-cart__express-button--paypal">
+                            <span class="main-cart__express-button-logo">
+                              {{- 'icon-paypal.svg' | inline_asset_content -}}
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          class="main-cart__paypal-proxy-host cart__dynamic-checkout-buttons additional-checkout-buttons additional-checkout-buttons--vertical"
+                          data-paypal-host
+                        >
+                          {{ content_for_additional_checkout_buttons }}
+                        </div>
+                      </div>
+                    {%- else -%}
+                      <button type="submit" class="main-cart__express-button main-cart__express-button--paypal" name="checkout" form="cart">
+                        <span class="main-cart__express-button-logo" aria-hidden="true">
+                          {{- 'icon-paypal.svg' | inline_asset_content -}}
+                        </span>
+                      </button>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              </div>
+
+              {%- if section.settings.show_coupon -%}
+                <div class="main-cart__coupon">
+                  <p class="main-cart__coupon-heading">
+                    <span class="main-cart__coupon-icon svg-wrapper" aria-hidden="true">
+                      {{- 'icon-discount.svg' | inline_asset_content -}}
+                    </span>
+                    {{ section.settings.coupon_heading | escape }}
+                  </p>
+
+                  <form class="main-cart__coupon-form" data-coupon-form>
+                    <label class="visually-hidden" for="MainCartCoupon-{{ section.id }}">
+                      {{ section.settings.coupon_placeholder | escape }}
+                    </label>
+                    <input
+                      id="MainCartCoupon-{{ section.id }}"
+                      class="main-cart__coupon-input"
+                      type="text"
+                      name="discount"
+                      autocomplete="off"
+                      placeholder="{{ section.settings.coupon_placeholder | escape }}"
+                      data-coupon-input
+                    >
+                    <button type="submit" class="main-cart__coupon-apply">
+                      {{ section.settings.coupon_button_label | escape }}
+                    </button>
+                  </form>
+                  <p class="main-cart__coupon-message main-cart__coupon-message--error" data-coupon-message hidden></p>
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+
+          <div id="cart-errors"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main-cart>
+
+{% schema %}
+{
+  "name": "Main cart",
+  "tag": "section",
+  "class": "section-main-cart",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Notifications"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stock_status",
+      "label": "Show stock status",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "stock_status_label",
+      "label": "In stock label",
+      "default": "In stock"
+    },
+    {
+      "type": "color",
+      "id": "stock_status_color",
+      "label": "Stock status color",
+      "default": "#627D47"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_added_notice",
+      "label": "Show added-to-cart notice",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "added_message_template",
+      "label": "Added-to-cart message",
+      "default": "„[product]“ wurde deinem Warenkorb hinzugefügt.",
+      "info": "Use [product] as a placeholder for the product title."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shipping_banner",
+      "label": "Show shipping banner",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "shipping_text_template",
+      "label": "Shipping banner text",
+      "default": "Kostenlose Lieferung: Morgen – bei Bestellung innerhalb von [time].",
+      "info": "Use [time] as a placeholder for the countdown."
+    },
+    {
+      "type": "range",
+      "id": "shipping_cutoff_hour",
+      "min": 0,
+      "max": 23,
+      "step": 1,
+      "label": "Shipping cutoff hour (24h)",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "shipping_cutoff_minute",
+      "min": 0,
+      "max": 59,
+      "step": 1,
+      "label": "Shipping cutoff minute",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Cart table"
+    },
+    {
+      "type": "text",
+      "id": "heading_product",
+      "label": "Product column label",
+      "default": "PRODUKT"
+    },
+    {
+      "type": "text",
+      "id": "heading_price",
+      "label": "Price column label",
+      "default": "PREIS"
+    },
+    {
+      "type": "text",
+      "id": "heading_quantity",
+      "label": "Quantity column label",
+      "default": "MENGE"
+    },
+    {
+      "type": "text",
+      "id": "heading_subtotal",
+      "label": "Subtotal column label",
+      "default": "ZWISCHENSUMME"
+    },
+    {
+      "type": "text",
+      "id": "default_delivery_text",
+      "label": "Default delivery text",
+      "default": "Lieferzeit: 1 Werktag"
+    },
+    {
+      "type": "text",
+      "id": "default_unit_label",
+      "label": "Default unit label",
+      "default": "90 Kapseln"
+    },
+    {
+      "type": "text",
+      "id": "product_contains_prefix",
+      "label": "Product contains prefix",
+      "default": "Produkt enthält:"
+    },
+    {
+      "type": "text",
+      "id": "continue_shopping_label",
+      "label": "Continue shopping label",
+      "default": "Weiter einkaufen"
+    },
+    {
+      "type": "url",
+      "id": "continue_shopping_url",
+      "label": "Continue shopping link"
+    },
+    {
+      "type": "text",
+      "id": "guarantee_text",
+      "label": "Guarantee text",
+      "default": "30 Tage risikofrei testen oder Geld zurück"
+    },
+    {
+      "type": "header",
+      "content": "Order summary"
+    },
+    {
+      "type": "text",
+      "id": "summary_heading",
+      "label": "Summary heading",
+      "default": "WARENKORB-SUMME"
+    },
+    {
+      "type": "text",
+      "id": "subtotal_label",
+      "label": "Subtotal label",
+      "default": "Zwischensumme:"
+    },
+    {
+      "type": "text",
+      "id": "shipping_label",
+      "label": "Shipping row label",
+      "default": "Versand:"
+    },
+    {
+      "type": "text",
+      "id": "free_shipping_label",
+      "label": "Free shipping label",
+      "default": "Kostenloser Versand"
+    },
+    {
+      "type": "text",
+      "id": "paid_shipping_label",
+      "label": "Paid shipping label",
+      "default": "Wird an der Kasse berechnet"
+    },
+    {
+      "type": "number",
+      "id": "free_shipping_threshold",
+      "label": "Free shipping threshold",
+      "default": 0,
+      "info": "Cart total in store currency. Set 0 to always show free shipping."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shipping_calculator_link",
+      "label": "Show shipping calculator link",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "shipping_calculator_label",
+      "label": "Shipping calculator link label",
+      "default": "Versand berechnen"
+    },
+    {
+      "type": "text",
+      "id": "shipping_calculator_text",
+      "label": "Shipping calculator helper text",
+      "default": "Die genauen Versandkosten werden an der Kasse berechnet."
+    },
+    {
+      "type": "text",
+      "id": "total_label",
+      "label": "Total label",
+      "default": "Gesamt:"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vat_line",
+      "label": "Show VAT line",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "vat_rate",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "%",
+      "label": "VAT rate",
+      "default": 19
+    },
+    {
+      "type": "text",
+      "id": "vat_label",
+      "label": "VAT label",
+      "default": "inkl. MwSt.:"
+    },
+    {
+      "type": "text",
+      "id": "checkout_label",
+      "label": "Checkout button label",
+      "default": "ZUR KASSE"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_express_checkout",
+      "label": "Show express checkout buttons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_coupon",
+      "label": "Show coupon field",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "coupon_heading",
+      "label": "Coupon heading",
+      "default": "Gutschein"
+    },
+    {
+      "type": "text",
+      "id": "coupon_placeholder",
+      "label": "Coupon placeholder",
+      "default": "Gutscheincode eingeben"
+    },
+    {
+      "type": "text",
+      "id": "coupon_button_label",
+      "label": "Coupon button label",
+      "default": "Gutschein anwenden"
+    },
+    {
+      "type": "header",
+      "content": "Empty cart"
+    },
+    {
+      "type": "text",
+      "id": "empty_heading",
+      "label": "Empty cart heading",
+      "default": "Dein Warenkorb ist leer"
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Empty cart text",
+      "default": "Entdecke unsere Produkte und füge Artikel zu deinem Warenkorb hinzu."
+    },
+    {
+      "type": "text",
+      "id": "empty_button_label",
+      "label": "Empty cart button label",
+      "default": "Weiter einkaufen"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#DD3333"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#222222"
+    },
+    {
+      "type": "color",
+      "id": "muted_text_color",
+      "label": "Muted text",
+      "default": "#A69A9A"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border",
+      "default": "#404041"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "shipping_banner_background",
+      "label": "Shipping banner background",
+      "default": "#E8F7D5"
+    },
+    {
+      "type": "color",
+      "id": "shipping_banner_text_color",
+      "label": "Shipping banner text",
+      "default": "#264819"
+    },
+    {
+      "type": "color",
+      "id": "paypal_button_background",
+      "label": "PayPal button background",
+      "default": "#FFC43A"
+    },
+    {
+      "type": "color",
+      "id": "klarna_button_background",
+      "label": "Klarna button background",
+      "default": "#222222"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 80
+    }
+  ],
+  "presets": [
+    {
+      "name": "Main cart"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,1190 @@
+{{ 'section-positive-things-section.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign page_product = product
+  assign product = section.settings.product
+  if product == blank
+    assign product = page_product
+  endif
+
+  assign variant = product.selected_or_first_available_variant
+  assign product_form_id = 'positive-things-product-form-' | append: section.id
+  assign benefit_blocks = section.blocks | where: 'type', 'benefit_card'
+
+  assign check_against_inventory = true
+  assign quantity_rule_soldout = false
+  if variant != null
+    if variant.inventory_management != 'shopify' or variant.inventory_policy == 'continue'
+      assign check_against_inventory = false
+    endif
+    if variant.quantity_rule.min > variant.inventory_quantity and check_against_inventory
+      assign quantity_rule_soldout = true
+    endif
+  endif
+
+  assign product_available = true
+  if variant == null or variant.available == false or quantity_rule_soldout
+    assign product_available = false
+  endif
+
+  assign use_product_form = false
+  if product != blank and section.settings.enable_add_to_cart
+    assign use_product_form = true
+  endif
+
+  assign benefit_fallback_icons = 'positive-things-icon-satiety.png,positive-things-icon-metabolism.png,positive-things-icon-performance.png,positive-things-icon-routine.png' | split: ','
+-%}
+
+{%- style -%}
+  #PositiveThingsSection-{{ section.id }} {
+    --positive-things-accent: {{ section.settings.accent_color }};
+    --positive-things-background: {{ section.settings.background_color }};
+    --positive-things-heading-color: {{ section.settings.heading_color }};
+    --positive-things-heading-size-desktop: {{ section.settings.heading_size_desktop }}px;
+    --positive-things-heading-size-mobile: {{ section.settings.heading_size_mobile }}px;
+    --positive-things-heading-weight: {{ section.settings.heading_font_weight }};
+    --positive-things-heading-style: {{ section.settings.heading_font_style }};
+    --positive-things-heading-line-height: {{ section.settings.heading_line_height | divided_by: 100.0 }};
+    --positive-things-heading-letter-spacing: {{ section.settings.heading_letter_spacing | divided_by: 100.0 }}em;
+    --positive-things-heading-transform: {{ section.settings.heading_text_transform }};
+
+    --positive-things-description-color: {{ section.settings.description_color }};
+    --positive-things-description-size-desktop: {{ section.settings.description_size_desktop }}px;
+    --positive-things-description-size-mobile: {{ section.settings.description_size_mobile }}px;
+    --positive-things-description-weight: {{ section.settings.description_font_weight }};
+    --positive-things-description-style: {{ section.settings.description_font_style }};
+    --positive-things-description-line-height: {{ section.settings.description_line_height | divided_by: 100.0 }};
+    --positive-things-description-letter-spacing: {{ section.settings.description_letter_spacing | divided_by: 100.0 }}em;
+    --positive-things-description-transform: {{ section.settings.description_text_transform }};
+
+    --positive-things-pink-box-bg: {{ section.settings.pink_box_background }};
+    --positive-things-dark-box-bg: {{ section.settings.dark_box_background }};
+    --positive-things-benefit-card-bg: {{ section.settings.benefit_card_background }};
+    --positive-things-highlight-title-color: {{ section.settings.highlight_title_color }};
+    --positive-things-dark-box-text-color: {{ section.settings.dark_box_text_color }};
+
+    --positive-things-highlight-title-size-desktop: {{ section.settings.highlight_title_size_desktop }}px;
+    --positive-things-highlight-title-size-mobile: {{ section.settings.highlight_title_size_mobile }}px;
+    --positive-things-highlight-title-weight: {{ section.settings.highlight_title_font_weight }};
+    --positive-things-highlight-title-style: {{ section.settings.highlight_title_font_style }};
+    --positive-things-highlight-title-line-height: {{ section.settings.highlight_title_line_height | divided_by: 100.0 }};
+    --positive-things-highlight-title-letter-spacing: {{ section.settings.highlight_title_letter_spacing | divided_by: 100.0 }}em;
+    --positive-things-highlight-title-transform: {{ section.settings.highlight_title_text_transform }};
+
+    --positive-things-benefit-title-color: {{ section.settings.benefit_title_color }};
+    --positive-things-benefit-title-size-desktop: {{ section.settings.benefit_title_size_desktop }}px;
+    --positive-things-benefit-title-size-mobile: {{ section.settings.benefit_title_size_mobile }}px;
+    --positive-things-benefit-title-weight: {{ section.settings.benefit_title_font_weight }};
+    --positive-things-benefit-title-style: {{ section.settings.benefit_title_font_style }};
+    --positive-things-benefit-title-line-height: {{ section.settings.benefit_title_line_height | divided_by: 100.0 }};
+    --positive-things-benefit-title-letter-spacing: {{ section.settings.benefit_title_letter_spacing | divided_by: 100.0 }}em;
+    --positive-things-benefit-title-transform: {{ section.settings.benefit_title_text_transform }};
+
+    --positive-things-benefit-text-color: {{ section.settings.benefit_text_color }};
+    --positive-things-benefit-text-size-desktop: {{ section.settings.benefit_text_size_desktop }}px;
+    --positive-things-benefit-text-size-mobile: {{ section.settings.benefit_text_size_mobile }}px;
+    --positive-things-benefit-text-weight: {{ section.settings.benefit_text_font_weight }};
+    --positive-things-benefit-text-style: {{ section.settings.benefit_text_font_style }};
+    --positive-things-benefit-text-line-height: {{ section.settings.benefit_text_line_height | divided_by: 100.0 }};
+    --positive-things-benefit-text-letter-spacing: {{ section.settings.benefit_text_letter_spacing | divided_by: 100.0 }}em;
+    --positive-things-benefit-text-transform: {{ section.settings.benefit_text_text_transform }};
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- if use_product_form and product != blank -%}
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+<section
+  id="PositiveThingsSection-{{ section.id }}"
+  class="positive-things-section section-{{ section.id }}-padding{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+>
+  <div class="positive-things-section__inner page-width">
+    <div class="positive-things-section__stack">
+      {%- unless section.settings.heading_prefix == blank
+        and section.settings.heading_accent == blank
+        and section.settings.description == blank
+      -%}
+        <header class="positive-things-section__header">
+          {%- unless section.settings.heading_prefix == blank and section.settings.heading_accent == blank -%}
+            <h2 class="positive-things-section__heading">
+              {%- unless section.settings.heading_prefix == blank -%}
+                <span class="positive-things-section__preserve-breaks">{{ section.settings.heading_prefix | escape }}</span>
+              {%- endunless -%}
+              {%- if section.settings.heading_prefix != blank and section.settings.heading_accent != blank -%}
+                <span aria-hidden="true"> </span>
+              {%- endif -%}
+              {%- unless section.settings.heading_accent == blank -%}
+                <span class="positive-things-section__heading-accent positive-things-section__preserve-breaks">{{ section.settings.heading_accent | escape }}</span>
+              {%- endunless -%}
+            </h2>
+          {%- endunless -%}
+
+          {%- unless section.settings.description == blank -%}
+            <p class="positive-things-section__description positive-things-section__preserve-breaks">
+              {{- section.settings.description | escape -}}
+            </p>
+          {%- endunless -%}
+        </header>
+      {%- endunless -%}
+
+      <div class="positive-things-section__content">
+        <div class="positive-things-section__boxes">
+          <div class="positive-things-section__boxes-left">
+            {%- unless section.settings.highlight_top_title == blank and section.settings.highlight_top_icon == blank -%}
+              <div class="positive-things-section__highlight-box positive-things-section__highlight-box--pink">
+                {%- if section.settings.highlight_top_icon != blank -%}
+                  {{
+                    section.settings.highlight_top_icon
+                    | image_url: width: 100
+                    | image_tag:
+                      class: 'positive-things-section__highlight-icon',
+                      widths: '50, 100',
+                      sizes: '50px',
+                      loading: 'lazy',
+                      alt: ''
+                  }}
+                {%- else -%}
+                  <img
+                    class="positive-things-section__highlight-icon"
+                    src="{{ 'positive-things-icon-heart.png' | asset_url }}"
+                    alt=""
+                    width="50"
+                    height="50"
+                    loading="lazy"
+                  >
+                {%- endif -%}
+                {%- unless section.settings.highlight_top_title == blank -%}
+                  <p class="positive-things-section__highlight-title positive-things-section__preserve-breaks">
+                    {{- section.settings.highlight_top_title | escape -}}
+                  </p>
+                {%- endunless -%}
+              </div>
+            {%- endunless -%}
+
+            <div class="positive-things-section__image-box">
+              {%- if section.settings.left_image != blank -%}
+                {{
+                  section.settings.left_image
+                  | image_url: width: 900
+                  | image_tag:
+                    class: 'positive-things-section__image',
+                    widths: '400, 600, 800, 900',
+                    sizes: '(min-width: 990px) 28vw, 90vw',
+                    loading: 'lazy',
+                    alt: section.settings.left_image.alt | escape
+                }}
+              {%- else -%}
+                <img
+                  class="positive-things-section__image"
+                  src="{{ 'positive-things-image-gym.png' | asset_url }}"
+                  alt=""
+                  width="400"
+                  height="530"
+                  loading="lazy"
+                >
+              {%- endif -%}
+            </div>
+
+            {%- unless section.settings.highlight_bottom_title == blank and section.settings.highlight_bottom_icon == blank -%}
+              <div class="positive-things-section__highlight-box positive-things-section__highlight-box--pink">
+                {%- if section.settings.highlight_bottom_icon != blank -%}
+                  {{
+                    section.settings.highlight_bottom_icon
+                    | image_url: width: 100
+                    | image_tag:
+                      class: 'positive-things-section__highlight-icon',
+                      widths: '50, 100',
+                      sizes: '50px',
+                      loading: 'lazy',
+                      alt: ''
+                  }}
+                {%- else -%}
+                  <img
+                    class="positive-things-section__highlight-icon"
+                    src="{{ 'positive-things-icon-energy.png' | asset_url }}"
+                    alt=""
+                    width="50"
+                    height="50"
+                    loading="lazy"
+                  >
+                {%- endif -%}
+                {%- unless section.settings.highlight_bottom_title == blank -%}
+                  <p class="positive-things-section__highlight-title positive-things-section__preserve-breaks">
+                    {{- section.settings.highlight_bottom_title | escape -}}
+                  </p>
+                {%- endunless -%}
+              </div>
+            {%- endunless -%}
+          </div>
+
+          <div class="positive-things-section__boxes-right">
+            <div class="positive-things-section__image-box positive-things-section__image-box--running">
+              {%- if section.settings.right_image != blank -%}
+                {{
+                  section.settings.right_image
+                  | image_url: width: 700
+                  | image_tag:
+                    class: 'positive-things-section__image',
+                    widths: '300, 400, 600, 700',
+                    sizes: '(min-width: 990px) 22vw, 90vw',
+                    loading: 'lazy',
+                    alt: section.settings.right_image.alt | escape
+                }}
+              {%- else -%}
+                <img
+                  class="positive-things-section__image"
+                  src="{{ 'positive-things-image-running.png' | asset_url }}"
+                  alt=""
+                  width="314"
+                  height="530"
+                  loading="lazy"
+                >
+              {%- endif -%}
+            </div>
+
+            {%- unless section.settings.highlight_dark_title == blank and section.settings.highlight_dark_icon == blank -%}
+              <div class="positive-things-section__highlight-box positive-things-section__highlight-box--dark">
+                {%- if section.settings.highlight_dark_icon != blank -%}
+                  {{
+                    section.settings.highlight_dark_icon
+                    | image_url: width: 100
+                    | image_tag:
+                      class: 'positive-things-section__highlight-icon',
+                      widths: '50, 100',
+                      sizes: '50px',
+                      loading: 'lazy',
+                      alt: ''
+                  }}
+                {%- else -%}
+                  <img
+                    class="positive-things-section__highlight-icon"
+                    src="{{ 'positive-things-icon-safe.png' | asset_url }}"
+                    alt=""
+                    width="50"
+                    height="50"
+                    loading="lazy"
+                  >
+                {%- endif -%}
+                {%- unless section.settings.highlight_dark_title == blank -%}
+                  <p class="positive-things-section__highlight-title positive-things-section__preserve-breaks">
+                    {{- section.settings.highlight_dark_title | escape -}}
+                  </p>
+                {%- endunless -%}
+              </div>
+            {%- endunless -%}
+          </div>
+        </div>
+
+        {%- if benefit_blocks.size > 0 -%}
+          <div class="positive-things-section__cards">
+            {%- for block in benefit_blocks -%}
+              {%- liquid
+                assign fallback_index = forloop.index0 | modulo: 4
+                assign fallback_icon = benefit_fallback_icons[fallback_index]
+              -%}
+              {%- capture benefit_title_style -%}
+                {%- if block.settings.title_size_desktop > 0 -%}--positive-things-block-benefit-title-size-desktop: {{ block.settings.title_size_desktop }}px;{%- endif -%}
+                {%- if block.settings.title_size_mobile > 0 -%}--positive-things-block-benefit-title-size-mobile: {{ block.settings.title_size_mobile }}px;{%- endif -%}
+              {%- endcapture -%}
+              {%- capture benefit_text_style -%}
+                {%- if block.settings.text_size_desktop > 0 -%}--positive-things-block-benefit-text-size-desktop: {{ block.settings.text_size_desktop }}px;{%- endif -%}
+                {%- if block.settings.text_size_mobile > 0 -%}--positive-things-block-benefit-text-size-mobile: {{ block.settings.text_size_mobile }}px;{%- endif -%}
+              {%- endcapture -%}
+              <article class="positive-things-section__benefit-card" {{ block.shopify_attributes }}>
+                {%- if block.settings.icon != blank -%}
+                  {{
+                    block.settings.icon
+                    | image_url: width: 100
+                    | image_tag:
+                      class: 'positive-things-section__benefit-icon',
+                      widths: '50, 100',
+                      sizes: '50px',
+                      loading: 'lazy',
+                      alt: ''
+                  }}
+                {%- else -%}
+                  <img
+                    class="positive-things-section__benefit-icon"
+                    src="{{ fallback_icon | asset_url }}"
+                    alt=""
+                    width="50"
+                    height="50"
+                    loading="lazy"
+                  >
+                {%- endif -%}
+
+                <div class="positive-things-section__benefit-content">
+                  {%- unless block.settings.title == blank -%}
+                    <h3
+                      class="positive-things-section__benefit-title positive-things-section__preserve-breaks"
+                      {% if benefit_title_style != blank %}style="{{ benefit_title_style }}"{% endif %}
+                    >
+                      {{- block.settings.title | escape -}}
+                    </h3>
+                  {%- endunless -%}
+
+                  {%- unless block.settings.text == blank -%}
+                    <p
+                      class="positive-things-section__benefit-text positive-things-section__preserve-breaks"
+                      {% if benefit_text_style != blank %}style="{{ benefit_text_style }}"{% endif %}
+                    >
+                      {{- block.settings.text | escape -}}
+                    </p>
+                  {%- endunless -%}
+                </div>
+              </article>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_purchase_row and product != blank -%}
+        <div class="positive-things-section__footer">
+          {%- if use_product_form -%}
+            <product-form
+              class="positive-things-section__form product-form"
+              data-section-id="{{ section.id }}"
+              data-hide-errors="false"
+            >
+              <div class="product-form__error-message-wrapper" role="alert" hidden>
+                <span class="svg-wrapper">{{ 'icon-error.svg' | inline_asset_content }}</span>
+                <span class="product-form__error-message"></span>
+              </div>
+
+              {%- form 'product', product, id: product_form_id, class: 'positive-things-section__purchase-form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                <input
+                  type="hidden"
+                  name="id"
+                  value="{{ variant.id }}"
+                  class="product-variant-id"
+                  {% unless product_available %}disabled{% endunless %}
+                >
+
+                <div class="positive-things-section__purchase-row">
+                  {%- if section.settings.show_quantity -%}
+                    <quantity-input class="positive-things-section__quantity quantity">
+                      <button class="positive-things-section__quantity-button quantity__button" name="minus" type="button">
+                        <span class="visually-hidden">
+                          {{- 'products.product.quantity.decrease' | t: product: product.title | escape -}}
+                        </span>
+                        <span class="positive-things-section__quantity-minus" aria-hidden="true"></span>
+                      </button>
+                      <input
+                        class="quantity__input positive-things-section__quantity-input"
+                        type="number"
+                        name="quantity"
+                        value="{{ variant.quantity_rule.min | default: 1 }}"
+                        min="{{ variant.quantity_rule.min | default: 1 }}"
+                        {% if variant.quantity_rule.max != null %}
+                          max="{{ variant.quantity_rule.max }}"
+                        {% endif %}
+                        step="{{ variant.quantity_rule.increment | default: 1 }}"
+                        aria-label="{{ 'products.product.quantity.input_label' | t: product: product.title | escape }}"
+                      >
+                      <button class="positive-things-section__quantity-button quantity__button" name="plus" type="button">
+                        <span class="visually-hidden">
+                          {{- 'products.product.quantity.increase' | t: product: product.title | escape -}}
+                        </span>
+                        <span class="positive-things-section__quantity-plus" aria-hidden="true">+</span>
+                      </button>
+                    </quantity-input>
+                  {%- endif -%}
+
+                  <button
+                    type="button"
+                    name="add"
+                    data-add-to-cart
+                    class="positive-things-section__add-to-cart product-form__submit"
+                    {% unless product_available %}data-sold-out="true" aria-disabled="true"{% endunless %}
+                  >
+                    <span class="positive-things-section__add-to-cart-icon svg-wrapper">{{ 'icon-cart-bag.svg' | inline_asset_content }}</span>
+                    <span class="positive-things-section__add-to-cart-label">
+                      {%- if variant == null -%}
+                        {{ 'products.product.unavailable' | t }}
+                      {%- elsif variant.available == false or quantity_rule_soldout -%}
+                        {{ 'products.product.sold_out' | t }}
+                      {%- else -%}
+                        {{- section.settings.add_to_cart_label | escape -}}
+                      {%- endif -%}
+                    </span>
+                    {%- render 'loading-spinner' -%}
+                  </button>
+                </div>
+              {%- endform -%}
+            </product-form>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Positive things",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 4,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading",
+      "default": "Unterstützung für deinen "
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Heading accent",
+      "default": "aktiven Alltag",
+      "info": "Shown in the accent color."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Basierend auf echten Erfahrungen und sorgfältig ausgewählten Inhaltsstoffen.",
+      "info": "Press Enter to start a new line."
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Left column image"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_image",
+      "label": "Right column image"
+    },
+    {
+      "type": "header",
+      "content": "Highlight boxes"
+    },
+    {
+      "type": "image_picker",
+      "id": "highlight_top_icon",
+      "label": "Top box icon"
+    },
+    {
+      "type": "text",
+      "id": "highlight_top_title",
+      "label": "Top box title",
+      "default": "Wohlbefinden im Alltag"
+    },
+    {
+      "type": "image_picker",
+      "id": "highlight_bottom_icon",
+      "label": "Bottom left box icon"
+    },
+    {
+      "type": "text",
+      "id": "highlight_bottom_title",
+      "label": "Bottom left box title",
+      "default": "Energie den ganzen Tag"
+    },
+    {
+      "type": "image_picker",
+      "id": "highlight_dark_icon",
+      "label": "Dark box icon"
+    },
+    {
+      "type": "text",
+      "id": "highlight_dark_title",
+      "label": "Dark box title",
+      "default": "Sicher und geprüft"
+    },
+    {
+      "type": "header",
+      "content": "Add to cart"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_purchase_row",
+      "label": "Show purchase row",
+      "default": true
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "Optional. On product pages, the current product is used when this is empty."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_add_to_cart",
+      "label": "Enable add to cart",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quantity",
+      "label": "Show quantity selector",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "add_to_cart_label",
+      "label": "Add to cart label",
+      "default": "In den Warenkorb"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#dd3333"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "pink_box_background",
+      "label": "Pink box background",
+      "default": "#ffeaea"
+    },
+    {
+      "type": "color",
+      "id": "dark_box_background",
+      "label": "Dark box background",
+      "default": "#222222"
+    },
+    {
+      "type": "color",
+      "id": "dark_box_text_color",
+      "label": "Dark box text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "benefit_card_background",
+      "label": "Benefit card background",
+      "default": "#f8f8f8"
+    },
+    {
+      "type": "color",
+      "id": "highlight_title_color",
+      "label": "Pink box title color",
+      "default": "#dd3333"
+    },
+    {
+      "type": "header",
+      "content": "Heading style"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "min": 24,
+      "max": 72,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading size (desktop)",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 20,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading size (mobile)",
+      "default": 32
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Heading font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_style",
+      "label": "Heading font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "heading_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Heading line height",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Heading letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "heading_text_transform",
+      "label": "Heading text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Description style"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description color",
+      "default": "#4d4d4d"
+    },
+    {
+      "type": "range",
+      "id": "description_size_desktop",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Description size (desktop)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "description_size_mobile",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Description size (mobile)",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "description_font_weight",
+      "label": "Description font weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "description_font_style",
+      "label": "Description font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "description_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Description line height",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "description_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Description letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "description_text_transform",
+      "label": "Description text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Highlight box title style"
+    },
+    {
+      "type": "range",
+      "id": "highlight_title_size_desktop",
+      "min": 14,
+      "max": 36,
+      "step": 1,
+      "unit": "px",
+      "label": "Title size (desktop)",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "highlight_title_size_mobile",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Title size (mobile)",
+      "default": 20
+    },
+    {
+      "type": "select",
+      "id": "highlight_title_font_weight",
+      "label": "Title font weight",
+      "options": [
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
+      "id": "highlight_title_font_style",
+      "label": "Title font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "highlight_title_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Title line height",
+      "default": 140
+    },
+    {
+      "type": "range",
+      "id": "highlight_title_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Title letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "highlight_title_text_transform",
+      "label": "Title text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Benefit card title style"
+    },
+    {
+      "type": "color",
+      "id": "benefit_title_color",
+      "label": "Title color",
+      "default": "#222222"
+    },
+    {
+      "type": "range",
+      "id": "benefit_title_size_desktop",
+      "min": 14,
+      "max": 36,
+      "step": 1,
+      "unit": "px",
+      "label": "Title size (desktop)",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "benefit_title_size_mobile",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Title size (mobile)",
+      "default": 20
+    },
+    {
+      "type": "select",
+      "id": "benefit_title_font_weight",
+      "label": "Title font weight",
+      "options": [
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
+      "id": "benefit_title_font_style",
+      "label": "Title font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "benefit_title_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Title line height",
+      "default": 140
+    },
+    {
+      "type": "range",
+      "id": "benefit_title_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Title letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "benefit_title_text_transform",
+      "label": "Title text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Benefit card text style"
+    },
+    {
+      "type": "color",
+      "id": "benefit_text_color",
+      "label": "Text color",
+      "default": "#222222"
+    },
+    {
+      "type": "range",
+      "id": "benefit_text_size_desktop",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Text size (desktop)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "benefit_text_size_mobile",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Text size (mobile)",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "benefit_text_font_weight",
+      "label": "Text font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "select",
+      "id": "benefit_text_font_style",
+      "label": "Text font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "benefit_text_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Text line height",
+      "default": 140
+    },
+    {
+      "type": "range",
+      "id": "benefit_text_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Text letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "benefit_text_text_transform",
+      "label": "Text text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit_card",
+      "name": "Benefit card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Benefit title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Benefit description.",
+          "info": "Press Enter to start a new line."
+        },
+        {
+          "type": "header",
+          "content": "Title font size"
+        },
+        {
+          "type": "range",
+          "id": "title_size_desktop",
+          "min": 0,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "label": "Title size (desktop)",
+          "default": 0,
+          "info": "0 = use section default"
+        },
+        {
+          "type": "range",
+          "id": "title_size_mobile",
+          "min": 0,
+          "max": 28,
+          "step": 1,
+          "unit": "px",
+          "label": "Title size (mobile)",
+          "default": 0,
+          "info": "0 = use section default"
+        },
+        {
+          "type": "header",
+          "content": "Text font size"
+        },
+        {
+          "type": "range",
+          "id": "text_size_desktop",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "label": "Text size (desktop)",
+          "default": 0,
+          "info": "0 = use section default"
+        },
+        {
+          "type": "range",
+          "id": "text_size_mobile",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "label": "Text size (mobile)",
+          "default": 0,
+          "info": "0 = use section default"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Positive things",
+      "category": "Custom",
+      "settings": {
+        "heading_prefix": "Unterstützung für deinen ",
+        "heading_accent": "aktiven Alltag",
+        "description": "Basierend auf echten Erfahrungen und sorgfältig ausgewählten Inhaltsstoffen.",
+        "highlight_top_title": "Wohlbefinden im Alltag",
+        "highlight_bottom_title": "Energie den ganzen Tag",
+        "highlight_dark_title": "Sicher und geprüft",
+        "show_purchase_row": true,
+        "enable_add_to_cart": true,
+        "show_quantity": true,
+        "add_to_cart_label": "In den Warenkorb",
+        "accent_color": "#dd3333",
+        "background_color": "#ffffff",
+        "pink_box_background": "#ffeaea",
+        "dark_box_background": "#222222",
+        "dark_box_text_color": "#ffffff",
+        "benefit_card_background": "#f8f8f8",
+        "highlight_title_color": "#dd3333",
+        "heading_color": "#1a1a1a",
+        "heading_size_desktop": 56,
+        "heading_size_mobile": 32,
+        "heading_font_weight": "600",
+        "heading_line_height": 150,
+        "description_color": "#4d4d4d",
+        "description_size_desktop": 18,
+        "description_size_mobile": 16,
+        "description_font_weight": "400",
+        "description_line_height": 150,
+        "highlight_title_size_desktop": 24,
+        "highlight_title_size_mobile": 20,
+        "highlight_title_font_weight": "700",
+        "highlight_title_line_height": 140,
+        "benefit_title_color": "#222222",
+        "benefit_title_size_desktop": 24,
+        "benefit_title_size_mobile": 20,
+        "benefit_title_font_weight": "700",
+        "benefit_title_line_height": 140,
+        "benefit_text_color": "#222222",
+        "benefit_text_size_desktop": 18,
+        "benefit_text_size_mobile": 16,
+        "benefit_text_font_weight": "600",
+        "benefit_text_line_height": 140,
+        "padding_top": 40,
+        "padding_bottom": 80
+      },
+      "blocks": [
+        {
+          "type": "benefit_card",
+          "settings": {
+            "title": "Unterstützt dein Sättigungsgefühl",
+            "text": "Hilft dir dabei, bewusster mit deinem Essverhalten umzugehen."
+          }
+        },
+        {
+          "type": "benefit_card",
+          "settings": {
+            "title": "Unterstützt einen ausgeglichenen Stoffwechsel",
+            "text": "Die Inhaltsstoffe sind auf eine sinnvolle Ergänzung deiner täglichen Ernährung abgestimmt."
+          }
+        },
+        {
+          "type": "benefit_card",
+          "settings": {
+            "title": "Fördert deine tägliche Leistungsfähigkeit",
+            "text": "Unterstützt dich dabei, aktiv und fokussiert durch den Tag zu gehen."
+          }
+        },
+        {
+          "type": "benefit_card",
+          "settings": {
+            "title": "Hilft bei einer bewussten Routine",
+            "text": "Ideal für alle, die Struktur und Balance in ihren Alltag bringen möchten."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

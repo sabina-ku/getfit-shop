@@ -1,0 +1,24 @@
+{%- comment -%}
+  Delivery note box (design copied from Denta-M).
+  The text is filled by assets/cart-drawer-getfit.js (any element with data-delivery-countdown).
+
+  Accepts:
+  - modifier_class: {String} Optional extra class names
+{%- endcomment -%}
+
+{{ 'getfit-shared.css' | asset_url | stylesheet_tag }}
+
+<div class="getfit-delivery-box{% if modifier_class != blank %} {{ modifier_class }}{% endif %}">
+  <span class="getfit-delivery-box__logo">
+    <img
+      src="{{ 'getfit-product-shipping-partners.png' | asset_url }}"
+      alt="DHL"
+      width="822"
+      height="76"
+      loading="lazy"
+    >
+  </span>
+  <p class="getfit-delivery-box__text" data-delivery-countdown>
+    {%- render 'getfit-delivery-note-text' -%}
+  </p>
+</div>

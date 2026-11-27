@@ -1,0 +1,26 @@
+{{ 'section-main-404.css' | asset_url | stylesheet_tag }}
+
+<section class="main-404">
+  <div class="main-404__inner">
+    <div class="main-404__container">
+      <h1 class="main-404__title">
+        {{ 'templates.404.title' | t }}
+      </h1>
+
+      <div class="main-404__illustration">
+        <img
+          class="main-404__illustration-image"
+          src="{{ '404-drawing.png' | asset_url }}"
+          alt="{{ 'templates.404.image_alt' | t }}"
+          width="454"
+          height="147"
+          loading="eager"
+        >
+      </div>
+
+      <a href="{{ routes.root_url }}" class="main-404__button">
+        {{ 'templates.404.button' | t }}
+      </a>
+    </div>
+  </div>
+</section>

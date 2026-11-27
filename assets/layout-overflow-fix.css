@@ -1,0 +1,52 @@
+/* Prevent horizontal page scroll from decorative overflows and 100vw quirks */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body.gradient {
+  overflow-x: hidden;
+}
+
+#MainContent,
+.content-for-layout {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+.header-wrapper,
+.announcement-bar-section,
+.shopify-section {
+  max-width: 100%;
+}
+
+/* Sections with absolutely positioned media that bleeds outside its box */
+.detail-info-section,
+.additional-info-section,
+.why-section,
+.reviews-section__slider {
+  overflow-x: clip;
+}
+
+.detail-info-section__visual,
+.additional-info-section__product-wrap,
+.why-section__image-wrap {
+  overflow: hidden;
+}
+
+@media screen and (max-width: 989px) {
+  .pill-topics-section,
+  .pill-topics-section__visual,
+  .pill-topics-section__diagram {
+    overflow-x: clip;
+  }
+}
+
+.cards-features-section,
+.product-features-section,
+.contact-map-section,
+.faq-section {
+  overflow-x: clip;
+  max-width: 100%;
+}

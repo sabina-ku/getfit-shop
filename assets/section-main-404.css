@@ -1,0 +1,97 @@
+.main-404 {
+  --main-404-background: #fafafa;
+  --main-404-title-color: #222222;
+  --main-404-button-bg: #222222;
+  --main-404-button-color: #ffffff;
+  background: var(--main-404-background);
+}
+
+.main-404__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 1.5rem 8rem;
+}
+
+@media screen and (min-width: 750px) {
+  .main-404__inner {
+    padding: 9rem 1.5rem 13rem;
+  }
+}
+
+.main-404__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  width: 100%;
+  max-width: 133rem;
+}
+
+.main-404__title {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: 600;
+  font-size: 3.2rem;
+  line-height: 1;
+  text-align: center;
+  color: var(--main-404-title-color);
+}
+
+@media screen and (min-width: 750px) {
+  .main-404__title {
+    font-size: 4.8rem;
+  }
+}
+
+.main-404__illustration {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 45.4rem;
+}
+
+.main-404__illustration-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 45.4rem;
+  aspect-ratio: 454 / 147;
+  object-fit: contain;
+}
+
+.main-404__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 5rem;
+  padding: 0 3rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--main-404-button-bg);
+  color: var(--main-404-button-color);
+  font-family: var(--font-body-family);
+  font-style: var(--font-body-style);
+  font-weight: 500;
+  font-size: 1.6rem;
+  line-height: 3rem;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  box-shadow: none;
+}
+
+@media screen and (min-width: 750px) {
+  .main-404__button {
+    font-size: 1.8rem;
+  }
+}
+
+.main-404__button:hover,
+.main-404__button:focus-visible {
+  opacity: 0.85;
+  color: var(--main-404-button-color);
+}

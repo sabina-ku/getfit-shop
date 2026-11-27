@@ -1,0 +1,104 @@
+{%- comment -%}
+  Outputs the free-delivery note text using the 12:30 cutoff rules.
+  Matches assets/cart-drawer-getfit.js so the first paint has the correct date.
+{%- endcomment -%}
+{%- liquid
+  assign day_of_week = 'now' | date: '%w' | plus: 0
+  assign hour = 'now' | date: '%H' | plus: 0
+  assign minute = 'now' | date: '%M' | plus: 0
+  assign after_cutoff = false
+
+  if hour > 12
+    assign after_cutoff = true
+  elsif hour == 12 and minute >= 30
+    assign after_cutoff = true
+  endif
+
+  if day_of_week == 6 or day_of_week == 0 or day_of_week == 5 and after_cutoff
+    assign days_to_add = 2 | minus: day_of_week | plus: 7 | modulo: 7
+    if days_to_add == 0
+      assign days_to_add = 7
+    endif
+  elsif day_of_week >= 1 and day_of_week <= 5 and after_cutoff == false
+    assign days_to_add = 1
+  else
+    assign days_to_add = 2
+  endif
+
+  assign offset_seconds = days_to_add | times: 86400
+  assign delivery_ts = 'now' | date: '%s' | plus: offset_seconds
+  assign delivery_day = delivery_ts | date: '%d' | plus: 0
+  assign delivery_month_num = delivery_ts | date: '%m' | plus: 0
+
+  case delivery_month_num
+    when 1
+      assign delivery_month = 'Januar'
+    when 2
+      assign delivery_month = 'Februar'
+    when 3
+      assign delivery_month = 'März'
+    when 4
+      assign delivery_month = 'April'
+    when 5
+      assign delivery_month = 'Mai'
+    when 6
+      assign delivery_month = 'Juni'
+    when 7
+      assign delivery_month = 'Juli'
+    when 8
+      assign delivery_month = 'August'
+    when 9
+      assign delivery_month = 'September'
+    when 10
+      assign delivery_month = 'Oktober'
+    when 11
+      assign delivery_month = 'November'
+    when 12
+      assign delivery_month = 'Dezember'
+  endcase
+-%}
+
+{%- comment -%}
+  NEW (Denta-M style): weekday text instead of a date, cutoff 12:30.
+  The date calculation above (months etc.) is kept on purpose, so the old
+  "am 7. Oktober" text can be used again later.
+{%- endcomment -%}
+{%- liquid
+  assign minutes_now = hour | times: 60 | plus: minute
+  assign cutoff_minutes = 750
+  assign delivery_weekday = 'Morgen'
+  assign delivery_text = 'Wenn Sie jetzt bestellen'
+
+  if day_of_week == 6 or day_of_week == 0 or day_of_week == 5 and after_cutoff
+    assign delivery_weekday = 'Dienstag'
+  elsif after_cutoff == false
+    assign minutes_left = cutoff_minutes | minus: minutes_now
+    assign hours_left = minutes_left | divided_by: 60
+    assign mins_left = minutes_left | modulo: 60
+    assign delivery_text = 'Bei Bestellung innerhalb von ' | append: hours_left | append: ' Stunde(n) und ' | append: mins_left | append: ' Minuten'
+  else
+    assign plus_two_ts = 'now' | date: '%s' | plus: 172800
+    assign plus_two_weekday = plus_two_ts | date: '%w' | plus: 0
+    case plus_two_weekday
+      when 0
+        assign delivery_weekday = 'Sonntag'
+      when 1
+        assign delivery_weekday = 'Montag'
+      when 2
+        assign delivery_weekday = 'Dienstag'
+      when 3
+        assign delivery_weekday = 'Mittwoch'
+      when 4
+        assign delivery_weekday = 'Donnerstag'
+      when 5
+        assign delivery_weekday = 'Freitag'
+      when 6
+        assign delivery_weekday = 'Samstag'
+    endcase
+  endif
+-%}
+{%- comment -%}
+  OLD output, kept for later (date format):
+  Kostenlose Lieferung am {{ delivery_day }}. {{ delivery_month }} bei Bestellung heute
+{%- endcomment -%}
+<b>Kostenlose Lieferung: {{ delivery_weekday }}</b> - {{ delivery_text }}.

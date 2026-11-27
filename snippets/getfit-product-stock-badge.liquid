@@ -1,0 +1,29 @@
+{%- comment -%}
+  Renders the product stock status badge.
+
+  Accepts:
+  - section: {Object} Section object with stock badge settings
+  - stock_status: {String} 'low', 'in_stock', or 'out_of_stock'
+  - modifier_class: {String} Optional extra class names
+  - include_id: {Boolean} Whether to include the inventory id attribute
+{%- endcomment -%}
+
+{%- if stock_status != blank -%}
+  <p
+    class="getfit-product-section__stock-badge getfit-product-section__stock-badge--{{ stock_status }}{% if modifier_class != blank %} {{ modifier_class }}{% endif %}"
+    {% if include_id %}id="Inventory-{{ section.id }}"{% endif %}
+    role="status"
+  >
+    <span class="getfit-product-section__stock-badge-dot" aria-hidden="true"></span>
+    <span class="getfit-product-section__stock-badge-text">
+      {%- case stock_status -%}
+        {%- when 'low' -%}
+          {{- section.settings.stock_badge_low_text | escape -}}
+        {%- when 'in_stock' -%}
+          {{- section.settings.stock_badge_in_stock_text | escape -}}
+        {%- when 'out_of_stock' -%}
+          {{- section.settings.stock_badge_out_of_stock_text | escape -}}
+      {%- endcase -%}
+    </span>
+  </p>
+{%- endif -%}

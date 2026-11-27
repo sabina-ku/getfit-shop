@@ -1,0 +1,55 @@
+{%- comment -%}
+  Renders the product title and pricing.
+
+  Accepts:
+  - product: {Object} Product object
+  - section: {Object} Section object (for the price per kg settings)
+  - price: {Number} Current variant price
+  - compare_at_price: {Number} Compare at price
+  - unit_label: {String} Unit label text
+  - modifier_class: {String} Optional extra class names
+{%- endcomment -%}
+
+<div class="getfit-product-section__title-price{% if modifier_class != blank %} {{ modifier_class }}{% endif %}">
+  {%- liquid
+    assign title_line_one = product.title
+    assign title_line_two = blank
+
+    if product.title contains ' F-'
+      assign title_pieces = product.title | split: ' F-'
+      assign title_line_one = title_pieces[0]
+      assign title_line_two = 'F-' | append: title_pieces[1]
+    endif
+
+    assign base_price_current = section.settings.unit_price_current
+    assign base_price_compare = section.settings.unit_price_compare
+    assign base_price_unit = section.settings.unit_price_unit | default: 'kg'
+  -%}
+  <h1 class="getfit-product-section__title">
+    {%- if title_line_two != blank -%}
+      <span class="getfit-product-section__title-primary">{{ title_line_one | escape }}</span><span class="getfit-product-section__title-secondary"> {{ title_line_two | escape }}</span>
+    {%- else -%}
+      {{ product.title | escape }}
+    {%- endif -%}
+  </h1>
+  <div class="getfit-product-section__pricing" data-product-pricing>
+    <span class="getfit-product-section__price" data-price-current>
+      {{ price | money }}
+    </span>
+    {%- if compare_at_price > price or unit_label != blank -%}
+      <div class="getfit-product-section__pricing-meta">
+        {%- if compare_at_price > price -%}
+          <span class="getfit-product-section__compare-price" data-price-compare>
+            {{ compare_at_price | money }}
+          </span>
+        {%- endif -%}
+        {%- unless unit_label == blank -%}
+          <span class="getfit-product-section__unit-label">/ {{ unit_label | escape }}</span>
+        {%- endunless -%}
+      </div>
+    {%- endif -%}
+    {%- unless base_price_current == blank -%}
+      <p class="getfit-product-section__base-price">({%- unless base_price_compare == blank -%}<s>{{ base_price_compare | escape }}</s> {% endunless -%}<strong>{{ base_price_current | escape }}</strong> / {{ base_price_unit | escape }})</p>
+    {%- endunless -%}
+  </div>
+</div>

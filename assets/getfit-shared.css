@@ -1,0 +1,148 @@
+/* GetFit shared styles: delivery box (copied from Denta-M) and payment icons */
+
+.getfit-delivery-box {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1.4rem 1.6rem;
+  margin-top: 1rem;
+  margin-bottom: 1.4rem;
+  background-color: #f0f9f1;
+  border-radius: 0.8rem;
+}
+
+.getfit-delivery-box__logo {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: 7.2rem;
+  aspect-ratio: 3 / 1;
+  overflow: hidden;
+  border-radius: 0.4rem;
+  background-color: #ffcc00;
+}
+
+/* The DHL file has white space left and right, so it is cropped to the yellow logo.
+   The logo keeps its real proportions and is centered in the yellow box. */
+.getfit-delivery-box__logo img {
+  position: absolute;
+  top: 50%;
+  left: -68.78%;
+  width: 237.57%;
+  max-width: none;
+  height: auto;
+  transform: translateY(-50%);
+}
+
+.getfit-delivery-box__text {
+  flex: 1;
+  margin: 0;
+  color: #16851c;
+  font-size: 1.45rem;
+  line-height: 1.45;
+}
+
+.getfit-delivery-box__text b {
+  font-weight: 700;
+}
+
+@media screen and (max-width: 600px) {
+  .getfit-delivery-box {
+    gap: 1.2rem;
+    padding: 1.2rem 1.4rem;
+    border-radius: 1rem;
+  }
+
+  .getfit-delivery-box__logo {
+    width: 6.4rem;
+  }
+
+  .getfit-delivery-box__text {
+    font-size: 1.35rem;
+  }
+}
+
+/* Payment icons (Shopify's own icons, same as Denta-M) */
+.getfit-payment-icons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.getfit-payment-icons__item {
+  display: block;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+}
+
+.getfit-payment-icons__item svg {
+  display: block;
+  width: auto;
+  height: 2.6rem;
+}
+
+.getfit-payment-icons--compact .getfit-payment-icons__item svg {
+  height: 2.2rem;
+}
+
+@media screen and (max-width: 749px) {
+  .getfit-payment-icons__item svg {
+    height: 2.2rem;
+  }
+}
+
+/* Legal / text pages: more space between the text and the footer */
+main#MainContent .shopify-section:has(.main-page-title, .rte):last-of-type,
+main#MainContent > .shopify-section:last-child:has(.rte) {
+  padding-bottom: 8rem;
+}
+@media (max-width: 749px) {
+  main#MainContent .shopify-section:has(.main-page-title, .rte):last-of-type,
+  main#MainContent > .shopify-section:last-child:has(.rte) {
+    padding-bottom: 5rem;
+  }
+}
+
+/* Shopify policy pages (Terms, Shipping, Refund, Privacy...): space above footer */
+.shopify-policy__container {
+  padding-bottom: 8rem !important;
+}
+@media (max-width: 749px) {
+  .shopify-policy__container {
+    padding-bottom: 5rem !important;
+  }
+}
+
+/* Policy pages (Impressum, AGB, Datenschutz...) and text pages: wider text */
+.shopify-policy__container {
+  max-width: 120rem !important;
+  padding-left: 1.6rem !important;
+  padding-right: 1.6rem !important;
+}
+.page-width.page-width--narrow {
+  max-width: 120rem !important;
+}
+@media (min-width: 750px) {
+  .shopify-policy__container {
+    padding-left: 5rem !important;
+    padding-right: 5rem !important;
+  }
+}
+
+.contact-map-section__consent a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+
+.contact-map-section__consent a:hover {
+  color: #dd3333;
+}

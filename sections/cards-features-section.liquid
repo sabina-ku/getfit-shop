@@ -1,0 +1,428 @@
+{{ 'section-cards-features-section.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #CardsFeaturesSection-{{ section.id }} {
+    --cards-features-accent: {{ section.settings.accent_color }};
+    --cards-features-background: {{ section.settings.background_color }};
+    --cards-features-title-color: {{ section.settings.title_color }};
+    --cards-features-title-size-desktop: {{ section.settings.title_size_desktop }}px;
+    --cards-features-title-size-mobile: {{ section.settings.title_size_mobile }}px;
+    --cards-features-title-weight: {{ section.settings.title_font_weight }};
+    --cards-features-title-style: {{ section.settings.title_font_style }};
+    --cards-features-title-line-height: {{ section.settings.title_line_height | divided_by: 100.0 }};
+    --cards-features-title-letter-spacing: {{ section.settings.title_letter_spacing | divided_by: 100.0 }}em;
+    --cards-features-title-transform: {{ section.settings.title_text_transform }};
+
+    --cards-features-text-color: {{ section.settings.text_color }};
+    --cards-features-text-size-desktop: {{ section.settings.text_size_desktop }}px;
+    --cards-features-text-size-mobile: {{ section.settings.text_size_mobile }}px;
+    --cards-features-text-weight: {{ section.settings.text_font_weight }};
+    --cards-features-text-style: {{ section.settings.text_font_style }};
+    --cards-features-text-line-height: {{ section.settings.text_line_height | divided_by: 100.0 }};
+    --cards-features-text-letter-spacing: {{ section.settings.text_letter_spacing | divided_by: 100.0 }}em;
+    --cards-features-text-transform: {{ section.settings.text_text_transform }};
+
+    --cards-features-divider-color: {{ section.settings.divider_color }};
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  id="CardsFeaturesSection-{{ section.id }}"
+  class="cards-features-section section-{{ section.id }}-padding{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+>
+  <div class="cards-features-section__inner page-width">
+    {%- if section.blocks.size > 0 -%}
+      <div class="cards-features-section__content">
+        <div class="cards-features-section__grid">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign fallback_icons = 'cards-features-icon-payment.svg,cards-features-icon-shipping.svg,cards-features-icon-support.svg,cards-features-icon-guarantee.svg' | split: ','
+              assign fallback_index = forloop.index0 | modulo: 4
+              assign fallback_icon = fallback_icons[fallback_index]
+              assign is_highlighted = block.settings.highlight
+            -%}
+            <article
+              class="cards-features-section__card{% if is_highlighted %} cards-features-section__card--highlighted{% endif %}"
+              {{ block.shopify_attributes }}
+            >
+              <div class="cards-features-section__card-body">
+                <div class="cards-features-section__icon-wrap">
+                  {%- if block.settings.icon != blank -%}
+                    {{
+                      block.settings.icon
+                      | image_url: width: 80
+                      | image_tag:
+                        class: 'cards-features-section__icon',
+                        widths: '40, 80',
+                        sizes: '40px',
+                        loading: 'lazy',
+                        alt: ''
+                    }}
+                  {%- else -%}
+                    <img
+                      class="cards-features-section__icon"
+                      src="{{ fallback_icon | asset_url }}"
+                      alt=""
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                    >
+                  {%- endif -%}
+                </div>
+
+                <div class="cards-features-section__info">
+                  {%- unless block.settings.title == blank -%}
+                    <h3 class="cards-features-section__title cards-features-section__preserve-breaks">
+                      {{- block.settings.title | escape -}}
+                    </h3>
+                  {%- endunless -%}
+
+                  {%- unless block.settings.text == blank -%}
+                    <p class="cards-features-section__text cards-features-section__preserve-breaks">
+                      {{- block.settings.text | escape -}}
+                    </p>
+                  {%- endunless -%}
+                </div>
+              </div>
+            </article>
+          {%- endfor -%}
+        </div>
+
+        <div class="cards-features-section__progress" aria-hidden="true">
+          {%- for block in section.blocks -%}
+            <span
+              class="cards-features-section__progress-segment{% if block.settings.highlight %} cards-features-section__progress-segment--active{% endif %}"
+            ></span>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cards-features section",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 4,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Card title style"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#222222"
+    },
+    {
+      "type": "range",
+      "id": "title_size_desktop",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Title size (desktop)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "title_size_mobile",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Title size (mobile)",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "title_font_weight",
+      "label": "Title font weight",
+      "options": [
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
+      "id": "title_font_style",
+      "label": "Title font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "title_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Title line height",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "title_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Title letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "title_text_transform",
+      "label": "Title text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Card description style"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Description color",
+      "default": "#777777"
+    },
+    {
+      "type": "range",
+      "id": "text_size_desktop",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Description size (desktop)",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "text_size_mobile",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Description size (mobile)",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "text_font_weight",
+      "label": "Description font weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "text_font_style",
+      "label": "Description font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "text_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Description line height",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "text_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Description letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "text_text_transform",
+      "label": "Description text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#dd3333",
+      "info": "Used for highlighted icon backgrounds and accent dividers."
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider color",
+      "default": "#cccccc",
+      "info": "Used for card dividers on mobile."
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature_card",
+      "name": "Feature card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon",
+          "info": "Optional. Uses default icons when empty."
+        },
+        {
+          "type": "checkbox",
+          "id": "highlight",
+          "label": "Highlight card",
+          "default": false,
+          "info": "Shows a filled accent icon background and accent divider."
+        },
+        {
+          "type": "textarea",
+          "id": "title",
+          "label": "Title",
+          "default": "Feature title",
+          "info": "Press Enter to start a new line."
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Feature description",
+          "info": "Press Enter to start a new line."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cards-features section",
+      "category": "Custom",
+      "settings": {
+        "accent_color": "#dd3333",
+        "background_color": "#ffffff",
+        "title_color": "#222222",
+        "title_size_desktop": 18,
+        "title_size_mobile": 16,
+        "title_font_weight": "700",
+        "title_line_height": 150,
+        "text_color": "#777777",
+        "text_size_desktop": 16,
+        "text_size_mobile": 14,
+        "text_font_weight": "400",
+        "text_line_height": 150,
+        "divider_color": "#cccccc",
+        "padding_top": 60,
+        "padding_bottom": 60
+      },
+      "blocks": [
+        {
+          "type": "feature_card",
+          "settings": {
+            "highlight": true,
+            "title": "100 % sichere Zahlung",
+            "text": "Deine Daten sind geschützt."
+          }
+        },
+        {
+          "type": "feature_card",
+          "settings": {
+            "title": "Kostenloser Versand",
+            "text": "Gratis Lieferung bei qualifizierten Bestellungen."
+          }
+        },
+        {
+          "type": "feature_card",
+          "settings": {
+            "title": "Support rund um die Uhr",
+            "text": "Wir sind jederzeit für dich da."
+          }
+        },
+        {
+          "type": "feature_card",
+          "settings": {
+            "title": "Geld-zurück-Garantie",
+            "text": "30 Tage risikofrei testen."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

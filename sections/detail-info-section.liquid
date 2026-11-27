@@ -1,0 +1,637 @@
+{{ 'section-detail-info-section.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign card_blocks = section.blocks | where: 'type', 'info_card'
+  assign card_count = card_blocks.size
+-%}
+
+{%- style -%}
+  #DetailInfoSection-{{ section.id }} {
+    --detail-info-accent: {{ section.settings.accent_color }};
+    --detail-info-background: {{ section.settings.background_color }};
+    --detail-info-heading-color: {{ section.settings.heading_color }};
+    --detail-info-card-title-color: {{ section.settings.card_title_color }};
+    --detail-info-card-text-color: {{ section.settings.card_text_color }};
+    --detail-info-icon-bg: {{ section.settings.icon_background_color }};
+
+    --detail-info-heading-size-desktop: {{ section.settings.heading_size_desktop }}px;
+    --detail-info-heading-size-mobile: {{ section.settings.heading_size_mobile }}px;
+    --detail-info-heading-weight: {{ section.settings.heading_font_weight }};
+    --detail-info-heading-style: {{ section.settings.heading_font_style }};
+    --detail-info-heading-line-height: {{ section.settings.heading_line_height | divided_by: 100.0 }};
+    --detail-info-heading-letter-spacing: {{ section.settings.heading_letter_spacing | divided_by: 100.0 }}em;
+    --detail-info-heading-transform: {{ section.settings.heading_text_transform }};
+
+    --detail-info-card-title-size-desktop: {{ section.settings.card_title_size_desktop }}px;
+    --detail-info-card-title-size-mobile: {{ section.settings.card_title_size_mobile }}px;
+    --detail-info-card-title-weight: {{ section.settings.card_title_font_weight }};
+    --detail-info-card-title-style: {{ section.settings.card_title_font_style }};
+    --detail-info-card-title-line-height: {{ section.settings.card_title_line_height | divided_by: 100.0 }};
+    --detail-info-card-title-letter-spacing: {{ section.settings.card_title_letter_spacing | divided_by: 100.0 }}em;
+    --detail-info-card-title-transform: {{ section.settings.card_title_text_transform }};
+
+    --detail-info-card-text-size-desktop: {{ section.settings.card_text_size_desktop }}px;
+    --detail-info-card-text-size-mobile: {{ section.settings.card_text_size_mobile }}px;
+    --detail-info-card-text-weight: {{ section.settings.card_text_font_weight }};
+    --detail-info-card-text-style: {{ section.settings.card_text_font_style }};
+    --detail-info-card-text-line-height: {{ section.settings.card_text_line_height | divided_by: 100.0 }};
+    --detail-info-card-text-letter-spacing: {{ section.settings.card_text_letter_spacing | divided_by: 100.0 }}em;
+    --detail-info-card-text-transform: {{ section.settings.card_text_text_transform }};
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  id="DetailInfoSection-{{ section.id }}"
+  class="detail-info-section section-{{ section.id }}-padding{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+>
+  <div class="detail-info-section__inner page-width">
+    <div class="detail-info-section__stack">
+      {%- unless section.settings.heading_prefix == blank and section.settings.heading_accent == blank -%}
+        <header class="detail-info-section__header">
+          <h2 class="detail-info-section__heading">
+            {%- unless section.settings.heading_prefix == blank -%}
+              <span class="detail-info-section__preserve-breaks">{{ section.settings.heading_prefix | escape }}</span>
+            {%- endunless -%}
+            {%- if section.settings.heading_prefix != blank and section.settings.heading_accent != blank -%}
+              <span class="detail-info-section__heading-space" aria-hidden="true"> </span>
+            {%- endif -%}
+            {%- unless section.settings.heading_accent == blank -%}
+              <span class="detail-info-section__heading-accent detail-info-section__preserve-breaks">{{ section.settings.heading_accent | escape }}</span>
+            {%- endunless -%}
+          </h2>
+        </header>
+      {%- endunless -%}
+
+      <div class="detail-info-section__content">
+        {%- if card_count > 0 -%}
+          <div class="detail-info-section__cards">
+            <div class="detail-info-section__card-row">
+              {%- for block in card_blocks limit: 2 -%}
+                <article class="detail-info-section__card" {{ block.shopify_attributes }}>
+                  {%- render 'detail-info-card-icon', block: block, card_index: forloop.index0 -%}
+                  <div class="detail-info-section__card-body">
+                    {%- unless block.settings.title == blank -%}
+                      <h3 class="detail-info-section__card-title detail-info-section__preserve-breaks">
+                        {{- block.settings.title | escape -}}
+                      </h3>
+                    {%- endunless -%}
+                    {%- unless block.settings.text == blank -%}
+                      <p class="detail-info-section__card-text detail-info-section__preserve-breaks">
+                        {{- block.settings.text | escape -}}
+                      </p>
+                    {%- endunless -%}
+                  </div>
+                </article>
+              {%- endfor -%}
+            </div>
+
+            {%- if card_count > 2 -%}
+              <div class="detail-info-section__card-row">
+                {%- for block in card_blocks offset: 2 limit: 2 -%}
+                  {%- assign card_index = forloop.index0 | plus: 2 -%}
+                  <article class="detail-info-section__card" {{ block.shopify_attributes }}>
+                    {%- render 'detail-info-card-icon', block: block, card_index: card_index -%}
+                    <div class="detail-info-section__card-body">
+                      {%- unless block.settings.title == blank -%}
+                        <h3 class="detail-info-section__card-title detail-info-section__preserve-breaks">
+                          {{- block.settings.title | escape -}}
+                        </h3>
+                      {%- endunless -%}
+                      {%- unless block.settings.text == blank -%}
+                        <p class="detail-info-section__card-text detail-info-section__preserve-breaks">
+                          {{- block.settings.text | escape -}}
+                        </p>
+                      {%- endunless -%}
+                    </div>
+                  </article>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.product_image != blank or section.settings.show_product_image -%}
+          <div class="detail-info-section__visual" aria-hidden="true">
+            {%- if section.settings.show_pills -%}
+              <div class="detail-info-section__pill detail-info-section__pill--left">
+                {%- if section.settings.pill_image != blank -%}
+                  {{
+                    section.settings.pill_image
+                    | image_url: width: 300
+                    | image_tag: class: 'detail-info-section__pill-image', loading: 'lazy', alt: ''
+                  }}
+                {%- else -%}
+                  <img
+                    class="detail-info-section__pill-image"
+                    src="{{ 'detail-info-pill.png' | asset_url }}"
+                    alt=""
+                    width="128"
+                    height="160"
+                    loading="lazy"
+                  >
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+
+            <div class="detail-info-section__product-wrap">
+              {%- if section.settings.product_image != blank -%}
+                {{
+                  section.settings.product_image
+                  | image_url: width: 1200
+                  | image_tag:
+                    class: 'detail-info-section__product-image',
+                    widths: '400, 600, 800, 1000, 1200',
+                    sizes: '(min-width: 990px) 30vw, 70vw',
+                    loading: 'lazy',
+                    alt: section.settings.product_image.alt | escape
+                }}
+              {%- else -%}
+                <img
+                  class="detail-info-section__product-image"
+                  src="{{ 'detail-info-product.png' | asset_url }}"
+                  alt=""
+                  width="427"
+                  height="576"
+                  loading="lazy"
+                >
+              {%- endif -%}
+            </div>
+
+            {%- if section.settings.show_pills -%}
+              <div class="detail-info-section__pill detail-info-section__pill--right">
+                {%- if section.settings.pill_image != blank -%}
+                  {{
+                    section.settings.pill_image
+                    | image_url: width: 300
+                    | image_tag: class: 'detail-info-section__pill-image', loading: 'lazy', alt: ''
+                  }}
+                {%- else -%}
+                  <img
+                    class="detail-info-section__pill-image"
+                    src="{{ 'detail-info-pill.png' | asset_url }}"
+                    alt=""
+                    width="128"
+                    height="160"
+                    loading="lazy"
+                  >
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Detail info section",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 4,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "heading_prefix",
+      "label": "Heading text",
+      "default": "Balance für ",
+      "info": "Press Enter to start a new line."
+    },
+    {
+      "type": "textarea",
+      "id": "heading_accent",
+      "label": "Heading accent text",
+      "default": "deinen Alltag.",
+      "info": "Shown in the accent color. Press Enter to start a new line."
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#222222"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size (desktop)",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 20,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size (mobile)",
+      "default": 32
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Heading font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_style",
+      "label": "Heading font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "heading_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Heading line height",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Heading letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "heading_text_transform",
+      "label": "Heading text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Product image"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Product image",
+      "info": "Optional. Uses the default product image when empty."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_image",
+      "label": "Show product image",
+      "default": true,
+      "info": "Shows the default product image when no custom image is selected."
+    },
+    {
+      "type": "image_picker",
+      "id": "pill_image",
+      "label": "Pill image",
+      "info": "Optional. Uses the default pill image when empty."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pills",
+      "label": "Show floating pills",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Card style"
+    },
+    {
+      "type": "color",
+      "id": "card_title_color",
+      "label": "Card title color",
+      "default": "#dd3333"
+    },
+    {
+      "type": "range",
+      "id": "card_title_size_desktop",
+      "min": 16,
+      "max": 36,
+      "step": 1,
+      "unit": "px",
+      "label": "Card title size (desktop)",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "card_title_size_mobile",
+      "min": 16,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Card title size (mobile)",
+      "default": 20
+    },
+    {
+      "type": "select",
+      "id": "card_title_font_weight",
+      "label": "Card title font weight",
+      "options": [
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra-bold" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
+      "id": "card_title_font_style",
+      "label": "Card title font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "card_title_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Card title line height",
+      "default": 140
+    },
+    {
+      "type": "range",
+      "id": "card_title_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Card title letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "card_title_text_transform",
+      "label": "Card title text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Card text color",
+      "default": "#222222"
+    },
+    {
+      "type": "range",
+      "id": "card_text_size_desktop",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Card text size (desktop)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "card_text_size_mobile",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Card text size (mobile)",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "card_text_font_weight",
+      "label": "Card text font weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "select",
+      "id": "card_text_font_style",
+      "label": "Card text font style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "card_text_line_height",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "label": "Card text line height",
+      "default": 140
+    },
+    {
+      "type": "range",
+      "id": "card_text_letter_spacing",
+      "min": -10,
+      "max": 20,
+      "step": 1,
+      "unit": "em",
+      "label": "Card text letter spacing",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "card_text_text_transform",
+      "label": "Card text text transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "color",
+      "id": "icon_background_color",
+      "label": "Icon dark background color",
+      "default": "#222222",
+      "info": "Used when a card icon has the dark circle background enabled."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#dd3333",
+      "info": "Used for heading accent text, card borders, and card titles."
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 168
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 100
+    }
+  ],
+  "blocks": [
+    {
+      "type": "info_card",
+      "name": "Info card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon",
+          "info": "Optional. Uses a default icon based on card position when empty."
+        },
+        {
+          "type": "checkbox",
+          "id": "icon_dark_background",
+          "label": "Icon dark circle background",
+          "default": false
+        },
+        {
+          "type": "textarea",
+          "id": "title",
+          "label": "Title",
+          "default": "Card title",
+          "info": "Press Enter to start a new line."
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Card description",
+          "info": "Press Enter to start a new line."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Detail info section",
+      "category": "Custom",
+      "settings": {
+        "heading_prefix": "Balance für ",
+        "heading_accent": "deinen Alltag.",
+        "heading_color": "#222222",
+        "heading_size_desktop": 56,
+        "heading_size_mobile": 32,
+        "heading_font_weight": "600",
+        "heading_line_height": 150,
+        "accent_color": "#dd3333",
+        "background_color": "#ffffff",
+        "card_title_size_desktop": 24,
+        "card_title_size_mobile": 20,
+        "card_title_font_weight": "700",
+        "card_title_line_height": 140,
+        "card_text_size_desktop": 18,
+        "card_text_size_mobile": 16,
+        "card_text_font_weight": "600",
+        "card_text_line_height": 140,
+        "padding_top": 168,
+        "padding_bottom": 100
+      },
+      "blocks": [
+        {
+          "type": "info_card",
+          "settings": {
+            "title": "Mehr Energie im Alltag",
+            "text": "Unterstützt dich dabei, dich den ganzen Tag über aktiv und leistungsbereit zu fühlen."
+          }
+        },
+        {
+          "type": "info_card",
+          "settings": {
+            "title": "Schnell verfügbar",
+            "text": "Ideal für deine tägliche Routine – einfach und unkompliziert."
+          }
+        },
+        {
+          "type": "info_card",
+          "settings": {
+            "icon_dark_background": true,
+            "title": "Mentale Klarheit",
+            "text": "Für bessere Konzentration und einen klaren Kopf im Alltag."
+          }
+        },
+        {
+          "type": "info_card",
+          "settings": {
+            "title": "Ganzheitliches Wohlbefinden",
+            "text": "Unterstützt dein allgemeines körperliches und mentales Gleichgewicht."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
