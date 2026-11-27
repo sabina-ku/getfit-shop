@@ -107,6 +107,58 @@
         "padding_bottom": 0
       }
     },
+    "getfit_hero_split": {
+      "type": "getfit-hero-split",
+      "blocks": {
+        "benefit_1": {
+          "type": "benefit",
+          "settings": {
+            "title": "Hochwertige Inhaltsstoffe",
+            "text": "Ausgewählte Premium-Komponenten."
+          }
+        },
+        "benefit_2": {
+          "type": "benefit",
+          "settings": {
+            "title": "Sorgfältig geprüft",
+            "text": "Geprüfte Qualität nach Standards."
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "title": "Für den täglichen Gebrauch geeignet",
+            "text": "Ideal für deine tägliche Routine."
+          }
+        },
+        "benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "title": "Ohne unnötige Zusatzstoffe",
+            "text": "Ohne überflüssige Zusätze."
+          }
+        }
+      },
+      "block_order": [
+        "benefit_1",
+        "benefit_2",
+        "benefit_3",
+        "benefit_4"
+      ],
+      "settings": {
+        "show_stars": true,
+        "rating_text": "4,7 / 5 · 1562 Bewertungen",
+        "heading": "<p>Mehr Energie.</p><p>Mehr Fokus.</p><p>Mehr du.</p>",
+        "text": "<p>F-Komplex ist deine tägliche Unterstützung für mentale Klarheit, körperliche Vitalität und ein ausgeglichenes Wohlbefinden.</p>",
+        "button_label": "Jetzt kaufen",
+        "button_link": "shopify://products/getfit-fitness-f-komplex",
+        "image": "shopify://shop_images/F-KOMPLEX-Flasche-mit-Kapseln-und-grunen-Blattern.png",
+        "tag_title": "90 Kapseln",
+        "tag_text": "Made in Germany",
+        "accent_color": "#c8423b",
+        "image_bg_color": "#f0e2cd"
+      }
+    },
     "custom_liquid_V6Rkn7": {
       "type": "custom-liquid",
       "name": "t:sections.custom-liquid.presets.name",
@@ -1015,6 +1067,7 @@
   "order": [
     "ticker_section_KH3e9V",
     "custom_liquid_NiYftF",
+    "getfit_hero_split",
     "custom_liquid_V6Rkn7",
     "cards_features_section_nbFY7e",
     "custom_liquid_w4KqLR",
