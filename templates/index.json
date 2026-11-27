@@ -188,7 +188,7 @@
       "type": "custom-liquid",
       "name": "t:sections.custom-liquid.presets.name",
       "settings": {
-        "custom_liquid": "<center><a href=\"/products/getfit-fitness-f-komplex\" class=\"getfit-button\">\n  Jetzt entdecken\n  <span class=\"arrow\">→</span>\n</a>\n\n<style>\n  .getfit-button {\n    display: inline-flex;\n    align-items: center;\n    gap: 10px;\n    padding: 14px 28px;\n    background-color: #E33B32;\n    color: #FFFFFF;\n    font-size: 16px;\n    font-weight: 600;\n    text-decoration: none;\n    border-radius: 6px;\n    transition: all 0.2s ease;\n  }\n\n  .getfit-button:hover {\n    opacity: 0.9;\n  }\n\n  .getfit-button .arrow {\n    font-size: 18px;\n    transition: transform 0.2s ease;\n  }\n\n  .getfit-button:hover .arrow {\n    transform: translateX(4px);\n  }\n</style></center>",
+        "custom_liquid": "<center><a href=\"/products/getfit-fitness-f-komplex\" class=\"getfit-button\">\n  Jetzt kaufen\n  <span class=\"arrow\">→</span>\n</a>\n\n<style>\n  .getfit-button {\n    display: inline-flex;\n    align-items: center;\n    gap: 10px;\n    padding: 14px 28px;\n    background-color: #E33B32;\n    color: #FFFFFF;\n    font-size: 16px;\n    font-weight: 600;\n    text-decoration: none;\n    border-radius: 6px;\n    transition: all 0.2s ease;\n  }\n\n  .getfit-button:hover {\n    opacity: 0.9;\n  }\n\n  .getfit-button .arrow {\n    font-size: 18px;\n    transition: transform 0.2s ease;\n  }\n\n  .getfit-button:hover .arrow {\n    transform: translateX(4px);\n  }\n</style></center>",
         "color_scheme": "",
         "padding_top": 0,
         "padding_bottom": 36
@@ -208,7 +208,7 @@
       "type": "custom-liquid",
       "name": "t:sections.custom-liquid.presets.name",
       "settings": {
-        "custom_liquid": "<center><a href=\"/products/getfit-fitness-f-komplex\" class=\"getfit-button\">\n  Jetzt entdecken\n  <span class=\"arrow\">→</span>\n</a>\n\n<style>\n  .getfit-button {\n    display: inline-flex;\n    align-items: center;\n    gap: 10px;\n    padding: 14px 28px;\n    background-color: #E33B32;\n    color: #FFFFFF;\n    font-size: 16px;\n    font-weight: 600;\n    text-decoration: none;\n    border-radius: 6px;\n    transition: all 0.2s ease;\n  }\n\n  .getfit-button:hover {\n    opacity: 0.9;\n  }\n\n  .getfit-button .arrow {\n    font-size: 18px;\n    transition: transform 0.2s ease;\n  }\n\n  .getfit-button:hover .arrow {\n    transform: translateX(4px);\n  }\n</style></center>",
+        "custom_liquid": "<center><a href=\"/products/getfit-fitness-f-komplex\" class=\"getfit-button\">\n  Jetzt kaufen\n  <span class=\"arrow\">→</span>\n</a>\n\n<style>\n  .getfit-button {\n    display: inline-flex;\n    align-items: center;\n    gap: 10px;\n    padding: 14px 28px;\n    background-color: #E33B32;\n    color: #FFFFFF;\n    font-size: 16px;\n    font-weight: 600;\n    text-decoration: none;\n    border-radius: 6px;\n    transition: all 0.2s ease;\n  }\n\n  .getfit-button:hover {\n    opacity: 0.9;\n  }\n\n  .getfit-button .arrow {\n    font-size: 18px;\n    transition: transform 0.2s ease;\n  }\n\n  .getfit-button:hover .arrow {\n    transform: translateX(4px);\n  }\n</style></center>",
         "color_scheme": "",
         "padding_top": 0,
         "padding_bottom": 0
@@ -314,7 +314,7 @@
       "disabled": true,
       "name": "t:sections.custom-liquid.presets.name",
       "settings": {
-        "custom_liquid": "<center><a href=\"/products/getfit-fitness-f-komplex\" class=\"getfit-button\">\n  Jetzt entdecken\n  <span class=\"arrow\">→</span>\n</a>\n\n<style>\n  .getfit-button {\n    display: inline-flex;\n    align-items: center;\n    gap: 10px;\n    padding: 14px 28px;\n    background-color: #E33B32;\n    color: #FFFFFF;\n    font-size: 16px;\n    font-weight: 600;\n    text-decoration: none;\n    border-radius: 6px;\n    transition: all 0.2s ease;\n  }\n\n  .getfit-button:hover {\n    opacity: 0.9;\n  }\n\n  .getfit-button .arrow {\n    font-size: 18px;\n    transition: transform 0.2s ease;\n  }\n\n  .getfit-button:hover .arrow {\n    transform: translateX(4px);\n  }\n</style></center>",
+        "custom_liquid": "<center><a href=\"/products/getfit-fitness-f-komplex\" class=\"getfit-button\">\n  Jetzt kaufen\n  <span class=\"arrow\">→</span>\n</a>\n\n<style>\n  .getfit-button {\n    display: inline-flex;\n    align-items: center;\n    gap: 10px;\n    padding: 14px 28px;\n    background-color: #E33B32;\n    color: #FFFFFF;\n    font-size: 16px;\n    font-weight: 600;\n    text-decoration: none;\n    border-radius: 6px;\n    transition: all 0.2s ease;\n  }\n\n  .getfit-button:hover {\n    opacity: 0.9;\n  }\n\n  .getfit-button .arrow {\n    font-size: 18px;\n    transition: transform 0.2s ease;\n  }\n\n  .getfit-button:hover .arrow {\n    transform: translateX(4px);\n  }\n</style></center>",
         "color_scheme": "",
         "padding_top": 0,
         "padding_bottom": 36
