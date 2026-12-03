@@ -31,7 +31,7 @@
         "summary_heading": "WARENKORB-SUMME",
         "subtotal_label": "Zwischensumme:",
         "shipping_label": "Versand:",
-        "free_shipping_label": "Kostenloser Versand",
+        "free_shipping_label": "Kostenloser Versand in Deutschland",
         "paid_shipping_label": "Wird an der Kasse berechnet",
         "free_shipping_threshold": 0,
         "show_shipping_calculator_link": true,

@@ -146,7 +146,7 @@
           "show_payment_icons": true,
           "payment_icons_image": "shopify://shop_images/zahlung-icons.webp",
           "guarantee_text": "30 Tage risikofrei testen oder Geld zurück",
-          "free_shipping_text": "Kostenloser Versand"
+          "free_shipping_text": "Kostenloser Versand in Deutschland"
         }
       },
       "main-password-header": {
