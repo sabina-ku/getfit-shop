@@ -5,6 +5,9 @@
 
 {%- liquid
   assign sid = section.id
+  assign hero_review_product = all_products['getfit-fitness-f-komplex']
+  assign hero_review_count = hero_review_product.metafields.reviews.rating_count.value | default: 0 | plus: 0
+  assign hero_review_rating = hero_review_product.metafields.reviews.rating.value.rating
   assign benefits = section.blocks | where: 'type', 'benefit'
 -%}
 
@@ -181,10 +184,10 @@
 <section id="ghs-{{ sid }}" class="ghs">
   <div class="ghs-split">
     <div class="ghs-copy">
-      {%- if section.settings.rating_text != blank -%}
+      {%- if hero_review_count > 0 and hero_review_rating != blank -%}
         <p class="ghs-rating">
           {%- if section.settings.show_stars -%}<span class="ghs-stars" aria-hidden="true">★★★★★</span>{%- endif -%}
-          <span>{{ section.settings.rating_text | escape }}</span>
+          <span>{{ hero_review_rating | round: 1 | replace: '.', ',' }} / 5 · {{ hero_review_count }} Bewertungen</span>
         </p>
       {%- endif -%}
 
