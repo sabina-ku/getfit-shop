@@ -88,7 +88,7 @@
           {%- if section.settings.show_added_notice and cart != empty -%}
             {%- assign added_product_title = cart.items.last.product.title -%}
             {%- assign added_message = section.settings.added_message_template | replace: '[product]', added_product_title -%}
-            <div class="main-cart__added-notice" data-added-notice>
+            <div class="main-cart__added-notice" data-added-notice style="display:none"><script>if(document.referrer.indexOf('/products/')>-1){document.currentScript.parentElement.style.display='';}</script>
               <span class="main-cart__added-notice-icon svg-wrapper" aria-hidden="true">
                 {{- 'icon-checkmark.svg' | inline_asset_content -}}
               </span>
