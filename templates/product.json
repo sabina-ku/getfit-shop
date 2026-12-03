@@ -185,7 +185,7 @@
           "settings": {
             "title": "1 Stück (90 Kapseln)",
             "price_prefix": "für",
-            "price_label": "39€",
+            "price_label": "39,00 €",
             "compare_price_label": "",
             "quantity": 1,
             "discount_percent": "",
@@ -202,8 +202,8 @@
           "settings": {
             "title": "2 Stück (180 Kapseln)",
             "price_prefix": "für",
-            "price_label": "66,3€",
-            "compare_price_label": "78€",
+            "price_label": "66,30 €",
+            "compare_price_label": "78,00 €",
             "quantity": 2,
             "discount_percent": "-15%",
             "discount_label": "SPAREN",
@@ -218,8 +218,8 @@
           "settings": {
             "title": "3 Stück (270 Kapseln)",
             "price_prefix": "für",
-            "price_label": "93,6€",
-            "compare_price_label": "117€",
+            "price_label": "93,60 €",
+            "compare_price_label": "117,00 €",
             "quantity": 3,
             "discount_percent": "-20%",
             "discount_label": "SPAREN",
@@ -234,7 +234,7 @@
           "settings": {
             "title": "Ab 4 Stück",
             "price_prefix": "für",
-            "price_label": "25€ pro Stück!",
+            "price_label": "25,00 € pro Stück!",
             "compare_price_label": "",
             "quantity": 4,
             "discount_percent": "-35.9%",
