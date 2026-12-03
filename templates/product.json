@@ -205,7 +205,7 @@
             "price_label": "66,30 €",
             "compare_price_label": "78,00 €",
             "quantity": 2,
-            "discount_percent": "-15%",
+            "discount_percent": "-15 %",
             "discount_label": "SPAREN",
             "discount_style": "dark",
             "is_recommended": false,
