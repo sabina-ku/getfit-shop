@@ -15,7 +15,7 @@
         "show_added_notice": true,
         "added_message_template": "„[product]“ wurde deinem Warenkorb hinzugefügt.",
         "show_shipping_banner": true,
-        "shipping_text_template": "Kostenlose Lieferung: Morgen – bei Bestellung innerhalb von 1 Stunde und 31 Minuten.",
+        "shipping_text_template": "Kostenlose Lieferung in DE: Morgen – bei Bestellung innerhalb von 1 Stunde und 31 Minuten.",
         "shipping_cutoff_hour": 14,
         "shipping_cutoff_minute": 0,
         "heading_product": "PRODUKT",
