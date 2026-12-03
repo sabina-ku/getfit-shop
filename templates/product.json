@@ -141,7 +141,7 @@
         "spec_category": {
           "type": "spec_attribute",
           "settings": {
-            "value": "3 Monate",
+            "value": "30 Tage",
             "is_highlighted": false
           }
         },
