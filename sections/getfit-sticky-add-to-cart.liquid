@@ -79,8 +79,10 @@
       <div class="getfit-sticky-atc__meta">
         <p class="getfit-sticky-atc__title">{{ product.title }}</p>
 
-        {%- if section.settings.rating_text != blank -%}
-          <p class="getfit-sticky-atc__rating">{{ section.settings.rating_text }}</p>
+        {%- assign sticky_review_count = product.metafields.reviews.rating_count.value | default: 0 | plus: 0 -%}
+        {%- assign sticky_review_rating = product.metafields.reviews.rating.value.rating -%}
+        {%- if sticky_review_count > 0 and sticky_review_rating != blank -%}
+          <p class="getfit-sticky-atc__rating">{{ sticky_review_rating | round: 1 | replace: '.', ',' }} / 5 · {{ sticky_review_count }} Bewertungen</p>
         {%- endif -%}
       </div>
 
