@@ -7,10 +7,6 @@
 
 {%- liquid
   assign free_shipping_threshold_cents = section.settings.free_shipping_threshold | times: 100
-  assign vat_rate = section.settings.vat_rate | default: 19
-  assign vat_multiplier = 100 | plus: vat_rate
-  assign net_total = cart.total_price | times: 100 | divided_by: vat_multiplier
-  assign vat_amount = cart.total_price | minus: net_total
 
   if cart.total_price >= free_shipping_threshold_cents or free_shipping_threshold_cents == 0
     assign shipping_label = section.settings.free_shipping_label
@@ -390,10 +386,9 @@
                 <p class="main-cart__summary-value" data-cart-total>{{ cart.total_price | money }}</p>
               </div>
 
-              {%- if section.settings.show_vat_line -%}
+              {%- if section.settings.show_vat_line and cart.taxes_included -%}
                 <div class="main-cart__summary-row">
-                  <p class="main-cart__summary-label">{{ section.settings.vat_label | escape }}</p>
-                  <p class="main-cart__summary-value" data-cart-vat>{{ vat_amount | money }}</p>
+                  <p class="main-cart__summary-label">Inkl. MwSt. Die enthaltene Steuer wird im Checkout ausgewiesen.</p>
                 </div>
               {%- endif -%}
 
@@ -533,7 +528,7 @@
       "type": "text",
       "id": "shipping_text_template",
       "label": "Shipping banner text",
-      "default": "Kostenlose Lieferung in DE: Morgen – bei Bestellung innerhalb von [time].",
+      "default": "Kostenloser Versand innerhalb Deutschlands. Lieferzeiten und weitere Versandkosten siehe Versandbedingungen.",
       "info": "Use [time] as a placeholder for the countdown."
     },
     {
