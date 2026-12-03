@@ -9,9 +9,9 @@
 {%- endcomment -%}
 
 {%- if section.settings.show_breadcrumb or section.settings.show_rating or stock_status != blank -%}
-  <div class="getfit-product-section__mobile-intro">
+  <style>@media screen and (max-width: 749px){.getfit-product-section__gallery-main{max-width:58%;margin-left:auto;margin-right:auto}}</style><div class="getfit-product-section__mobile-intro">
     {%- if section.settings.show_breadcrumb or section.settings.show_rating -%}
-      <div class="getfit-product-section__mobile-intro-meta">
+      <style>@media screen and (max-width: 749px){.getfit-product-section__gallery-main{max-width:58%;margin-left:auto;margin-right:auto}}</style><div class="getfit-product-section__mobile-intro-meta">
         {%- if section.settings.show_breadcrumb -%}
           <nav class="getfit-product-section__breadcrumb" aria-label="Breadcrumb">
             <a href="{{ routes.root_url }}">{{ section.settings.breadcrumb_home_label | escape }}</a>
