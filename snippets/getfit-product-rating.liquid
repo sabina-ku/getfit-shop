@@ -2,14 +2,19 @@
   Renders the product rating summary.
 
   Accepts:
+  - product: {Object} Product with Judge.me review metafields
   - section: {Object} Section object with rating settings
   - modifier_class: {String} Optional extra class names
   - layout: {String} 'inline' (default) or 'stacked'
 {%- endcomment -%}
 
-{%- if section.settings.show_rating -%}
+{%- liquid
+  assign rating_value = product.metafields.reviews.rating.value.rating
+  assign review_count = product.metafields.reviews.rating_count.value | default: 0 | plus: 0
+-%}
+{%- if section.settings.show_rating and rating_value != blank and review_count > 0 -%}
   {%- liquid
-    assign rating_value = section.settings.rating_value
+    assign rating_value = rating_value | round: 1
     assign rating_parts = rating_value | split: '.'
     assign rating_whole = rating_parts[0] | plus: 0
     assign rating_fraction = 0
@@ -54,17 +59,17 @@
           class="getfit-product-section__rating-link"
           data-reviews-link
         >
-          <span class="getfit-product-section__rating-value">{{ rating_value }} / 5.0</span>
+          <span class="getfit-product-section__rating-value">{{ rating_value | replace: '.', ',' }} / 5</span>
           <span class="getfit-product-section__rating-dot" aria-hidden="true"></span>
           <span class="getfit-product-section__rating-count">
-            {{ section.settings.review_count }} {{ section.settings.review_count_label | escape }}
+            {{ review_count }} {{ section.settings.review_count_label | escape }}
           </span>
         </a>
       {%- else -%}
-        <p class="getfit-product-section__rating-value">{{ rating_value }} / 5.0</p>
+        <p class="getfit-product-section__rating-value">{{ rating_value | replace: '.', ',' }} / 5</p>
         <span class="getfit-product-section__rating-dot" aria-hidden="true"></span>
         <p class="getfit-product-section__rating-count">
-          {{ section.settings.review_count }} {{ section.settings.review_count_label | escape }}
+          {{ review_count }} {{ section.settings.review_count_label | escape }}
         </p>
       {%- endif -%}
     </div>
