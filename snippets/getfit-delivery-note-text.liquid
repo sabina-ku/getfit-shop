@@ -101,4 +101,4 @@
   OLD output, kept for later (date format):
   Kostenlose Lieferung am {{ delivery_day }}. {{ delivery_month }} bei Bestellung heute
 {%- endcomment -%}
-<b>Kostenlose Lieferung in DE: {{ delivery_weekday }}</b> - {{ delivery_text }}.
+{%- if mode == 'short' -%}Lieferung: {{ delivery_weekday }}{%- else -%}<b>Kostenlose Lieferung in DE: {{ delivery_weekday }}</b> - {{ delivery_text }}.{%- endif -%}
