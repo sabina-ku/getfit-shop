@@ -57,7 +57,7 @@
       </div>
     {%- endif -%}
     {%- if net_weight_grams > 0 -%}
-      <p class="getfit-product-section__base-price"><strong>{{ price_per_100g | money }}</strong> / 100 g <span>(Grundpreis: {{ price_per_kg | money }} / kg)</span></p>
+      <p class="getfit-product-section__base-price"><strong>{{ price_per_100g | money }}</strong> / 100 g <span style="display:none">(Grundpreis: {{ price_per_kg | money }} / kg)</span></p>
     {%- endif -%}
   </div>
 </div>
