@@ -145,6 +145,7 @@
         "benefit_3",
         "benefit_4"
       ],
+      "disabled": true,
       "settings": {
         "show_stars": true,
         "rating_text": "4,7 / 5 · 1562 Bewertungen",
