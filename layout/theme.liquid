@@ -380,5 +380,5 @@
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
       <script src="{{ 'cart-drawer-getfit.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
-  </body>
+  <script>(function(){var MAX=8,of=window.fetch.bind(window);function err(){return new Response(JSON.stringify({status:422,message:'Maximal '+MAX+' Dosen pro Bestellung.',description:'Maximal '+MAX+' Dosen pro Bestellung.'}),{status:422,headers:{'Content-Type':'application/json'}});}window.fetch=function(u,o){var url=typeof u==='string'?u:(u&&u.url)||'';if(!/\/cart\/add/.test(url)||!o||!o.body){return of(u,o);}return of('/cart.js').then(function(r){return r.json();}).then(function(c){var left=Math.max(0,MAX-c.item_count);var b=o.body;if(b instanceof FormData){var q=parseInt(b.get('quantity')||'1',10);if(left===0){return err();}if(q>left){b.set('quantity',String(left));}}else if(typeof b==='string'){try{var j=JSON.parse(b);var items=j.items||[j];var total=0;items.forEach(function(it){var q=parseInt(it.quantity||1,10);var n=Math.min(q,Math.max(0,left-total));it.quantity=n;total+=n;});if(total===0){return err();}o.body=JSON.stringify(j);}catch(e){}}return of(u,o);});};})();</script></body>
 </html>
