@@ -127,7 +127,7 @@
         "spec_weight": {
           "type": "spec_attribute",
           "settings": {
-            "value": "39.3 g",
+            "value": "39,3 g",
             "is_highlighted": true
           }
         },
