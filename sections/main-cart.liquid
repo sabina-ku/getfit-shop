@@ -184,7 +184,7 @@
                           </h2>
 
                           {%- unless delivery_text == blank -%}
-                            <p class="main-cart__meta">{{ delivery_text | escape }}</p>
+                            <p class="main-cart__meta">{% render 'getfit-delivery-note-text', mode: 'short' %}</p>
                           {%- endunless -%}
 
                           {%- unless unit_label == blank -%}
