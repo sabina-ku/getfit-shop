@@ -382,7 +382,7 @@
       assign localization_forms = true
     endif
   -%}
-  <header class="header header--getfit header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if localization_forms %} header--has-localizations{% endif %}{% unless section.settings.show_second_header_desktop %} getfit-header--single-desktop{% endunless %}{% unless section.settings.show_second_header_mobile %} getfit-header--no-trust-mobile{% endunless %}">
+  <header class="header header--getfit header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if localization_forms %} header--has-localizations{% endif %}{% unless section.settings.show_second_header_desktop %} getfit-header--single-desktop{% endunless %}{% unless section.settings.show_second_header_mobile %} getfit-header--no-trust-mobile{% endunless %}">
     {%- liquid
       if section.settings.menu != blank
         render 'header-drawer'
@@ -472,26 +472,6 @@
       {%- endif -%}
 
       
-             <div class="header__account-links small-hide medium-hide">
-        {%- if customer -%}
-          <a href="{{ routes.account_url }}" rel="nofollow">Konto</a>
-        {%- else -%}
-          <a href="{{ routes.account_login_url }}" rel="nofollow">Einloggen</a>
-          <span class="header__account-separator" aria-hidden="true">/</span>
-          <a href="{{ routes.account_register_url }}" rel="nofollow">Registrieren</a>
-        {%- endif -%}
-      </div>
-      <span class="header__divider small-hide medium-hide" aria-hidden="true"></span>
-     
-
-      {%- comment -%} Phone/tablet only: account icon next to the cart (like Sifuplex) {%- endcomment -%}
-      {%- if shop.customer_accounts_enabled -%}
-        <a href="{{ routes.account_url }}" class="header__account-icon link focus-inset" rel="nofollow">
-          <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
-          <span class="visually-hidden">{{ 'customer.account_fallback' | t }}</span>
-        </a>
-      {%- endif -%}
-
       <a href="{{ routes.cart_url }}" class="header__cart-block link focus-inset" id="cart-icon-bubble">
         <span class="header__cart-icon">
           <span class="svg-wrapper">{{ 'icon-cart-bag.svg' | inline_asset_content }}</span>
