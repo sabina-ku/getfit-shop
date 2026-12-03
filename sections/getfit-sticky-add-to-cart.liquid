@@ -183,7 +183,7 @@
             /* The compare price belongs to the variant, not to a bundle, so hide it
                as soon as a different bundle price is selected. */
             compareEls.forEach((el) => {
-              el.style.display = text === startText ? '' : 'none';
+              if (gfCmp) { el.textContent = gfCmp; el.style.display = ''; } else { el.style.display = text === startText ? '' : 'none'; }
             });
           };
 
