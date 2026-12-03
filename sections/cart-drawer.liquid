@@ -237,7 +237,7 @@
                             <input
                               class="getfit-cart-drawer__quantity-input"
                               type="number"
-                              data-quantity-variant-id="{{ item.variant.id }}"
+                              data-quantity-variant-id="{{ item.variant.id }}" max="8"
                               name="updates[]"
                               value="{{ item.quantity }}"
                               data-cart-quantity="{{ cart | item_count_for_variant: item.variant.id }}"
