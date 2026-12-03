@@ -15,6 +15,7 @@ customElements.define('cart-remove-button', CartRemoveButton);
 class CartItems extends HTMLElement {
   constructor() {
     super();
+    this.pendingQuantityUpdates = new Map();
     this.lineItemStatusElement =
       document.getElementById('shopping-cart-line-item-status') || document.getElementById('CartDrawer-LineItemStatus');
 
@@ -22,7 +23,8 @@ class CartItems extends HTMLElement {
       this.onChange(event);
     }, ON_CHANGE_DEBOUNCE_TIMER);
 
-    this.addEventListener('change', debouncedOnChange.bind(this));
+    this.addEventListener('input', debouncedOnChange);
+    this.addEventListener('change', debouncedOnChange);
   }
 
   cartUpdateUnsubscriber = undefined;
@@ -56,7 +58,7 @@ class CartItems extends HTMLElement {
   }
 
   validateQuantity(event) {
-    const inputValue = parseInt(event.target.value);
+    const inputValue = Number(event.target.value);
     const index = event.target.dataset.index;
     let message = '';
 
@@ -77,13 +79,23 @@ class CartItems extends HTMLElement {
         index,
         inputValue,
         event,
-        document.activeElement.getAttribute('name'),
+        document.activeElement?.getAttribute('name'),
         event.target.dataset.quantityVariantId
       );
     }
   }
 
   onChange(event) {
+    const input = event.target;
+    if (
+      !(input instanceof HTMLInputElement) ||
+      !input.matches('input[name="updates[]"][data-index]') ||
+      !this.contains(input) ||
+      input.value.trim() === '' ||
+      !Number.isFinite(Number(input.value))
+    ) {
+      return;
+    }
     this.validateQuantity(event);
   }
 
@@ -154,87 +166,97 @@ class CartItems extends HTMLElement {
   }
 
   updateQuantity(line, quantity, event, name, variantId) {
-    const eventTarget = event.currentTarget instanceof CartRemoveButton ? 'clear' : 'change';
-    const cartPerformanceUpdateMarker = CartPerformance.createStartingMarker(`${eventTarget}:user-action`);
+    const pendingKey = `${line}:${quantity}`;
+    if (this.pendingQuantityUpdates.has(pendingKey)) return;
+    this.pendingQuantityUpdates.set(pendingKey, true);
 
-    this.enableLoading(line);
+    try {
+      const eventTarget = event.currentTarget instanceof CartRemoveButton ? 'clear' : 'change';
+      const cartPerformanceUpdateMarker = CartPerformance.createStartingMarker(`${eventTarget}:user-action`);
 
-    const body = JSON.stringify({
-      line,
-      quantity,
-      sections: this.getSectionsToRender().map((section) => section.section),
-      sections_url: window.location.pathname,
-    });
+      this.enableLoading(line);
 
-    fetch(`${routes.cart_change_url}`, { ...fetchConfig(), ...{ body } })
-      .then((response) => {
-        return response.text();
-      })
-      .then((state) => {
-        const parsedState = JSON.parse(state);
-
-        CartPerformance.measure(`${eventTarget}:paint-updated-sections`, () => {
-          const quantityElement =
-            document.getElementById(`Quantity-${line}`) || document.getElementById(`Drawer-quantity-${line}`);
-          const items = document.querySelectorAll('.cart-item');
-
-          if (parsedState.errors) {
-            quantityElement.value = quantityElement.getAttribute('value');
-            this.updateLiveRegions(line, parsedState.errors);
-            return;
-          }
-
-          this.classList.toggle('is-empty', parsedState.item_count === 0);
-          const cartDrawerWrapper = document.querySelector('cart-drawer');
-          const cartFooter = document.getElementById('main-cart-footer');
-
-          if (cartFooter) cartFooter.classList.toggle('is-empty', parsedState.item_count === 0);
-          if (cartDrawerWrapper) cartDrawerWrapper.classList.toggle('is-empty', parsedState.item_count === 0);
-
-          this.getSectionsToRender().forEach((section) => {
-            const elementToReplace =
-              document.getElementById(section.id).querySelector(section.selector) ||
-              document.getElementById(section.id);
-            elementToReplace.innerHTML = this.getSectionInnerHTML(
-              parsedState.sections[section.section],
-              section.selector
-            );
-          });
-          const updatedValue = parsedState.items[line - 1] ? parsedState.items[line - 1].quantity : undefined;
-          let message = '';
-          if (items.length === parsedState.items.length && updatedValue !== parseInt(quantityElement.value)) {
-            if (typeof updatedValue === 'undefined') {
-              message = window.cartStrings.error;
-            } else {
-              message = window.cartStrings.quantityError.replace('[quantity]', updatedValue);
-            }
-          }
-          this.updateLiveRegions(line, message);
-
-          const lineItem =
-            document.getElementById(`CartItem-${line}`) || document.getElementById(`CartDrawer-Item-${line}`);
-          if (lineItem && lineItem.querySelector(`[name="${name}"]`)) {
-            cartDrawerWrapper
-              ? trapFocus(cartDrawerWrapper, lineItem.querySelector(`[name="${name}"]`))
-              : lineItem.querySelector(`[name="${name}"]`).focus();
-          } else if (parsedState.item_count === 0 && cartDrawerWrapper) {
-            trapFocus(cartDrawerWrapper.querySelector('.drawer__inner-empty'), cartDrawerWrapper.querySelector('a'));
-          } else if (document.querySelector('.cart-item') && cartDrawerWrapper) {
-            trapFocus(cartDrawerWrapper, document.querySelector('.cart-item__name'));
-          }
-        });
-
-        publish(PUB_SUB_EVENTS.cartUpdate, { source: 'cart-items', cartData: parsedState, variantId: variantId });
-      })
-      .catch(() => {
-        this.querySelectorAll('.loading__spinner').forEach((overlay) => overlay.classList.add('hidden'));
-        const errors = document.getElementById('cart-errors') || document.getElementById('CartDrawer-CartErrors');
-        errors.textContent = window.cartStrings.error;
-      })
-      .finally(() => {
-        this.disableLoading(line);
-        CartPerformance.measureFromMarker(`${eventTarget}:user-action`, cartPerformanceUpdateMarker);
+      const body = JSON.stringify({
+        line,
+        quantity,
+        sections: this.getSectionsToRender().map((section) => section.section),
+        sections_url: window.location.pathname,
       });
+
+      return fetch(`${routes.cart_change_url}`, { ...fetchConfig(), ...{ body } })
+        .then((response) => {
+          return response.text();
+        })
+        .then((state) => {
+          const parsedState = JSON.parse(state);
+
+          CartPerformance.measure(`${eventTarget}:paint-updated-sections`, () => {
+            const quantityElement =
+              document.getElementById(`Quantity-${line}`) || document.getElementById(`Drawer-quantity-${line}`);
+            const items = document.querySelectorAll('.cart-item');
+
+            if (parsedState.errors) {
+              quantityElement.value = quantityElement.getAttribute('value');
+              this.updateLiveRegions(line, parsedState.errors);
+              return;
+            }
+
+            this.classList.toggle('is-empty', parsedState.item_count === 0);
+            const cartDrawerWrapper = document.querySelector('cart-drawer');
+            const cartFooter = document.getElementById('main-cart-footer');
+
+            if (cartFooter) cartFooter.classList.toggle('is-empty', parsedState.item_count === 0);
+            if (cartDrawerWrapper) cartDrawerWrapper.classList.toggle('is-empty', parsedState.item_count === 0);
+
+            this.getSectionsToRender().forEach((section) => {
+              const elementToReplace =
+                document.getElementById(section.id).querySelector(section.selector) ||
+                document.getElementById(section.id);
+              elementToReplace.innerHTML = this.getSectionInnerHTML(
+                parsedState.sections[section.section],
+                section.selector
+              );
+            });
+            const updatedValue = parsedState.items[line - 1] ? parsedState.items[line - 1].quantity : undefined;
+            let message = '';
+            if (items.length === parsedState.items.length && updatedValue !== parseInt(quantityElement.value)) {
+              if (typeof updatedValue === 'undefined') {
+                message = window.cartStrings.error;
+              } else {
+                message = window.cartStrings.quantityError.replace('[quantity]', updatedValue);
+              }
+            }
+            this.updateLiveRegions(line, message);
+
+            const lineItem =
+              document.getElementById(`CartItem-${line}`) || document.getElementById(`CartDrawer-Item-${line}`);
+            if (lineItem && lineItem.querySelector(`[name="${name}"]`)) {
+              cartDrawerWrapper
+                ? trapFocus(cartDrawerWrapper, lineItem.querySelector(`[name="${name}"]`))
+                : lineItem.querySelector(`[name="${name}"]`).focus();
+            } else if (parsedState.item_count === 0 && cartDrawerWrapper) {
+              trapFocus(cartDrawerWrapper.querySelector('.drawer__inner-empty'), cartDrawerWrapper.querySelector('a'));
+            } else if (document.querySelector('.cart-item') && cartDrawerWrapper) {
+              trapFocus(cartDrawerWrapper, document.querySelector('.cart-item__name'));
+            }
+          });
+
+          publish(PUB_SUB_EVENTS.cartUpdate, { source: 'cart-items', cartData: parsedState, variantId: variantId });
+        })
+        .catch(() => {
+          this.querySelectorAll('.loading__spinner').forEach((overlay) => overlay.classList.add('hidden'));
+          const errors = document.getElementById('cart-errors') || document.getElementById('CartDrawer-CartErrors');
+          errors.textContent = window.cartStrings.error;
+        })
+        .finally(() => {
+          this.pendingQuantityUpdates.delete(pendingKey);
+          this.disableLoading(line);
+          CartPerformance.measureFromMarker(`${eventTarget}:user-action`, cartPerformanceUpdateMarker);
+        });
+    } catch (error) {
+      this.pendingQuantityUpdates.delete(pendingKey);
+      throw error;
+    }
   }
 
   updateLiveRegions(line, message) {
