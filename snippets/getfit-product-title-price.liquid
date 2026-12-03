@@ -21,9 +21,17 @@
       assign title_line_two = 'F-' | append: title_pieces[1]
     endif
 
-    assign base_price_current = section.settings.unit_price_current
-    assign base_price_compare = section.settings.unit_price_compare
-    assign base_price_unit = section.settings.unit_price_unit | default: 'kg'
+    assign unit_measurement = product.selected_or_first_available_variant.unit_price_measurement
+    assign net_weight_grams = 0
+    if unit_measurement.quantity_unit == 'g'
+      assign net_weight_grams = unit_measurement.quantity_value
+    elsif unit_measurement.quantity_unit == 'kg'
+      assign net_weight_grams = unit_measurement.quantity_value | times: 1000.0
+    endif
+    if net_weight_grams > 0
+      assign price_per_100g = price | times: 100.0 | divided_by: net_weight_grams | round
+      assign price_per_kg = price | times: 1000.0 | divided_by: net_weight_grams | round
+    endif
   -%}
   <h1 class="getfit-product-section__title">
     {%- if title_line_two != blank -%}
@@ -48,8 +56,8 @@
         {%- endunless -%}
       </div>
     {%- endif -%}
-    {%- unless base_price_current == blank -%}
-      <p class="getfit-product-section__base-price">({%- unless base_price_compare == blank -%}<s>{{ base_price_compare | escape }}</s> {% endunless -%}<strong>{{ base_price_current | escape }}</strong> / {{ base_price_unit | escape }})</p>
-    {%- endunless -%}
+    {%- if net_weight_grams > 0 -%}
+      <p class="getfit-product-section__base-price"><strong>{{ price_per_100g | money }}</strong> / 100 g <span>(Grundpreis: {{ price_per_kg | money }} / kg)</span></p>
+    {%- endif -%}
   </div>
 </div>
