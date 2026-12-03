@@ -56,7 +56,7 @@
           "type": "ticker_item",
           "settings": {
             "text": "20 % RABATT MIT DEM CODE GETFIT20",
-            "text_bold": "30 Tage Geld-zurück Garantie",
+            "text_bold": "30 Tage Geld-zurück-Garantie",
             "text_regular": "",
             "text_bold_suffix": "",
             "icon_image": "shopify://shop_images/mdi_shield-check.svg",
@@ -420,7 +420,7 @@
           "type": "ticker_item",
           "settings": {
             "text": "20 % RABATT MIT DEM CODE GETFIT20",
-            "text_bold": "30 Tage Geld-zurück Garantie",
+            "text_bold": "30 Tage Geld-zurück-Garantie",
             "text_regular": "",
             "text_bold_suffix": "",
             "icon_image": "shopify://shop_images/mdi_shield-check.svg",
@@ -712,7 +712,7 @@
           "type": "ticker_item",
           "settings": {
             "text": "20 % RABATT MIT DEM CODE GETFIT20",
-            "text_bold": "30 Tage Geld-zurück Garantie",
+            "text_bold": "30 Tage Geld-zurück-Garantie",
             "text_regular": "",
             "text_bold_suffix": "",
             "icon_image": "shopify://shop_images/mdi_shield-check.svg",
