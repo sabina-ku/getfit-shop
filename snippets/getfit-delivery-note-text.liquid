@@ -101,4 +101,4 @@
   OLD output, kept for later (date format):
   Kostenlose Lieferung am {{ delivery_day }}. {{ delivery_month }} bei Bestellung heute
 {%- endcomment -%}
-{%- if mode == 'short' -%}Lieferung: {{ delivery_weekday }}{%- else -%}<b>Kostenlose Lieferung in DE: {{ delivery_weekday }}</b> - {{ delivery_text }}.{%- endif -%}
+{%- assign gf_now = 'now' | date: '%s' | plus: 0 -%}{%- assign gf_names = 'Sonntag,Montag,Dienstag,Mittwoch,Donnerstag,Freitag,Samstag' | split: ',' -%}{%- assign gf_ts = gf_now | plus: 86400 -%}{%- unless delivery_weekday == 'Morgen' -%}{%- for i in (1..7) -%}{%- assign gf_t = i | times: 86400 | plus: gf_now -%}{%- assign gf_n = gf_t | date: '%w' | plus: 0 -%}{%- if gf_names[gf_n] == delivery_weekday -%}{%- assign gf_ts = gf_t -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endunless -%}{%- assign gf_n = gf_ts | date: '%w' | plus: 0 -%}{%- capture gf_label -%}{{ gf_names[gf_n] }}, {{ gf_ts | date: '%d.%m.' }}{%- endcapture -%}{%- if mode == 'short' -%}Lieferung: {{ gf_label }}{%- else -%}<b>Kostenlose Lieferung in DE: {{ gf_label }}</b> - {{ delivery_text }}.{%- endif -%}
