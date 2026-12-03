@@ -59,7 +59,7 @@
     CUTOFF_HOUR: 12,
     CUTOFF_MINUTE: 30,
     LABEL: 'Kostenlose Lieferung',
-    TEXT_NOW: 'Wenn Sie jetzt bestellen',
+    TEXT_NOW: 'Wenn du jetzt bestellst',
     SHOW_COUNTDOWN: false, // true = "Bei Bestellung innerhalb von X Stunde(n) und Y Minuten" before cut-off
     TOMORROW: '', // e.g. 'Morgen'; '' = always weekday name
     SHOW_DATE: false, // true = "Donnerstag, 15.10."

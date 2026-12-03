@@ -67,7 +67,7 @@
   assign minutes_now = hour | times: 60 | plus: minute
   assign cutoff_minutes = 750
   assign delivery_weekday = 'Morgen'
-  assign delivery_text = 'Wenn Sie jetzt bestellen'
+  assign delivery_text = 'Wenn du jetzt bestellst'
 
   if day_of_week == 6 or day_of_week == 0 or day_of_week == 5 and after_cutoff
     assign delivery_weekday = 'Dienstag'
