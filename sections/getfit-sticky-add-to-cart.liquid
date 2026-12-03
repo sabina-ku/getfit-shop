@@ -182,7 +182,7 @@
             });
             /* The compare price belongs to the variant, not to a bundle, so hide it
                as soon as a different bundle price is selected. */
-            compareEls.forEach((el) => {
+            if (this.gfStartCmp === undefined) { this.gfStartCmp = compareEls.length ? compareEls[0].textContent.trim() : ''; } const gfSel = document.querySelector('.getfit-product-section__bundle-input:checked'); const gfLab = gfSel ? gfSel.closest('label') : null; const gfQty = gfLab ? parseInt(gfLab.dataset.quantity || '1', 10) : 1; const gfCmpEl = gfLab ? gfLab.querySelector('.getfit-product-section__bundle-compare-price') : null; let gfCmp = gfCmpEl ? gfCmpEl.textContent.trim() : ''; if (!gfCmp && gfQty === 1) { gfCmp = this.gfStartCmp; } if (!gfCmp && gfQty > 1) { const gfBase = document.querySelector('label[data-quantity="1"] .getfit-product-section__bundle-price'); const gfUnit = gfBase ? parseFloat(gfBase.textContent.replace(/[^0-9,]/g, '').replace(',', '.')) : 0; if (gfUnit) { gfCmp = (gfUnit * gfQty).toFixed(2).replace('.', ',') + ' €'; } } compareEls.forEach((el) => {
               if (gfCmp) { el.textContent = gfCmp; el.style.display = ''; } else { el.style.display = text === startText ? '' : 'none'; }
             });
           };
