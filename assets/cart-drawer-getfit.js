@@ -62,7 +62,7 @@
     TEXT_NOW: 'Wenn du jetzt bestellst',
     SHOW_COUNTDOWN: false, // true = "Bei Bestellung innerhalb von X Stunde(n) und Y Minuten" before cut-off
     TOMORROW: '', // e.g. 'Morgen'; '' = always weekday name
-    SHOW_DATE: false, // true = "Donnerstag, 15.10."
+    SHOW_DATE: true, // true = "Donnerstag, 15.10."
     LOCALE: 'de-DE',
     EXTRA_HOLIDAYS: [], // 'MM-DD'
     EXTRA_EASTER_OFFSETS: [] // days from Easter Sunday, e.g. 60
