@@ -36,7 +36,7 @@
           "type": "ticker_item",
           "settings": {
             "text": "20 % RABATT MIT DEM CODE GETFIT20",
-            "text_bold": "1–2 Tage Express-Versand",
+            "text_bold": "1–2 Tage Versand in DE",
             "text_regular": "",
             "text_bold_suffix": "",
             "icon_image": "shopify://shop_images/icon-park-solid_lightning.svg",
@@ -761,7 +761,7 @@
           "type": "ticker_item",
           "settings": {
             "text": "20 % RABATT MIT DEM CODE GETFIT20",
-            "text_bold": "1–2 Tage Express-Versand",
+            "text_bold": "1–2 Tage Versand in DE",
             "text_regular": "",
             "text_bold_suffix": "",
             "icon_image": "shopify://shop_images/icon-park-solid_lightning.svg",
